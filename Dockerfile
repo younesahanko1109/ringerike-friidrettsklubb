@@ -1,0 +1,17 @@
+# Bruk en offisiell PHP-bilde med Apache
+FROM php:8.1-apache
+
+# Installer nødvendige PHP-utvidelser
+RUN docker-php-ext-install pdo pdo_pgsql
+
+# Kopier prosjektfilene til serveren
+COPY . /var/www/html/
+
+# Sett arbeidskatalogen
+WORKDIR /var/www/html
+
+# Expose port 80 for webtrafikk
+EXPOSE 80
+
+# Start Apache-serveren
+CMD ["apache2-foreground"]
