@@ -1,8 +1,10 @@
 # Bruk en offisiell PHP-bilde med Apache
 FROM php:8.1-apache
 
-# Installer nødvendige PHP-utvidelser
-RUN docker-php-ext-install pdo pdo_pgsql
+# Installer nødvendige biblioteker og PHP-utvidelser
+RUN apt-get update && apt-get install -y \
+    libpq-dev \
+    && docker-php-ext-install pdo pdo_pgsql
 
 # Kopier prosjektfilene til serveren
 COPY . /var/www/html/
