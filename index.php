@@ -13,5 +13,10 @@
     <form action="insert_admin.php" method="get">
         <button type="submit">Admin</button>
     </form>
+	
+	<form action="insert_user.php" method="get">
+    <button type="submit">Brukere</button>
+	</form>
+
 </body>
 </html>
