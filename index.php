@@ -11,7 +11,12 @@
     <ul>
         <li><a href="add_user.php">Legg til Bruker</a></li>
         <li><a href="add_membership.php">Legg til Medlemskap</a></li>
-        <li><a href="add_result.php">Legg til Resultat</a></li>
+        <li><a href="add_friidrett_result.php">Legg til Friidrett Resultat</a></li>
+        <li><a href="add_bootcamp_result.php">Legg til Bootcamp Resultat</a></li>
+        <li><a href="add_payment.php">Legg til Betaling</a></li>
+		<li><a href="add_trener.php">Legg til Trener</a></li>
+		<li><a href="add_training_session.php">Legg til Treningsøkter</a></li>
+		
     </ul>
 </body>
 </html>
