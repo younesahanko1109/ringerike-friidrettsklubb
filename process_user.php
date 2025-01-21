@@ -7,7 +7,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $telefon = $_POST['telefon'];
     $medlemskapstype = $_POST['medlemskapstype'];
 
-    $sql = "INSERT INTO Brukere (navn, epost, telefon, medlemskapstype) VALUES (:navn, :epost, :telefon, :medlemskapstype)";
+    $sql = "INSERT INTO Medlemmer (navn, epost, telefon, medlemskapstype) VALUES (:navn, :epost, :telefon, :medlemskapstype)";
     
     try {
         $stmt = $pdo->prepare($sql);
