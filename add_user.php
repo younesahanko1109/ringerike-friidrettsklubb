@@ -7,7 +7,7 @@
 </head>
 <body>
     <h2>Legg til nytt medlem</h2> 
-    <form action="process_member.php" method="POST">
+    <form action="process_user.php" method="POST">
         <label for="navn">Navn:</label>
         <input type="text" name="navn" required>
         
