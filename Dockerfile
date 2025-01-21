@@ -6,15 +6,11 @@ RUN apt-get update && apt-get install -y \
     libpq-dev \
     && docker-php-ext-install pdo pdo_pgsql
 
-# Sett arbeidskatalogen til prosjektmappen inne i xxamp
-WORKDIR /var/www/html/xxamp
+# Kopier prosjektfilene til serveren
+COPY . /var/www/html/
 
-# Kopier prosjektfilene fra xxamp-mappen i repoet til serveren
-COPY xxamp/ /var/www/html/xxamp
-
-# Gi nødvendige tillatelser til Apache
-RUN chown -R www-data:www-data /var/www/html/xxamp \
-    && chmod -R 755 /var/www/html/xxamp
+# Sett arbeidskatalogen
+WORKDIR /var/www/html
 
 # Expose port 80 for webtrafikk
 EXPOSE 80
