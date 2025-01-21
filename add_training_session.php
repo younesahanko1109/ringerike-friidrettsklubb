@@ -11,6 +11,9 @@
         <label for="bruker_id">Bruker ID:</label>
         <input type="number" name="bruker_id" required>
 
+        <label for="trener_id">Trener ID:</label>
+        <input type="number" name="trener_id" required>
+
         <label for="treningsgruppe">Treningsgruppe:</label>
         <input type="text" name="treningsgruppe" required>
 
