@@ -1,5 +1,5 @@
 <?php
-require 'db_connection_ringerikefik.php';
+require 'supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $bruker_id = $_POST['bruker_id'];
