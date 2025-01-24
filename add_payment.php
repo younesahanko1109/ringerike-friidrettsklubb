@@ -7,9 +7,24 @@
 </head>
 <body>
     <h2>Legg til ny betaling</h2>
+
     <form action="process_payment.php" method="POST">
-        <label for="bruker_id">Bruker ID:</label>
-        <input type="number" name="bruker_id" required>
+        <input type="hidden" name="action" value="add">
+
+        <label for="medlem_id">Medlem ID:</label>
+        <select name="medlem_id" id="medlem_id" required>
+            <option value="">Velg medlem ID</option>
+            <?php
+            require 'db_connection_ringerikefik.php';
+            $sql = "SELECT medlem_id, navn FROM Medlemmer";
+            $stmt = $pdo->query($sql);
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                echo "<option value='{$row['medlem_id']}'>
+                          {$row['medlem_id']} - {$row['navn']}
+                      </option>";
+            }
+            ?>
+        </select>
 
         <label for="belop">Beløp:</label>
         <input type="number" step="0.01" name="belop" required>
@@ -22,15 +37,20 @@
 
         <label for="status">Status:</label>
         <select name="status">
-            <option value="betalt">Betalt</option>
             <option value="ventende">Ventende</option>
-            <option value="avvist">Avvist</option>
+            <option value="fullført">Fullført</option>
+            <option value="avbrutt">Avbrutt</option>
         </select>
 
         <label for="referansenummer">Referansenummer:</label>
-        <input type="text" name="referansenummer" required>
+        <input type="text" name="referansenummer">
 
         <button type="submit">Legg til betaling</button>
     </form>
+
+    <br>
+    <a href="manage_payments.php">
+        <button>Administrer betalinger</button>
+    </a>
 </body>
 </html>

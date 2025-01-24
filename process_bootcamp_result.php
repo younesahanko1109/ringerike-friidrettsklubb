@@ -2,21 +2,25 @@
 require 'supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $bruker_id = $_POST['bruker_id'];
-    $navn = $_POST['navn'];
-    $dato = $_POST['dato'];
-    $sted = $_POST['sted'];
-    $intensitet = !empty($_POST['intensitet']) ? $_POST['intensitet'] : null;
-    $ovelse = !empty($_POST['ovelse']) ? $_POST['ovelse'] : null;
-    $prestasjon = !empty($_POST['prestasjon']) ? $_POST['prestasjon'] : null;
+    $action = $_POST['action'];
+    $resultat_b_id = $_POST['resultat_b_id'] ?? null;
+    $medlem_id = $_POST['medlem_id'] ?? null;
+    $medlemskapstype = $_POST['medlemskapstype'] ?? null;
+    $navn = $_POST['navn'] ?? null;
+    $dato = $_POST['dato'] ?? null;
+    $sted = $_POST['sted'] ?? null;
+    $intensitet = $_POST['intensitet'] ?? null;
+    $ovelse = $_POST['ovelse'] ?? null;
+    $prestasjon = $_POST['prestasjon'] ?? null;
 
-    $sql = "INSERT INTO bootcampresultater (bruker_id, navn, dato, sted, intensitet, øvelse, prestasjon)
-            VALUES (:bruker_id, :navn, :dato, :sted, :intensitet, :ovelse, :prestasjon)";
-
-    try {
+    if ($action == "add") {
+        // Legg til nytt resultat
+        $sql = "INSERT INTO bootcampresultater (medlem_id, medlemskapstype, navn, dato, sted, intensitet, ovelse, prestasjon)
+                VALUES (:medlem_id, :medlemskapstype, :navn, :dato, :sted, :intensitet, :ovelse, :prestasjon)";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
-            ':bruker_id' => $bruker_id,
+            ':medlem_id' => $medlem_id,
+            ':medlemskapstype' => $medlemskapstype,
             ':navn' => $navn,
             ':dato' => $dato,
             ':sted' => $sted,
@@ -24,9 +28,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             ':ovelse' => $ovelse,
             ':prestasjon' => $prestasjon
         ]);
-        echo "Friidrettsresultat lagt til!";
-    } catch (PDOException $e) {
-        echo "Feil: " . $e->getMessage();
+        echo "Resultat lagt til!";
+    } elseif ($action == "update" && $resultat_b_id) {
+        // Oppdater resultat
+        $sql = "UPDATE bootcampresultater 
+                SET medlem_id = :medlem_id, medlemskapstype = :medlemskapstype, navn = :navn, dato = :dato, sted = :sted, 
+                    intensitet = :intensitet, ovelse = :ovelse, prestasjon = :prestasjon
+                WHERE resultat_b_id = :resultat_b_id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ':medlem_id' => $medlem_id,
+            ':medlemskapstype' => $medlemskapstype,
+            ':navn' => $navn,
+            ':dato' => $dato,
+            ':sted' => $sted,
+            ':intensitet' => $intensitet,
+            ':ovelse' => $ovelse,
+            ':prestasjon' => $prestasjon,
+            ':resultat_b_id' => $resultat_b_id
+        ]);
+        echo "Resultat oppdatert!";
+    } elseif ($action == "delete" && $resultat_b_id) {
+        // Slett resultat
+        $sql = "DELETE FROM bootcampresultater WHERE resultat_b_id = :resultat_b_id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([':resultat_b_id' => $resultat_b_id]);
+        echo "Resultat slettet!";
     }
+
+    header("Location: manage_bootcamp_result.php");
+    exit();
 }
 ?>

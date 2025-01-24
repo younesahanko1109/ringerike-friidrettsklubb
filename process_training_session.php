@@ -2,31 +2,66 @@
 require 'supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $bruker_id = $_POST['bruker_id'];
-    $trener_id = $_POST['trener_id'];
-    $treningsgruppe = $_POST['treningsgruppe'];
-    $ukedager = $_POST['ukedager'];
-    $start_tid = $_POST['start_tid'];
-    $slutt_tid = $_POST['slutt_tid'];
-    $sted = $_POST['sted'];
+    $action = $_POST['action'];
+    $okt_id = $_POST['okt_id'] ?? null;
+    $medlem_id = $_POST['medlem_id'] ?? null;
+	$trener_id = $_POST['trener_id'] ?? null;
+    $treningsgruppe = $_POST['treningsgruppe'] ?? null;
+    $ukedager = $_POST['ukedager'] ?? null;
+    $start_tid = $_POST['start_tid'] ?? null;
+    $slutt_tid = $_POST['slutt_tid'] ?? null;
+    $sted = $_POST['sted'] ?? null;
+    
 
-    $sql = "INSERT INTO treningsøkter (bruker_id, trener_id, treningsgruppe, ukedager, start_tid, slutt_tid, sted) 
-            VALUES (:bruker_id, :trener_id, :treningsgruppe, :ukedager, :start_tid, :slutt_tid, :sted)";
-
-    try {
+    if ($action == "add") {
+        // Legg til ny treningsøkt
+        $sql = "INSERT INTO Treningsokter (medlem_id, trener_id, treningsgruppe, ukedager, start_tid, slutt_tid, sted) 
+                VALUES (:medlem_id, :trener_id, :treningsgruppe, :ukedager, :start_tid, :slutt_tid, :sted)";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
-            ':bruker_id' => $bruker_id,
-            ':trener_id' => $trener_id,
+            ':medlem_id' => $medlem_id,
+			':trener_id' => $trener_id,
             ':treningsgruppe' => $treningsgruppe,
             ':ukedager' => $ukedager,
             ':start_tid' => $start_tid,
             ':slutt_tid' => $slutt_tid,
-            ':sted' => $sted
+            ':sted' => $sted,
+            
         ]);
         echo "Treningsøkt lagt til!";
-    } catch (PDOException $e) {
-        echo "Feil: " . $e->getMessage();
+    } elseif ($action == "update" && $okt_id) {
+        // Oppdater eksisterende treningsøkt
+        $sql = "UPDATE Treningsokter 
+                SET medlem_id = :medlem_id,
+					trener_id = :trener_id,				
+                    treningsgruppe = :treningsgruppe, 
+                    ukedager = :ukedager, 
+                    start_tid = :start_tid, 
+                    slutt_tid = :slutt_tid, 
+                    sted = :sted
+                WHERE okt_id = :okt_id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+			':okt_id' => $okt_id,
+            ':medlem_id' => $medlem_id,
+			':trener_id' => $trener_id,
+            ':treningsgruppe' => $treningsgruppe,
+            ':ukedager' => $ukedager,
+            ':start_tid' => $start_tid,
+            ':slutt_tid' => $slutt_tid,
+            ':sted' => $sted,
+                       
+        ]);
+        echo "Treningsøkt oppdatert!";
+    } elseif ($action == "delete" && $okt_id) {
+        // Slett treningsøkt
+        $sql = "DELETE FROM Treningsokter WHERE okt_id = :okt_id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([':okt_id' => $okt_id]);
+        echo "Treningsøkt slettet!";
     }
+
+    header("Location: manage_training_sessions.php");
+    exit();
 }
 ?>

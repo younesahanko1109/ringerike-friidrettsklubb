@@ -2,18 +2,38 @@
 <html lang="no">
 <head>
     <meta charset="UTF-8">
-    <title>Legg til Friidrettsresultat</title>
+    <title>Legg til Bootcamp Resultat</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <h2>Legg til nytt bootcamp resultat</h2>
+
     <form action="process_bootcamp_result.php" method="POST">
-        <label for="bruker_id">Bruker ID:</label>
-        <input type="number" name="bruker_id" required>
+        <input type="hidden" name="action" value="add">
+
+        <label for="medlem_id">Bruker ID:</label>
+        <select name="medlem_id" id="medlem_id" required>
+            <option value="">Velg medlem ID</option>
+            <?php
+            require 'db_connection_ringerikefik.php';
+            $sql = "SELECT medlem_id, navn, medlemskapstype FROM Medlemmer";
+            $stmt = $pdo->query($sql);
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                echo "<option value='{$row['medlem_id']}' 
+                            data-navn='{$row['navn']}' 
+                            data-medlemskap='{$row['medlemskapstype']}'>
+                            {$row['medlem_id']} - {$row['navn']} ({$row['medlemskapstype']})
+                    </option>";
+            }
+            ?>
+        </select>
+
+        <label for="medlemskapstype">Medlemskapstype:</label>
+        <input type="text" id="medlemskapstype" name="medlemskapstype" required readonly>
 
         <label for="navn">Navn:</label>
-        <input type="text" name="navn" required>
-        
+        <input type="text" id="navn" name="navn" required readonly>
+
         <label for="dato">Dato:</label>
         <input type="date" name="dato" required>
 
@@ -31,5 +51,21 @@
 
         <button type="submit">Legg til resultat</button>
     </form>
+
+    <br>
+    <a href="manage_bootcamp_result.php">
+        <button>Administrer resultater</button>
+    </a>
+
+    <script>
+        document.getElementById('medlem_id').addEventListener('change', function() {
+            var selectedOption = this.options[this.selectedIndex];
+            var navn = selectedOption.getAttribute('data-navn');
+            var medlemskap = selectedOption.getAttribute('data-medlemskap');
+            document.getElementById('navn').value = navn ? navn : '';
+            document.getElementById('medlemskapstype').value = medlemskap ? medlemskap : '';
+        });
+    </script>
+
 </body>
 </html>

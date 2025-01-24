@@ -15,15 +15,20 @@
         <input type="email" name="epost" required>
 
         <label for="telefon">Telefon:</label>
-        <input type="number" name="telefon" required>
+        <input type="text" name="telefon" required>
 
         <label for="spesialitet">Spesialitet:</label>
-        <input type="text" name="spesialitet" required>
+        <input type="text" name="spesialitet">
 
         <label for="erfaring">Erfaring:</label>
-        <textarea name="erfaring" rows="4"></textarea>
+        <textarea name="erfaring"></textarea>
 
-        <button type="submit">Legg til trener</button>
+        <button type="submit" name="action" value="add">Legg til trener</button>
     </form>
+
+    <br>
+    <a href="manage_trenere.php">
+        <button>Administrer Trenere</button>
+    </a>
 </body>
 </html>
