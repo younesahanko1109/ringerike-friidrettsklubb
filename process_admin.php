@@ -1,4 +1,5 @@
 <?php
+ob_start(); // Start output buffering
 require 'supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -9,40 +10,42 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $epost = $_POST['epost'] ?? null;
     $rolle = $_POST['rolle'] ?? null;
 
-    if ($action == "add") {
-        // Legg til ny admin
-        $sql = "INSERT INTO administratorer (brukernavn, passord, epost, rolle)
-                VALUES (:brukernavn, :passord, :epost, :rolle)";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([
-            ':brukernavn' => $brukernavn,
-            ':passord' => password_hash($passord, PASSWORD_DEFAULT),
-            ':epost' => $epost,
-            ':rolle' => $rolle
-        ]);
-        echo "Administrator lagt til!";
-    } elseif ($action == "update" && $admin_id) {
-        // Oppdater admin
-        $sql = "UPDATE administratorer 
-                SET brukernavn = :brukernavn, passord = :passord, epost = :epost, rolle = :rolle
-                WHERE admin_id = :admin_id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([
-            ':brukernavn' => $brukernavn,
-            ':passord' => password_hash($passord, PASSWORD_DEFAULT),
-            ':epost' => $epost,
-            ':rolle' => $rolle,
-            ':admin_id' => $admin_id
-        ]);
-        echo "Administrator oppdatert!";
-    } elseif ($action == "delete" && $admin_id) {
-        // Slett admin
-        $sql = "DELETE FROM administratorer WHERE admin_id = :admin_id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([':admin_id' => $admin_id]);
-        echo "Administrator slettet!";
+    try {
+        if ($action == "add") {
+            // Legg til ny admin
+            $sql = "INSERT INTO administratorer (brukernavn, passord, epost, rolle)
+                    VALUES (:brukernavn, :passord, :epost, :rolle)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':brukernavn' => $brukernavn,
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                ':epost' => $epost,
+                ':rolle' => $rolle
+            ]);
+        } elseif ($action == "update" && $admin_id) {
+            // Oppdater admin
+            $sql = "UPDATE administratorer 
+                    SET brukernavn = :brukernavn, passord = :passord, epost = :epost, rolle = :rolle
+                    WHERE admin_id = :admin_id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':brukernavn' => $brukernavn,
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                ':epost' => $epost,
+                ':rolle' => $rolle,
+                ':admin_id' => $admin_id
+            ]);
+        } elseif ($action == "delete" && $admin_id) {
+            // Slett admin
+            $sql = "DELETE FROM administratorer WHERE admin_id = :admin_id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([':admin_id' => $admin_id]);
+        }
+    } catch (Exception $e) {
+        error_log("Database error: " . $e->getMessage());
     }
 
+    ob_end_clean(); // Tøm output buffer før omdirigering
     header("Location: manage_admin.php");
     exit();
 }

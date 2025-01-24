@@ -1,4 +1,5 @@
 <?php
+ob_start(); // Start output buffering
 require 'supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -15,54 +16,53 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $resultat = $_POST['resultat'] ?? null;
     $plassering = $_POST['plassering'] ?? null;
 
-    if ($action == "add") {
-        // Legg til nytt resultat
-        $sql = "INSERT INTO friidrettresultater (medlem_id, medlemskapstype, navn, dato, sted, ovelse, distanse, startnummer, resultat, plassering)
-                VALUES (:medlem_id, :medlemskapstype, :navn, :dato, :sted, :ovelse, :distanse, :startnummer, :resultat, :plassering)";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([
-            ':medlem_id' => $medlem_id,
-            ':medlemskapstype' => $medlemskapstype,
-            ':navn' => $navn,
-            ':dato' => $dato,
-            ':sted' => $sted,
-            ':ovelse' => $ovelse,
-            ':distanse' => $distanse,
-            ':startnummer' => $startnummer,
-            ':resultat' => $resultat,
-            ':plassering' => $plassering
-        ]);
-        echo "Resultat lagt til!";
-    } elseif ($action == "update" && $resultat_f_id) {
-        // Oppdater resultat
-        $sql = "UPDATE friidrettresultater 
-                SET medlem_id = :medlem_id, medlemskapstype = :medlemskapstype, navn = :navn, dato = :dato, sted = :sted, 
-                    ovelse = :ovelse, distanse = :distanse, startnummer = :startnummer, 
-                    resultat = :resultat, plassering = :plassering 
-                WHERE resultat_f_id = :resultat_f_id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([
-            ':medlem_id' => $medlem_id,
-            ':medlemskapstype' => $medlemskapstype,
-            ':navn' => $navn,
-            ':dato' => $dato,
-            ':sted' => $sted,
-            ':ovelse' => $ovelse,
-            ':distanse' => $distanse,
-            ':startnummer' => $startnummer,
-            ':resultat' => $resultat,
-            ':plassering' => $plassering,
-            ':resultat_f_id' => $resultat_f_id
-        ]);
-        echo "Resultat oppdatert!";
-    } elseif ($action == "delete" && $resultat_f_id) {
-        // Slett resultat
-        $sql = "DELETE FROM friidrettresultater WHERE resultat_f_id = :resultat_f_id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([':resultat_f_id' => $resultat_f_id]);
-        echo "Resultat slettet!";
+    try {
+        if ($action == "add") {
+            $sql = "INSERT INTO friidrettresultater (medlem_id, medlemskapstype, navn, dato, sted, ovelse, distanse, startnummer, resultat, plassering)
+                    VALUES (:medlem_id, :medlemskapstype, :navn, :dato, :sted, :ovelse, :distanse, :startnummer, :resultat, :plassering)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':medlem_id' => $medlem_id,
+                ':medlemskapstype' => $medlemskapstype,
+                ':navn' => $navn,
+                ':dato' => $dato,
+                ':sted' => $sted,
+                ':ovelse' => $ovelse,
+                ':distanse' => $distanse,
+                ':startnummer' => $startnummer,
+                ':resultat' => $resultat,
+                ':plassering' => $plassering
+            ]);
+        } elseif ($action == "update" && $resultat_f_id) {
+            $sql = "UPDATE friidrettresultater 
+                    SET medlem_id = :medlem_id, medlemskapstype = :medlemskapstype, navn = :navn, dato = :dato, sted = :sted, 
+                        ovelse = :ovelse, distanse = :distanse, startnummer = :startnummer, 
+                        resultat = :resultat, plassering = :plassering 
+                    WHERE resultat_f_id = :resultat_f_id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':medlem_id' => $medlem_id,
+                ':medlemskapstype' => $medlemskapstype,
+                ':navn' => $navn,
+                ':dato' => $dato,
+                ':sted' => $sted,
+                ':ovelse' => $ovelse,
+                ':distanse' => $distanse,
+                ':startnummer' => $startnummer,
+                ':resultat' => $resultat,
+                ':plassering' => $plassering,
+                ':resultat_f_id' => $resultat_f_id
+            ]);
+        } elseif ($action == "delete" && $resultat_f_id) {
+            $sql = "DELETE FROM friidrettresultater WHERE resultat_f_id = :resultat_f_id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([':resultat_f_id' => $resultat_f_id]);
+        }
+    } catch (Exception $e) {
+        error_log("Database error: " . $e->getMessage());
     }
 
+    ob_end_clean(); // Tøm output buffer før omdirigering
     header("Location: manage_friidrett_result.php");
     exit();
 }
