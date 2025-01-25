@@ -2,70 +2,65 @@
 <html lang="no">
 <head>
     <meta charset="UTF-8">
-    <title>Legg til Bootcamp Resultat</title>
+    <title>Administrer Friidrettsresultater</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h2>Legg til nytt bootcamp resultat</h2>
+    <h2>Administrer Friidrettsresultater</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Bruker ID</th>
+            <th>Medlemskapstype</th>
+            <th>Navn</th>
+            <th>Dato</th>
+            <th>Sted</th>
+            <th>Øvelse</th>
+            <th>Distanse</th>
+            <th>Startnummer</th>
+            <th>Resultat</th>
+            <th>Plassering</th>
+            <th>Handling</th>
+        </tr>
 
-    <form action="process_bootcamp_result.php" method="POST">
-        <input type="hidden" name="action" value="add">
+        <?php
+        require 'supabase_connect.php';
 
-        <label for="medlem_id">Bruker ID:</label>
-        <select name="medlem_id" id="medlem_id" required>
-            <option value="">Velg medlem ID</option>
-            <?php
-            require 'supabase_connect.php';
-            $sql = "SELECT medlem_id, navn, medlemskapstype FROM Medlemmer";
-            $stmt = $pdo->query($sql);
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['medlem_id']}' 
-                            data-navn='{$row['navn']}' 
-                            data-medlemskap='{$row['medlemskapstype']}'>
-                            {$row['medlem_id']} - {$row['navn']} ({$row['medlemskapstype']})
-                    </option>";
-            }
-            ?>
-        </select>
-
-        <label for="medlemskapstype">Medlemskapstype:</label>
-        <input type="text" id="medlemskapstype" name="medlemskapstype" required readonly>
-
-        <label for="navn">Navn:</label>
-        <input type="text" id="navn" name="navn" required readonly>
-
-        <label for="dato">Dato:</label>
-        <input type="date" name="dato" required>
-
-        <label for="sted">Sted:</label>
-        <input type="text" name="sted" required>
-
-        <label for="intensitet">Intensitet:</label>
-        <input type="text" name="intensitet">
-
-        <label for="ovelse">Øvelse:</label>
-        <input type="text" name="ovelse">
-
-        <label for="prestasjon">Prestasjon:</label>
-        <input type="text" name="prestasjon">
-
-        <button type="submit">Legg til resultat</button>
-    </form>
+        $sql = "SELECT * FROM Friidrettresultater";
+        $stmt = $pdo->query($sql);
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            echo "<tr>
+                    <form action='process_friidrett_result.php' method='POST'>
+                        <td>{$row['resultat_f_id']}</td>
+                        <td><input type='number' name='medlem_id' value='{$row['medlem_id']}' readonly></td>
+                        <td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' readonly></td>
+                        <td><input type='text' name='navn' value='{$row['navn']}' readonly></td>
+                        <td><input type='date' name='dato' value='{$row['dato']}' required></td>
+                        <td><input type='text' name='sted' value='{$row['sted']}' required></td>
+                        <td><input type='text' name='ovelse' value='{$row['ovelse']}' required></td>
+                        <td><input type='number' name='distanse' value='{$row['distanse']}'></td>
+                        <td><input type='number' name='startnummer' value='{$row['startnummer']}'></td>
+                        <td><input type='text' name='resultat' value='{$row['resultat']}'></td>
+                        <td><input type='number' name='plassering' value='{$row['plassering']}'></td>
+                        <td>
+                            <input type='hidden' name='resultat_f_id' value='{$row['resultat_f_id']}'>
+                            <button type='submit' name='action' value='update'>Oppdater</button>
+                            <button type='submit' name='action' value='delete' onclick='return confirm(\"Er du sikker på at du vil slette dette resultatet?\")'>Slett</button>
+                        </td>
+                    </form>
+                </tr>";
+        }
+        ?>
+    </table>
 
     <br>
-    <a href="manage_bootcamp_result.php">
-        <button>Administrer resultater</button>
+    <a href="add_friidrett_result.php">
+        <button>Legg til nytt resultat</button>
     </a>
 
-    <script>
-        document.getElementById('medlem_id').addEventListener('change', function() {
-            var selectedOption = this.options[this.selectedIndex];
-            var navn = selectedOption.getAttribute('data-navn');
-            var medlemskap = selectedOption.getAttribute('data-medlemskap');
-            document.getElementById('navn').value = navn ? navn : '';
-            document.getElementById('medlemskapstype').value = medlemskap ? medlemskap : '';
-        });
-    </script>
-
+    <br>
+    <a href="index.php">
+        <button>Tilbake til forsiden</button>
+    </a>
 </body>
 </html>

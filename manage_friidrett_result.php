@@ -1,61 +1,60 @@
-<!DOCTYPE html>
-<html lang="no">
-<head>
-    <meta charset="UTF-8">
-    <title>Administrer Friidrettsresultater</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <h2>Administrer Friidrettsresultater</h2>
-    <table border="1">
-        <tr>
-            <th>ID</th>
-            <th>Bruker ID</th>
-            <th>Medlemskapstype</th>
-            <th>Navn</th>
-            <th>Dato</th>
-            <th>Sted</th>
-            <th>Øvelse</th>
-            <th>Distanse</th>
-            <th>Startnummer</th>
-            <th>Resultat</th>
-            <th>Plassering</th>
-            <th>Handling</th>
-        </tr>
+<?php
+ob_start();
+require 'supabase_connect.php';
 
-        <?php
-        require 'supabase_connect.php';
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $action = $_POST['action'];
+    $medlem_id = $_POST['medlem_id'] ?? null;
+    $trener_id = $_POST['trener_id'] ?? null;
+    $treningsgruppe = $_POST['treningsgruppe'] ?? null;
+    $ukedager = $_POST['ukedager'] ?? null;
+    $start_tid = $_POST['start_tid'] ?? null;
+    $slutt_tid = $_POST['slutt_tid'] ?? null;
+    $sted = $_POST['sted'] ?? null;
 
-        $sql = "SELECT * FROM Friidrettresultater";
-        $stmt = $pdo->query($sql);
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            echo "<tr>
-                    <form action='process_friidrett_result.php' method='POST'>
-                        <td>{$row['resultat_f_id']}</td>
-                        <td><input type='number' name='medlem_id' value='{$row['medlem_id']}' readonly></td>
-                        <td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' readonly></td>
-                        <td><input type='text' name='navn' value='{$row['navn']}' readonly></td>
-                        <td><input type='date' name='dato' value='{$row['dato']}' required></td>
-                        <td><input type='text' name='sted' value='{$row['sted']}' required></td>
-                        <td><input type='text' name='ovelse' value='{$row['ovelse']}' required></td>
-                        <td><input type='number' name='distanse' value='{$row['distanse']}'></td>
-                        <td><input type='number' name='startnummer' value='{$row['startnummer']}'></td>
-                        <td><input type='text' name='resultat' value='{$row['resultat']}'></td>
-                        <td><input type='number' name='plassering' value='{$row['plassering']}'></td>
-                        <td>
-                            <input type='hidden' name='resultat_f_id' value='{$row['resultat_f_id']}'>
-                            <button type='submit' name='action' value='update'>Oppdater</button>
-                            <button type='submit' name='action' value='delete' onclick='return confirm(\"Er du sikker på at du vil slette dette resultatet?\")'>Slett</button>
-                        </td>
-                    </form>
-                </tr>";
+    try {
+        if ($action == "add") {
+            $sql = "INSERT INTO Treningsokter (medlem_id, trener_id, treningsgruppe, ukedager, start_tid, slutt_tid, sted)
+                    VALUES (:medlem_id, :trener_id, :treningsgruppe, :ukedager, :start_tid, :slutt_tid, :sted)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':medlem_id' => $medlem_id,
+                ':trener_id' => $trener_id,
+                ':treningsgruppe' => $treningsgruppe,
+                ':ukedager' => $ukedager,
+                ':start_tid' => $start_tid,
+                ':slutt_tid' => $slutt_tid,
+                ':sted' => $sted
+            ]);
+        } elseif ($action == "update" && isset($_POST['okt_id'])) {
+            $okt_id = $_POST['okt_id'];
+            $sql = "UPDATE Treningsokter 
+                    SET medlem_id = :medlem_id, trener_id = :trener_id, treningsgruppe = :treningsgruppe, 
+                        ukedager = :ukedager, start_tid = :start_tid, slutt_tid = :slutt_tid, sted = :sted
+                    WHERE okt_id = :okt_id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':medlem_id' => $medlem_id,
+                ':trener_id' => $trener_id,
+                ':treningsgruppe' => $treningsgruppe,
+                ':ukedager' => $ukedager,
+                ':start_tid' => $start_tid,
+                ':slutt_tid' => $slutt_tid,
+                ':sted' => $sted,
+                ':okt_id' => $okt_id
+            ]);
+        } elseif ($action == "delete" && isset($_POST['okt_id'])) {
+            $okt_id = $_POST['okt_id'];
+            $sql = "DELETE FROM Treningsokter WHERE okt_id = :okt_id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([':okt_id' => $okt_id]);
         }
-        ?>
-    </table>
+    } catch (Exception $e) {
+        error_log("Database error: " . $e->getMessage());
+    }
 
-    <br>
-    <a href="add_friidrett_result.php">
-        <button>Legg til nytt resultat</button>
-    </a>
-</body>
-</html>
+    ob_end_clean();
+    header("Location: manage_training_sessions.php");
+    exit();
+}
+?>

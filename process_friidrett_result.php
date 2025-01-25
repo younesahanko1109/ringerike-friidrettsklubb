@@ -18,6 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     try {
         if ($action == "add") {
+            // Legg til nytt resultat
             $sql = "INSERT INTO friidrettresultater (medlem_id, medlemskapstype, navn, dato, sted, ovelse, distanse, startnummer, resultat, plassering)
                     VALUES (:medlem_id, :medlemskapstype, :navn, :dato, :sted, :ovelse, :distanse, :startnummer, :resultat, :plassering)";
             $stmt = $pdo->prepare($sql);
@@ -34,6 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':plassering' => $plassering
             ]);
         } elseif ($action == "update" && $resultat_f_id) {
+            // Oppdater resultat
             $sql = "UPDATE friidrettresultater 
                     SET medlem_id = :medlem_id, medlemskapstype = :medlemskapstype, navn = :navn, dato = :dato, sted = :sted, 
                         ovelse = :ovelse, distanse = :distanse, startnummer = :startnummer, 
@@ -54,6 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':resultat_f_id' => $resultat_f_id
             ]);
         } elseif ($action == "delete" && $resultat_f_id) {
+            // Slett resultat
             $sql = "DELETE FROM friidrettresultater WHERE resultat_f_id = :resultat_f_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':resultat_f_id' => $resultat_f_id]);
