@@ -19,9 +19,8 @@
             $sql = "SELECT medlem_id, navn FROM Medlemmer";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['medlem_id']}' 
-                            data-navn='{$row['navn']}'>
-                            {$row['medlem_id']} - {$row['navn']}
+                echo "<option value='{$row['medlem_id']}' data-navn='{$row['navn']}'>
+                        {$row['medlem_id']} - {$row['navn']}
                     </option>";
             }
             ?>
@@ -37,10 +36,7 @@
             $sql = "SELECT trener_id, navn FROM Trenere";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['trener_id']}' 
-                            data-navn='{$row['navn']}'>
-                            {$row['trener_id']} - {$row['navn']}
-                    </option>";
+                echo "<option value='{$row['trener_id']}'>{$row['trener_id']} - {$row['navn']}</option>";
             }
             ?>
         </select>
