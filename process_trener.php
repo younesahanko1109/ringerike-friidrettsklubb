@@ -29,12 +29,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     WHERE trener_id = :trener_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
-                ':trener_id' => $trener_id,
                 ':navn' => $navn,
                 ':epost' => $epost,
                 ':telefon' => $telefon,
                 ':spesialitet' => $spesialitet,
-                ':erfaring' => $erfaring
+                ':erfaring' => $erfaring,
+				':trener_id' => $trener_id
             ]);
         } elseif ($action == "delete" && $trener_id) {
             $sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
