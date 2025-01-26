@@ -11,6 +11,7 @@
         <tr>
             <th>ID</th>
             <th>Brukernavn</th>
+			<th>Passord</th>
             <th>E-post</th>
             <th>Rolle</th>
             <th>Sist innlogget</th>
@@ -27,8 +28,9 @@
                     <form action='process_admin.php' method='POST'>
                         <td>{$row['admin_id']}</td>
                         <td><input type='text' name='brukernavn' value='{$row['brukernavn']}' required></td>
-                        <td><input type='email' name='epost' value='{$row['epost']}' required></td>
-                        <td><input type='text' name='rolle' value='{$row['rolle']}' required></td>
+						<td><input type='password' name='passord' value='{$row['passord']}' required></td>
+                        <td><input type='email' name='epost' value='{$row['epost']}' required></td>					
+                        <td><input type='text' name='rolle' value='{$row['rolle']}' required></td>						
                         <td>{$row['sist_innlogget']}</td>
                         <td>
                             <input type='hidden' name='admin_id' value='{$row['admin_id']}'>
