@@ -11,7 +11,6 @@
         <tr>
             <th>ID</th>
             <th>Brukernavn</th>
-            <th>Passord</th>
             <th>E-post</th>
             <th>Rolle</th>
             <th>Sist innlogget</th>
@@ -28,8 +27,7 @@
                     <form action='process_admin.php' method='POST'>
                         <td>{$row['admin_id']}</td>
                         <td><input type='text' name='brukernavn' value='{$row['brukernavn']}' required></td>
-                        <td><input type='password' name='passord' placeholder='Nytt passord'></td>
-                        <td><input type='email' name='epost' value='{$row['epost']}'></td>
+                        <td><input type='email' name='epost' value='{$row['epost']}' required></td>
                         <td><input type='text' name='rolle' value='{$row['rolle']}' required></td>
                         <td>{$row['sist_innlogget']}</td>
                         <td>
@@ -47,7 +45,7 @@
     <a href="add_admin.php">
         <button>Legg til ny administrator</button>
     </a>
-	<br>
+    <br>
     <a href="index.php">
         <button>Tilbake til forsiden</button>
     </a>

@@ -18,31 +18,38 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':brukernavn' => $brukernavn,
-                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT), // Hash passordet
                 ':epost' => $epost,
                 ':rolle' => $rolle
             ]);
+            echo "Administrator lagt til!";
         } elseif ($action == "update" && $admin_id) {
             // Oppdater admin
             $sql = "UPDATE administratorer 
-                    SET brukernavn = :brukernavn, passord = :passord, epost = :epost, rolle = :rolle
+                    SET brukernavn = :brukernavn, 
+                        passord = :passord, 
+                        epost = :epost, 
+                        rolle = :rolle
                     WHERE admin_id = :admin_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':brukernavn' => $brukernavn,
-                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT), // Hash passordet
                 ':epost' => $epost,
                 ':rolle' => $rolle,
                 ':admin_id' => $admin_id
             ]);
+            echo "Administrator oppdatert!";
         } elseif ($action == "delete" && $admin_id) {
             // Slett admin
             $sql = "DELETE FROM administratorer WHERE admin_id = :admin_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':admin_id' => $admin_id]);
+            echo "Administrator slettet!";
         }
     } catch (Exception $e) {
         error_log("Database error: " . $e->getMessage());
+        echo "En feil oppstod: " . $e->getMessage();
     }
 
     ob_end_clean(); // Tøm output buffer før omdirigering

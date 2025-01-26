@@ -18,7 +18,7 @@
         <input type="password" name="passord" required>
 
         <label for="epost">E-post:</label>
-        <input type="email" name="epost">
+        <input type="email" name="epost" required>
 
         <label for="rolle">Rolle:</label>
         <input type="text" name="rolle" value="standard" required>
