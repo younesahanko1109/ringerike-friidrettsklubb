@@ -21,7 +21,7 @@
         <?php
         require 'supabase_connect.php';
 
-        $sql = "SELECT * FROM Medlemmer ORDER BY medlem_id ASC";
+        $sql = "SELECT * FROM administratorer";
         $stmt = $pdo->query($sql);
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             echo "<tr>
