@@ -46,7 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':start_tid' => $start_tid,
                 ':slutt_tid' => $slutt_tid,
                 ':sted' => $sted,
-				':okt_id' => $okt_id,
+				':okt_id' => $okt_id
             ]);
         } elseif ($action == "delete" && $okt_id) {
             $sql = "DELETE FROM Treningsokter WHERE okt_id = :okt_id";
