@@ -16,7 +16,6 @@
             <th>Type</th>
             <th>Status</th>
             <th>Referansenummer</th>
-            <th>Handling</th>
         </tr>
 
         <?php

@@ -39,7 +39,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     WHERE okt_id = :okt_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
-                ':okt_id' => $okt_id,
                 ':medlem_id' => $medlem_id,
                 ':trener_id' => $trener_id,
                 ':treningsgruppe' => $treningsgruppe,
@@ -47,6 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':start_tid' => $start_tid,
                 ':slutt_tid' => $slutt_tid,
                 ':sted' => $sted,
+				':okt_id' => $okt_id,
             ]);
         } elseif ($action == "delete" && $okt_id) {
             $sql = "DELETE FROM Treningsokter WHERE okt_id = :okt_id";
