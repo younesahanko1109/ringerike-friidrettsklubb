@@ -3,20 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel</title>
+    <title>Velkommen</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Velkommen til Admin-panelet</h1>
-    <ul>
-        <li><a href="add_members.php">Legg til Medlem</a></li>
-        <li><a href="add_friidrett_result.php">Legg til Friidrett Resultat</a></li>
-        <li><a href="add_bootcamp_result.php">Legg til Bootcamp Resultat</a></li>
-        <li><a href="add_payment.php">Legg til Betaling</a></li>
-		<li><a href="add_trener.php">Legg til Trener</a></li>
-		<li><a href="add_training_session.php">Legg til Treningsøkter</a></li>
-		<li><a href="add_admin.php">Legg til Admin</a></li>
-		
-    </ul>
+    <div class="container">
+        <h1>Velkommen</h1>
+        <p>Vennligst velg en av følgende handlinger:</p>
+        <div class="buttons">
+            <a href="login.php" class="button">Logg Inn</a>
+            <a href="create_user.php" class="button">Opprett Bruker</a>
+        </div>
+    </div>
 </body>
 </html>
