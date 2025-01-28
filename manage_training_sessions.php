@@ -23,7 +23,7 @@
         <?php
         require 'supabase_connect.php';
 
-        $sql = "SELECT * FROM Treningsokter";
+        $sql = "SELECT * FROM Treningsokter ORDER BY okt_id ASC";
         $stmt = $pdo->query($sql);
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             echo "<tr>
