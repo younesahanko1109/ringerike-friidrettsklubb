@@ -1,42 +1,40 @@
+<?php
+session_start();
+require 'supabase_connect.php';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $brukernavn = $_POST['brukernavn'] ?? '';
+    $passord = $_POST['passord'] ?? '';
+
+    $sql = "SELECT * FROM administratorer WHERE brukernavn = :brukernavn";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([':brukernavn' => $brukernavn]);
+    $admin = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($admin && password_verify($passord, $admin['passord'])) {
+        $_SESSION['admin_id'] = $admin['admin_id'];
+        $_SESSION['brukernavn'] = $admin['brukernavn'];
+        header("Location: start_side.php");
+        exit();
+    } else {
+        echo "Feil brukernavn eller passord.";
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="no">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logg Inn</title>
-    <link rel="stylesheet" href="styles.css">
-    <script>
-        // Funksjon for å oppdatere felt og plassholdere basert på valgt rolle
-        function updateInputLabel() {
-            const role = document.getElementById('role').value;
-            const label = document.getElementById('label-input');
-            const input = document.getElementById('email_or_username');
-            const passwordInput = document.getElementById('password');
-
-            if (role === 'admin') {
-                label.textContent = 'Oppgi brukernavn';
-                input.placeholder = 'Brukernavn';
-                passwordInput.placeholder = 'Admin-passord';
-            } else {
-                label.textContent = 'Oppgi e-post';
-                input.placeholder = 'E-post';
-                passwordInput.placeholder = 'Medlems-passord';
-            }
-        }
-    </script>
+    <title>Logg inn</title>
 </head>
 <body>
-    <form action="process_login.php" method="POST">
-    <h1>Logg Inn</h1>
-    <label for="role">Velg Rolle</label>
-    <select id="role" name="role" required>
-        <option value="admin">Admin</option>
-    </select>
-    <label id="label-input" for="email_or_username">Oppgi brukernavn</label>
-    <input type="text" id="email_or_username" name="email_or_username" placeholder="Brukernavn" required>
-    <label for="password">Passord</label>
-    <input type="password" id="password" name="password" placeholder="Admin-passord" required>
-    <button type="submit">Logg Inn</button>
-	</form>
+    <h2>Administratorinnlogging</h2>
+    <form action="login.php" method="POST">
+        <label for="brukernavn">Brukernavn:</label>
+        <input type="text" name="brukernavn" required>
+        <label for="passord">Passord:</label>
+        <input type="password" name="passord" required>
+        <button type="submit">Logg inn</button>
+    </form>
 </body>
 </html>
