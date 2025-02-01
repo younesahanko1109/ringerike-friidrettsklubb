@@ -1,6 +1,6 @@
 <?php
 ob_start(); // Start output buffering
-require 'supabase_connect.php';
+require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $action = $_POST['action'];

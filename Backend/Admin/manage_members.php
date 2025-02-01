@@ -23,7 +23,8 @@
         </tr>
 
         <?php
-        require 'supabase_connect.php';
+        require __DIR__ . '/../supabase_connect.php';
+
 
         $sql = "SELECT * FROM Medlemmer ORDER BY medlem_id ASC";
         $stmt = $pdo->query($sql);
@@ -57,7 +58,7 @@
     </a>
 	
 	<br>
-    <a href="index.php">
+    <a href="start_side.php">
         <button>Tilbake til forsiden</button>
     </a>
 </body>
