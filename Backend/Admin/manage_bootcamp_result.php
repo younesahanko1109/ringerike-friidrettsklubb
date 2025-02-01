@@ -21,7 +21,7 @@
         </tr>
 
         <?php
-        require 'supabase_connect.php';
+        require __DIR__ . '/../supabase_connect.php';
 
         $sql = "SELECT * FROM Bootcampresultater ORDER BY resultat_b_id ASC";
         $stmt = $pdo->query($sql);

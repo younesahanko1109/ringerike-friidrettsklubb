@@ -15,7 +15,7 @@
         <select name="medlem_id" id="medlem_id" required>
             <option value="">Velg medlemID</option>
             <?php
-            require 'supabase_connect.php';
+            require __DIR__ . '/../supabase_connect.php';
             $sql = "SELECT medlem_id, navn FROM Medlemmer";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

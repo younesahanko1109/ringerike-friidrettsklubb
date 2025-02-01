@@ -19,7 +19,7 @@
         </tr>
 
         <?php
-        require 'supabase_connect.php';
+        require __DIR__ . '/../supabase_connect.php';
 
         $sql = "SELECT * FROM administratorer ORDER BY admin_id ASC";
         $stmt = $pdo->query($sql);
