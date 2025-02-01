@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['admin_id'])) {
-    header("Location: /Backend/login.php");
+    header("Location: /Backend/bruker_login.php");
     exit();
 }
 ?>

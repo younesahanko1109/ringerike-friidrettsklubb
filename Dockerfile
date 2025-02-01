@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-install pdo pdo_pgsql
 
 # Kopier prosjektfilene til serveren
-COPY Backend/ /var/www/html/
+COPY index.php /var/www/html/index.php
 
 
 # Sett arbeidskatalogen
