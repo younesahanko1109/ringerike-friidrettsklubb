@@ -14,6 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($admin && $passord === $admin['passord']) { 
         $_SESSION['admin_id'] = $admin['admin_id'];
         $_SESSION['brukernavn'] = $admin['brukernavn'];
+		$baseUrl = "/BOP3000/ringerike-friidrettsklubb/Backend/Admin/";
         header("Location: start_side.php");
         exit();
     } else {
