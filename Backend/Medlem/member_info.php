@@ -35,7 +35,7 @@ $treningsokter = $stmt_trening->fetchAll(PDO::FETCH_ASSOC);
     <title>Medlemsinformasjon</title>
 </head>
 <body>
-    <h2>Velkommen, <?php echo htmlspecialchars($_SESSION['navn'] = $member['navn']; ?>!</h2>
+    <h2>Velkommen, <?php echo htmlspecialchars($_SESSION['brukernavn']); ?>!</h2>
 
     <h3>Dine Friidrettsresultater</h3>
     <ul>
