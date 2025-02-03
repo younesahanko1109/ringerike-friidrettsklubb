@@ -1,0 +1,82 @@
+-- Opprett tabellen Medlemmer
+CREATE TABLE Medlemmer (
+    medlem_id SERIAL PRIMARY KEY,
+    medlemskapstype VARCHAR(30),
+    navn VARCHAR(40) NOT NULL,
+    epost VARCHAR(35) UNIQUE,
+    passord VARCHAR(35),
+    telefon VARCHAR(10) UNIQUE,
+    fodselstall INT NOT NULL,
+    pris DECIMAL(10, 2) NOT NULL,
+    beskrivelse TEXT,
+    registreringsdato DATE DEFAULT CURRENT_DATE
+);
+
+-- Opprett tabellen FriidrettResultater
+CREATE TABLE FriidrettResultater (
+    resultat_f_id SERIAL PRIMARY KEY,
+    medlem_id INT NOT NULL,
+    medlemskapstype VARCHAR(30),
+    navn VARCHAR(40) NOT NULL,
+    dato DATE NOT NULL,
+    sted VARCHAR(40) NOT NULL,
+    ovelse VARCHAR(30) NOT NULL,
+    distanse INT,
+    startnummer INT,
+    resultat DECIMAL(10, 2) NOT NULL,
+    plassering INT,
+    registreringsdato TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_friidrett_medlem FOREIGN KEY (medlem_id) REFERENCES Medlemmer(medlem_id) ON DELETE CASCADE
+);
+
+-- Opprett tabellen BootcampResultater
+CREATE TABLE BootcampResultater (
+    resultat_b_id SERIAL PRIMARY KEY,
+    medlem_id INT NOT NULL,
+    medlemskapstype VARCHAR(30),
+    navn VARCHAR(40) NOT NULL,
+    dato DATE NOT NULL,
+    sted VARCHAR(40) NOT NULL,
+    intensitet VARCHAR(20),
+    ovelse VARCHAR(40),
+    prestasjon VARCHAR(30),
+    registreringsdato TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_bootcamp_medlem FOREIGN KEY (medlem_id) REFERENCES Medlemmer(medlem_id) ON DELETE CASCADE
+);
+
+-- Opprett tabellen Trenere
+CREATE TABLE Trenere (
+    trener_id SERIAL PRIMARY KEY,
+    navn VARCHAR(40) NOT NULL,
+    epost VARCHAR(35) NOT NULL,
+    telefon VARCHAR(10) NOT NULL,
+    spesialitet VARCHAR(100),
+    erfaring TEXT
+);
+
+-- Opprett tabellen Treningsokter
+CREATE TABLE Treningsokter (
+    okt_id SERIAL PRIMARY KEY,
+    medlem_id INT NOT NULL,
+    trener_id INT NOT NULL,
+    treningsgruppe VARCHAR(30) NOT NULL,
+    ukedager VARCHAR(30) NOT NULL,
+    start_tid TIME NOT NULL,
+    slutt_tid TIME NOT NULL,
+    sted VARCHAR(50) NOT NULL,
+    CONSTRAINT fk_treningsokter_medlemmer FOREIGN KEY (medlem_id) REFERENCES Medlemmer(medlem_id) ON DELETE CASCADE,
+    CONSTRAINT fk_treningsokter_trenere FOREIGN KEY (trener_id) REFERENCES Trenere(trener_id)
+);
+
+-- Opprett tabellen Betalinger
+CREATE TABLE Betalinger (
+    betaling_id SERIAL PRIMARY KEY,
+    medlem_id INT NOT NULL,
+    belop DECIMAL(10, 2) NOT NULL,
+    dato DATE NOT NULL,
+    type VARCHAR(30) NOT NULL,
+    status VARCHAR(15) DEFAULT 'ventende',
+    referansenummer VARCHAR(20) UNIQUE,
+    CONSTRAINT fk_betalinger_medlemmer FOREIGN KEY (medlem_id) REFERENCES Medlemmer(medlem_id) ON DELETE CASCADE
+);
+
