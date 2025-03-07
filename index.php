@@ -2,7 +2,7 @@
 <html lang="no">
 
 <?php $title = "Hjem";
-include 'ha_med/head.inc.php';
+include 'Frontend/ha_med/head.inc.php';
 
 ?>
 
@@ -69,7 +69,7 @@ nav ul li:hover {
 <body>
 
     <?php $title = "Hjem";
-include 'ha_med/navbar.inc.php';
+include 'Frontend/ha_med/navbar.inc.php';
 
 ?>
 
