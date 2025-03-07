@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="no">
 
-<?php $title = "Hjem";
-include 'Frontend/ha_med/head.inc.php';
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Ringerike Friidrettsklubb </title>
 
-?>
+</head>
 
 <style>
 body {
@@ -68,10 +70,21 @@ nav ul li:hover {
 
 <body>
 
-    <?php $title = "Hjem";
-include 'Frontend/ha_med/navbar.inc.php';
-
-?>
+    <header>
+        <div class="logo">
+            <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
+            <span>Ringerike Friidrettsklubb</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.php">Hjem</a></li>
+                <li><a href="Backend/bruker_login.php">Logg inn</a></li>
+                <li><a href="nyheter.php">Nyheter</a></li>
+                <li><a href="Trenere.html">Trenere</a></li>
+                <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <main>
         <h2>Velkommen!</h2>
