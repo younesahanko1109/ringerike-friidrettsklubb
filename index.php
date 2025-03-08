@@ -65,6 +65,110 @@ nav ul li:hover {
     border: 2px solid white;
     border-radius: 5px;
 }
+
+
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(to bottom right, #d9eaff, #ffffff);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 3rem;
+    color: #0056b3;
+}
+
+.hero p {
+    margin: 20px 0;
+    font-size: 1.2rem;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.buttons a {
+    padding: 15px 25px;
+    background-color: #0056b3;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: transform 0.3s, background-color 0.3s;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.buttons a:hover {
+    background-color: #003d80;
+    transform: scale(1.05);
+}
+
+.membership-banner {
+    position: relative;
+    text-align: center;
+    color: white;
+    margin: 40px 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.membership-banner img {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    display: block;
+    filter: brightness(70%);
+}
+
+.membership-banner .text-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: 10px;
+}
+
+.membership-banner .text-overlay a {
+    margin-top: 15px;
+    /* Øker avstanden mellom teksten og knappen */
+    display: inline-block;
+    /* Sørger for at margin-top fungerer */
+}
+
+.membership-banner h2 {
+    font-size: 2rem;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.membership-banner p {
+    font-size: 1rem;
+    margin: 10px 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.membership-banner a {
+    padding: 12px 25px;
+    background-color: #ffcc00;
+    color: #0056b3;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.membership-banner a:hover {
+    background-color: #ffaa00;
+    transform: scale(1.1);
+}
 </style>
 </head>
 
@@ -72,7 +176,7 @@ nav ul li:hover {
 
     <header>
         <div class="logo">
-            <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
+            <img src="Frontend/Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
             <span>Ringerike Friidrettsklubb</span>
         </div>
         <nav>
@@ -85,6 +189,27 @@ nav ul li:hover {
             </ul>
         </nav>
     </header>
+
+    <div class="hero">
+        <h1>Velkommen til Ringerike Friidrettsklubb</h1>
+        <p>Opplev gleden ved friidrett! Bli med i dag.</p>
+        <div class="buttons">
+            <a href="medlem.html">Bli medlem</a>
+            <a href="Backend/bruker_login.php">Logg inn</a>
+            <a href="#">Arrangement</a>
+        </div>
+
+        <div class="membership-banner">
+            <img src="Frontend/Bilder/membership-image.jpg" alt="Bli medlem" />
+            <div class="text-overlay">
+                <h2>Bli en del av fellesskapet!</h2>
+                <p>Opplev gleden ved friidrett og bli en del av vårt engasjerte lag.</p>
+                <a href="#">Meld deg inn nå</a>
+            </div>
+        </div>
+
+    </div>
+
 
     <main>
         <h2>Velkommen!</h2>
