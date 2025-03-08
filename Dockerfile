@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y \
 # Kopier prosjektfilene til serveren
 COPY index.php /var/www/html/index.php
 COPY Backend/ /var/www/html/Backend/
-
+COPY Frontend/ /var/www/html/Frontend/
 # Sett arbeidskatalogen
 WORKDIR /var/www/html
 
