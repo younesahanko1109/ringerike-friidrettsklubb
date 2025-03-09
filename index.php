@@ -314,10 +314,7 @@ footer {
     </div>
 
 
-    <main>
-        <h2>Velkommen!</h2>
-        <p>Dette er hjemmesiden til Ringerike Friidrettsklubb.</p>
-    </main>
+
 
 </body>
 
