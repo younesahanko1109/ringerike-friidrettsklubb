@@ -273,7 +273,6 @@ footer {
     color: #ffcc00;
 }
 </style>
-</head>
 
 <body>
 
