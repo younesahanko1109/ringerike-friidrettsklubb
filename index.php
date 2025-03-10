@@ -284,7 +284,7 @@ footer {
         <nav>
             <ul>
                 <li><a href="index.php">Hjem</a></li>
-                <li><a href="Backend/bruker_login.php">Logg inn</a></li>
+                <li><a href="Backend/login.php">Logg inn</a></li>
                 <li><a href="nyheter.php">Nyheter</a></li>
                 <li><a href="Trenere.html">Trenere</a></li>
                 <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
