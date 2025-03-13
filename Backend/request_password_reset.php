@@ -3,7 +3,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'] ?? '';
 
     if (!empty($email)) {
-        $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.coo";
+        $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
         $supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV6YWVxanViYnJneWVueHBqc2l0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzY5NDA2MDYsImV4cCI6MjA1MjUxNjYwNn0.Y0mLJ6GQLxXDPdpCXre8HfFZLH5Uly8O3KaYIZUiMp8";
 
         $data = ["email" => $email];
