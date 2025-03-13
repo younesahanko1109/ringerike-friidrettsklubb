@@ -50,5 +50,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <input type="password" name="passord" required>
         <button type="submit">Logg inn</button>
     </form>
+	<p>Follow this link to reset the password for your user:</p>
+<p><a href="{{ .ConfirmationURL }}">Reset Password</a></p>
+
 </body>
 </html>
