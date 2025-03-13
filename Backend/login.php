@@ -50,8 +50,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <input type="password" name="passord" required>
         <button type="submit">Logg inn</button>
     </form>
-	<p>Follow this link to reset the password for your user:</p>
-<p><a href="{{ .ConfirmationURL }}">Reset Password</a></p>
-
+    <h3>Glemt passord?</h3>
+    <form action="request_password_reset.php" method="POST">
+        <label for="email">E-postadresse:</label>
+        <input type="email" name="email" required>
+        <button type="submit">Send tilbakestillingslenke</button>
+    </form>
 </body>
 </html>
