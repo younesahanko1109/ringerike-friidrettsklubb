@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="no">
+
 <head>
     <meta charset="UTF-8">
     <title>Administrer Administratorer</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <h2>Administrer Administratorer</h2>
     <table border="1">
         <tr>
             <th>ID</th>
             <th>Brukernavn</th>
-			<th>Passord</th>
+            <th>Passord</th>
             <th>E-post</th>
             <th>Rolle</th>
             <th>Sist innlogget</th>
@@ -52,4 +54,5 @@
         <button>Tilbake til forsiden</button>
     </a>
 </body>
+
 </html>

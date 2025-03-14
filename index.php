@@ -2,10 +2,9 @@
 <html lang="no">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Ringerike Friidrettsklubb </title>
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ringerike Friidrettsklubb</title>
 </head>
 
 <style>
@@ -66,14 +65,15 @@ nav ul li:hover {
     border-radius: 5px;
 }
 
-
 .hero {
     text-align: center;
     padding: 50px 20px;
     background: linear-gradient(to bottom right, #d9eaff, #ffffff);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    color: white;
 }
 
+/* Sørg for at tekstene i hero er hvite */
 .hero h1 {
     margin: 0;
     font-size: 3rem;
@@ -81,17 +81,17 @@ nav ul li:hover {
 }
 
 .hero p {
+    color: #0056b3;
     margin: 20px 0;
     font-size: 1.2rem;
 }
 
-.buttons {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-top: 20px;
+p.tilbud_hos_oss {
+    margin-top: 80px;
+    font-size: 2rem;
 }
 
+/* Knappene i hero */
 .buttons a {
     padding: 15px 25px;
     background-color: #0056b3;
@@ -108,66 +108,63 @@ nav ul li:hover {
     transform: scale(1.05);
 }
 
-.membership-banner {
-    position: relative;
-    text-align: center;
-    color: white;
-    margin: 40px 20px;
-    border-radius: 10px;
-    overflow: hidden;
+/* Trenerseksjonen */
+.trainer-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    padding-top: 30px;
 }
 
-.membership-banner img {
-    width: 100%;
-    max-width: 1000px;
-    margin: auto;
-    display: block;
-    filter: brightness(70%);
+/* Kortene */
+/* Starttilstand: Skjult med opacity 0 og litt nede */
+.trainer-card img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+    /* Starter litt nede og mindre */
+    animation: popUp 1s ease-out forwards;
 }
 
-.membership-banner .text-overlay {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    padding: 10px;
+/* Forskjellig delay for hvert bilde slik at de popper opp én etter én */
+.trainer-card:nth-child(1) img {
+    animation-delay: 0.5s;
 }
 
-.membership-banner .text-overlay a {
-    margin-top: 15px;
-    /* Øker avstanden mellom teksten og knappen */
-    display: inline-block;
-    /* Sørger for at margin-top fungerer */
+.trainer-card:nth-child(2) img {
+    animation-delay: 1s;
 }
 
-.membership-banner h2 {
-    font-size: 2rem;
-    margin: 0;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+.trainer-card:nth-child(3) img {
+    animation-delay: 1.5s;
 }
 
-.membership-banner p {
-    font-size: 1rem;
-    margin: 10px 0;
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+/* Pop-up animasjon */
+@keyframes popUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
-.membership-banner a {
-    padding: 12px 25px;
-    background-color: #ffcc00;
-    color: #0056b3;
-    text-decoration: none;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 30px;
-    transition: background-color 0.3s, transform 0.3s;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-}
-
-.membership-banner a:hover {
-    background-color: #ffaa00;
-    transform: scale(1.1);
+/* Profilbildene i trenerkortene */
+.trainer-card img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
 }
 
 footer {
@@ -275,7 +272,6 @@ footer {
 </style>
 
 <body>
-
     <header>
         <div class="logo">
             <img src="Frontend/Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
@@ -301,58 +297,68 @@ footer {
             <a href="#">Arrangement</a>
         </div>
 
-        <div class="membership-banner">
-            <img src="Frontend/Bilder/membership-image.jpg" alt="Bli medlem" />
-            <div class="text-overlay">
-                <h2>Bli en del av fellesskapet!</h2>
-                <p>Opplev gleden ved friidrett og bli en del av vårt engasjerte lag.</p>
-                <a href="#">Meld deg inn nå</a>
+        <p class="tilbud_hos_oss">Tilbud hos oss</p>
+
+        <!-- Trenerseksjon flyttet inn i hero -->
+        <section class="trainer-section">
+            <div class="trainer-card" onclick="window.location.href='ola.html'">
+                <img src="Frontend/Bilder/running.png" alt="Trener 1" />
+                <p>Løping</p>
+            </div>
+
+            <div class="trainer-card" onclick="window.location.href='oliver.html'">
+                <img src="Frontend/Bilder/kule.jpg" alt="Trener 2" />
+
+                <p>Kulestøt</p>
+            </div>
+
+            <div class="trainer-card" onclick="window.location.href='valentin.html'">
+                <img src="Frontend/Bilder/Stille_lengde.jpg" alt="Trener 3" />
+
+                <p>Hopp</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Kontakt Oss</h3>
+                <p>Epost: oliverkjos@gmail.com</p>
+                <p>Tlf: +47XXXXXXXX</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Nyttige Lenker</h3>
+                <ul>
+                    <li><a href="index.php">Hjem</a></li>
+                    <li><a href="medlem.html">Bli Medlem</a></li>
+                    <li><a href="nyheter.html">Nyheter</a></li>
+                    <li><a href="Trenere.html">Trenere</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Meld deg på Nyhetsbrev</h3>
+                <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
+                <form action="#" method="post">
+                    <input type="email" placeholder="Skriv inn e-post" required />
+                    <button type="submit">Abonner</button>
+                </form>
             </div>
         </div>
 
-    </div>
-
-
-
-
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="#" class="facebook">Facebook</a>
+                <a href="#" class="instagram">Instagram</a>
+                <a href="#" class="twitter">Twitter</a>
+            </div>
+            <p>
+                &copy; 2024 Ringerike Friidrettsklubb. Alle rettigheter reservert.
+            </p>
+        </div>
+    </footer>
 </body>
-
-<footer>
-    <div class="footer-container">
-        <div class="footer-section">
-            <h3>Kontakt Oss</h3>
-            <p>Epost: oliverkjos@gmail.com</p>
-            <p>Tlf: +47XXXXXXXX</p>
-        </div>
-
-        <div class="footer-section">
-            <h3>Nyttige Lenker</h3>
-            <ul>
-                <li><a href="index.php">Hjem</a></li>
-                <li><a href="medlem.html">Bli Medlem</a></li>
-                <li><a href="nyheter.html">Nyheter</a></li>
-                <li><a href="Trenere.html">Trenere</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-section">
-            <h3>Meld deg på Nyhetsbrev</h3>
-            <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
-            <form action="#" method="post">
-                <input type="email" placeholder="Skriv inn e-post" required>
-                <button type="submit">Abonner</button>
-            </form>
-        </div>
-    </div>
-
-    <div class="footer-bottom">
-        <div class="social-icons">
-            <a href="#" class="facebook">Facebook</a>
-            <a href="#" class="instagram">Instagram</a>
-            <a href="#" class="twitter">Twitter</a>
-        </div>
-        <p>&copy; 2024 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
-    </div>
-</footer>
 
 </html>
