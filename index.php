@@ -274,7 +274,7 @@ footer {
 <body>
     <header>
         <div class="logo">
-            <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
+            <img src="Frontend/Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
             <span>Ringerike Friidrettsklubb</span>
         </div>
         <nav>
@@ -302,18 +302,18 @@ footer {
         <!-- Trenerseksjon flyttet inn i hero -->
         <section class="trainer-section">
             <div class="trainer-card" onclick="window.location.href='ola.html'">
-                <img src="Bilder/running.png" alt="Trener 1" />
+                <img src="Frontend/Bilder/running.png" alt="Trener 1" />
                 <p>Løping</p>
             </div>
 
             <div class="trainer-card" onclick="window.location.href='oliver.html'">
-                <img src="Bilder/kule.jpg" alt="Trener 2" />
+                <img src="Frontend/Bilder/kule.jpg" alt="Trener 2" />
 
                 <p>Kulestøt</p>
             </div>
 
             <div class="trainer-card" onclick="window.location.href='valentin.html'">
-                <img src="Bilder/Stille_lengde.jpg" alt="Trener 3" />
+                <img src="Frontend/Bilder/Stille_lengde.jpg" alt="Trener 3" />
 
                 <p>Hopp</p>
             </div>
