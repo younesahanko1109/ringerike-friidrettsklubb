@@ -186,6 +186,12 @@ form {
                 <input type="password" name="passord" class="input-box" placeholder="Passord" required />
                 <button type="submit" class="login-btn">Logg inn</button>
             </form>
+            <h3>Glemt passord?</h3>
+            <form action="request_password_reset.php" method="POST">
+                <label for="email">E-postadresse:</label>
+                <input type="email" name="email" required>
+                <button type="submit">Send tilbakestillingslenke</button>
+            </form>
 
             <p class="register-link">
                 Ikke medlem? <a href="create_user.php">Registrer deg her!</a>
