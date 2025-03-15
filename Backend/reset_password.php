@@ -1,3 +1,20 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Tilbakestill Passord</title>
+    <script>
+        // Hent token fra URL-hashen (#access_token=XYZ) og legg det i ?access_token=XYZ
+        if (window.location.hash) {
+            const params = new URLSearchParams(window.location.hash.substring(1)); // Fjern #
+            const accessToken = params.get("access_token");
+            if (accessToken) {
+                window.location.href = window.location.pathname + "?access_token=" + accessToken;
+            }
+        }
+    </script>
+</head>
+<body>
 <?php
 require 'supabase_connect.php'; // Koble til databasen
 
@@ -46,13 +63,6 @@ $email = $responseData['email'];
 
 // 3️⃣ VIS SKJEMA HVIS TOKEN ER GYLDIG
 ?>
-<!DOCTYPE html>
-<html lang="no">
-<head>
-    <meta charset="UTF-8">
-    <title>Tilbakestill Passord</title>
-</head>
-<body>
     <h2>Tilbakestill Passord</h2>
     <form action="reset_password.php?access_token=<?php echo htmlspecialchars($access_token); ?>" method="POST">
         <label for="new_password">Nytt passord:</label>
