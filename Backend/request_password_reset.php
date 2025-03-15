@@ -1,12 +1,12 @@
 <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    require 'supabase_connect.php';  // Inkluder din Supabase-tilkobling
+    require 'supabase_connect.php';  // Inkluder Supabase-tilkobling
 
     $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
 
     if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-        $supabaseKey = "DIN_SUPABASE_ANON_KEY"; // Bytt ut med riktig nøkkel
+        $supabaseKey = getenv('SUPABASE_ANON_KEY'); // Hent riktig API-nøkkel fra miljøvariabler
 
         $data = ["email" => $email];
 
@@ -26,10 +26,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
 
+        $responseData = json_decode($result, true); // Konverter responsen til JSON
+
         if ($httpCode === 200) {
             echo "En e-post med tilbakestillingslenke har blitt sendt til $email.";
         } else {
-            echo "Kunne ikke sende tilbakestillings-e-post. Sjekk at e-posten er registrert.";
+            echo "Kunne ikke sende e-post. Feilmelding: ";
+            print_r($responseData); // Vis Supabase sin feilmelding
         }
     } else {
         echo "Vennligst skriv inn en gyldig e-postadresse.";
