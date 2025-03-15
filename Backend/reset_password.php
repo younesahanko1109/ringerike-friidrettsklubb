@@ -22,7 +22,7 @@ require 'supabase_connect.php'; // Koble til databasen
 $access_token = $_GET['access_token'] ?? null;
 
 if (!$access_token) {
-    echo "❌ Ingen token funnet i URL.";
+    echo "Ingen token funnet i URL.";
     exit();
 }
 
@@ -47,14 +47,11 @@ curl_close($ch);
 
 $responseData = json_decode($response, true);
 
-// Debugging: Skriv ut hva Supabase svarer
-echo "<pre>";
-print_r($responseData);
-echo "</pre>";
 
-// 2️⃣ SJEKK OM TOKEN ER GYLDIG
+
+// SJEKK OM TOKEN ER GYLDIG
 if ($httpCode !== 200 || !isset($responseData['email'])) {
-    echo "❌ Ugyldig eller utløpt lenke.";
+    echo "Ugyldig eller utløpt lenke.";
     exit();
 }
 
@@ -67,37 +64,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['new_password'])) {
     $confirm_password = $_POST['confirm_password'];
 
     if (empty($new_password) || empty($confirm_password)) {
-        echo "❌ Vennligst fyll inn alle feltene.";
+        echo "Vennligst fyll inn alle feltene.";
         exit();
     }
 
     if ($new_password !== $confirm_password) {
-        echo "❌ Passordene samsvarer ikke.";
+        echo "Passordene samsvarer ikke.";
         exit();
     }
 
-    // 🚀 1️⃣ Sjekk om e-posten finnes i Medlemmer-tabellen
+    // Sjekk om e-posten finnes i Medlemmer-tabellen
     $check_sql = "SELECT * FROM Medlemmer WHERE epost = :email";
     $check_stmt = $pdo->prepare($check_sql);
     $check_stmt->execute([':email' => $email]);
 
     if ($check_stmt->rowCount() === 0) {
-        echo "❌ Fant ikke brukeren i medlemmer-tabellen.";
+        echo "Fant ikke brukeren i medlemmer-tabellen.";
         exit();
     }
 
-    // 🚀 2️⃣ Oppdater passordet i medlemmer-tabellen
+    // Oppdater passordet i medlemmer-tabellen
     $update_sql = "UPDATE Medlemmer SET passord = :new_password WHERE epost = :email";
     $update_stmt = $pdo->prepare($update_sql);
     $success = $update_stmt->execute([
-        ':new_password' => $new_password, // 📌 MERK: Bør hashe passordet senere
+        ':new_password' => $new_password, // MERK: Bør hashe passordet senere
         ':email' => $email
     ]);
 
     if ($success) {
-        echo "✅ Passordet ditt er oppdatert! <a href='login.php'>Gå til innlogging</a>";
+        echo "Passordet ditt er oppdatert! <a href='login.php'>Gå til innlogging</a>";
     } else {
-        echo "❌ Klarte ikke å oppdatere passordet.";
+        echo "Klarte ikke å oppdatere passordet.";
     }
     exit();
 }
