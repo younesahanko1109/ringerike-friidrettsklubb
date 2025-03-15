@@ -61,7 +61,46 @@ if ($httpCode !== 200 || !isset($responseData['email'])) {
 // Hent e-post fra tokenet
 $email = $responseData['email'];
 
-// 3️⃣ VIS SKJEMA HVIS TOKEN ER GYLDIG
+// Hvis skjemaet blir sendt inn:
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['new_password'])) {
+    $new_password = $_POST['new_password'];
+    $confirm_password = $_POST['confirm_password'];
+
+    if (empty($new_password) || empty($confirm_password)) {
+        echo "❌ Vennligst fyll inn alle feltene.";
+        exit();
+    }
+
+    if ($new_password !== $confirm_password) {
+        echo "❌ Passordene samsvarer ikke.";
+        exit();
+    }
+
+    // 🚀 1️⃣ Sjekk om e-posten finnes i Medlemmer-tabellen
+    $check_sql = "SELECT * FROM Medlemmer WHERE epost = :email";
+    $check_stmt = $pdo->prepare($check_sql);
+    $check_stmt->execute([':email' => $email]);
+
+    if ($check_stmt->rowCount() === 0) {
+        echo "❌ Fant ikke brukeren i medlemmer-tabellen.";
+        exit();
+    }
+
+    // 🚀 2️⃣ Oppdater passordet i medlemmer-tabellen
+    $update_sql = "UPDATE Medlemmer SET passord = :new_password WHERE epost = :email";
+    $update_stmt = $pdo->prepare($update_sql);
+    $success = $update_stmt->execute([
+        ':new_password' => $new_password, // 📌 MERK: Bør hashe passordet senere
+        ':email' => $email
+    ]);
+
+    if ($success) {
+        echo "✅ Passordet ditt er oppdatert! <a href='login.php'>Gå til innlogging</a>";
+    } else {
+        echo "❌ Klarte ikke å oppdatere passordet.";
+    }
+    exit();
+}
 ?>
     <h2>Tilbakestill Passord</h2>
     <form action="reset_password.php?access_token=<?php echo htmlspecialchars($access_token); ?>" method="POST">
