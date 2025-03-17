@@ -16,13 +16,12 @@ if (!isset($_SESSION['admin_id'])) {
 <body>
     <h1>Velkommen til Admin-panelet</h1>
     <ul>
-        <li><a href="add_treningsgruppe.php">Legg til Admin</a></li>
+        <li><a href="add_treningsgruppe.php">Legg til treningsgruppe</a></li>
 		<li><a href="add_members.php">Legg til Medlem</a></li>
         <li><a href="add_friidrett_result.php">Legg til Friidrett Resultat</a></li>
         <li><a href="add_bootcamp_result.php">Legg til Bootcamp Resultat</a></li>
         <li><a href="add_payment.php">Legg til Betaling</a></li>
 		<li><a href="add_trener.php">Legg til Trener</a></li>
-		<li><a href="add_training_session.php">Legg til Treningsøkter</a></li>
 		<li><a href="add_admin.php">Legg til Admin</a></li>
 		
 		
