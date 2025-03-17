@@ -9,21 +9,6 @@
     <h2>Legg til nytt medlem</h2> 
     <form action="process_members.php" method="POST">
 
-
-		<label for="gruppe_id">Treningsgruppe:</label>
-        <select name="gruppe_id">
-            <option value="">Velg treningsgruppe</option>
-            <?php
-            require __DIR__ . '/../supabase_connect.php';
-            $sql = "SELECT gruppe_id, navn FROM Treningsgrupper ORDER BY gruppe_id ASC";
-            $stmt = $pdo->query($sql);
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['gruppe_id']}'>
-                          {$row['gruppe_id']} - {$row['navn']}
-                      </option>";
-            }
-            ?>
-        </select>
         <label for="medlemskapstype">Medlemskapstype:</label>
         <select name="medlemskapstype" required>
             <option value="">Velg medlemskapstype</option>
@@ -46,6 +31,21 @@
 
         <label for="fodselstall">Fødselsår:</label>
         <input type="number" name="fodselstall" required>
+
+        <label for="gruppe_id">Treningsgruppe:</label>
+        <select name="gruppe_id">
+            <option value="">Velg treningsgruppe</option>
+            <?php
+            require __DIR__ . '/../supabase_connect.php';
+            $sql = "SELECT gruppe_id, navn FROM Treningsgrupper ORDER BY gruppe_id ASC";
+            $stmt = $pdo->query($sql);
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                echo "<option value='{$row['gruppe_id']}'>
+                          {$row['gruppe_id']} - {$row['navn']}
+                      </option>";
+            }
+            ?>
+        </select>
 
         <button type="submit" name="action" value="add">Legg til medlem</button>
     </form>
