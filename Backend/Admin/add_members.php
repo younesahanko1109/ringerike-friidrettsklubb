@@ -37,11 +37,11 @@
             <option value="">Velg treningsgruppe</option>
             <?php
             require __DIR__ . '/../supabase_connect.php';
-            $sql = "SELECT gruppe_id, navn FROM Treningsgrupper ORDER BY gruppe_id ASC";
+            $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 echo "<option value='{$row['gruppe_id']}'>
-                          {$row['gruppe_id']} - {$row['navn']}
+                          {$row['gruppe_id']} - {$row['kull']}
                       </option>";
             }
             ?>
