@@ -10,10 +10,13 @@ if (!isset($_SESSION['medlem_id'])) {
 
 $medlem_id = $_SESSION['medlem_id'];
 
-// Hent medlemmenes resultater og treningsøkter
+// Hent medlemmenes resultater og treningsgruppe
 $sql_friidrett = "SELECT dato, sted, ovelse, distanse, startnummer, resultat, plassering FROM FriidrettResultater WHERE medlem_id = :medlem_id";
 $sql_bootcamp = "SELECT dato, sted, intensitet, ovelse, prestasjon FROM BootcampResultater WHERE medlem_id = :medlem_id";
-$sql_trening = "SELECT ukedager, start_tid, slutt_tid, sted FROM Treningsokter WHERE medlem_id = :medlem_id";
+$sql_treningsgruppe = "SELECT Treningsgrupper.kull, Treningsgrupper.treningsdager, Treningsgrupper.beskrivelse 
+                        FROM Medlemmer 
+                        JOIN Treningsgrupper ON Medlemmer.gruppe_id = Treningsgrupper.gruppe_id 
+                        WHERE Medlemmer.medlem_id = :medlem_id";
 
 $stmt_friidrett = $pdo->prepare($sql_friidrett);
 $stmt_friidrett->execute([':medlem_id' => $medlem_id]);
@@ -23,9 +26,9 @@ $stmt_bootcamp = $pdo->prepare($sql_bootcamp);
 $stmt_bootcamp->execute([':medlem_id' => $medlem_id]);
 $bootcamp_resultater = $stmt_bootcamp->fetchAll(PDO::FETCH_ASSOC);
 
-$stmt_trening = $pdo->prepare($sql_trening);
-$stmt_trening->execute([':medlem_id' => $medlem_id]);
-$treningsokter = $stmt_trening->fetchAll(PDO::FETCH_ASSOC);
+$stmt_treningsgruppe = $pdo->prepare($sql_treningsgruppe);
+$stmt_treningsgruppe->execute([':medlem_id' => $medlem_id]);
+$treningsgruppe = $stmt_treningsgruppe->fetch(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -51,12 +54,14 @@ $treningsokter = $stmt_trening->fetchAll(PDO::FETCH_ASSOC);
         <?php endforeach; ?>
     </ul>
 
-    <h3>Dine Treningsøkter</h3>
-    <ul>
-        <?php foreach ($treningsokter as $okt): ?>
-            <li><?php echo "{$okt['ukedager']} - {$okt['start_tid']} til {$okt['slutt_tid']} på {$okt['sted']}"; ?></li>
-        <?php endforeach; ?>
-    </ul>
+    <h3>Din Treningsgruppe</h3>
+    <?php if ($treningsgruppe): ?>
+        <p><strong>Gruppenavn:</strong> <?php echo $treningsgruppe['kull']; ?></p>
+        <p><strong>Treningstider:</strong> <?php echo $treningsgruppe['treningsdager']; ?></p>
+        <p><strong>Beskrivelse:</strong> <?php echo $treningsgruppe['beskrivelse']; ?></p>
+    <?php else: ?>
+        <p>Du er ikke registrert i en treningsgruppe.</p>
+    <?php endif; ?>
 
     <p><a href="../logout.php">Logg ut</a></p>
 </body>
