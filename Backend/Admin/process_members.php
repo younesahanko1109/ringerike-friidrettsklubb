@@ -15,6 +15,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     try {
         if ($action == "add") {
+			            // 1️⃣ OPPRETT BRUKER I SUPABASE AUTH
+            $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
+            $supabaseKey = getenv('SUPABASE_ANON_KEY'); // Henter API-nøkkelen fra miljøvariabler
+
+            $authData = [
+                "email" => $epost,
+                "password" => $passord
+            ];
+
+            $headers = [
+                "Content-Type: application/json",
+                "apikey: $supabaseKey",
+                "Authorization: Bearer $supabaseKey"
+            ];
+
+            $ch = curl_init("$supabaseUrl/auth/v1/signup");
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($authData));
+
+            $response = curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+
+            $responseData = json_decode($response, true);
+
+            if ($httpCode === 200 && isset($responseData['id'])) {
+                $auth_user_id = $responseData['id']; // UUID fra Supabase Auth
             // Legg til medlem i databasen
             $sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall) 
                     VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall)";

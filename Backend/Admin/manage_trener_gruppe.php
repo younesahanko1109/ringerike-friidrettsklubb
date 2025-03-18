@@ -32,11 +32,28 @@
                     <form action='process_trener_gruppe.php' method='POST'>
                         <td>{$row['trener_id']}</td>
                         <td>{$row['trener_navn']}</td>
-                        <td>{$row['gruppe_id']}</td>
+
+                        <td>
+                            <select name='ny_gruppe_id' required>
+                                <option value=''>Velg ny gruppe</option>";
+
+                                // Hent alle treningsgrupper
+                                $gruppe_sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
+                                $gruppe_stmt = $pdo->query($gruppe_sql);
+                                while ($gruppe = $gruppe_stmt->fetch(PDO::FETCH_ASSOC)) {
+                                    $selected = ($row['gruppe_id'] == $gruppe['gruppe_id']) ? "selected" : "";
+                                    echo "<option value='{$gruppe['gruppe_id']}' $selected>{$gruppe['gruppe_id']} - {$gruppe['kull']}</option>";
+                                }
+
+            echo "          </select>
+                        </td>
+
                         <td>{$row['gruppe_kull']}</td>
+
                         <td>
                             <input type='hidden' name='trener_id' value='{$row['trener_id']}'>
                             <input type='hidden' name='gruppe_id' value='{$row['gruppe_id']}'>
+                            <button type='submit' name='action' value='update'>Oppdater</button>
                             <button type='submit' name='action' value='delete' onclick='return confirm(\"Er du sikker på at du vil fjerne treneren fra gruppen?\")'>Fjern</button>
                         </td>
                     </form>
@@ -51,7 +68,7 @@
     </a>
     
     <br>
-    <a href="start_side.php">
+    <a href="index.php">
         <button>Tilbake til forsiden</button>
     </a>
 </body>
