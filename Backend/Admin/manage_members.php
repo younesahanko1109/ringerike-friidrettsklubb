@@ -70,7 +70,7 @@
     </table>
 
     <br>
-    <a href="add_member.php">
+    <a href="add_members.php">
         <button>Legg til nytt medlem</button>
     </a>
     
