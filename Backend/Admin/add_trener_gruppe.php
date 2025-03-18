@@ -26,7 +26,7 @@
         <select name="gruppe_id" required>
             <option value="">Velg gruppe</option>
             <?php
-            $sql = "SELECT gruppe_id, navn FROM Treningsgrupper ORDER BY gruppe_id ASC";
+            $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 echo "<option value='{$row['gruppe_id']}'>{$row['gruppe_id']} - {$row['navn']}</option>";
