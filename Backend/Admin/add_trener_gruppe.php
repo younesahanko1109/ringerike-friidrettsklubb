@@ -29,7 +29,7 @@
             $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['gruppe_id']}'>{$row['gruppe_id']} - {$row['navn']}</option>";
+                echo "<option value='{$row['gruppe_id']}'> {$row['gruppe_id']} - {$row['kull']} </option>";
             }
             ?>
         </select>

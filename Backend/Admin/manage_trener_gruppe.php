@@ -12,7 +12,7 @@
             <th>Trener ID</th>
             <th>Trener Navn</th>
             <th>Gruppe ID</th>
-            <th>Gruppe Navn</th>
+            <th>Kull (Gruppenavn)</th>
             <th>Handling</th>
         </tr>
 
@@ -20,7 +20,7 @@
         require __DIR__ . '/../supabase_connect.php';
 
         $sql = "SELECT Trener_Gruppe.trener_id, Trenere.navn AS trener_navn, 
-                       Trener_Gruppe.gruppe_id, Treningsgrupper.navn AS gruppe_navn
+                       Trener_Gruppe.gruppe_id, Treningsgrupper.kull AS gruppe_kull
                 FROM Trener_Gruppe
                 JOIN Trenere ON Trener_Gruppe.trener_id = Trenere.trener_id
                 JOIN Treningsgrupper ON Trener_Gruppe.gruppe_id = Treningsgrupper.gruppe_id
@@ -33,7 +33,7 @@
                         <td>{$row['trener_id']}</td>
                         <td>{$row['trener_navn']}</td>
                         <td>{$row['gruppe_id']}</td>
-                        <td>{$row['gruppe_navn']}</td>
+                        <td>{$row['gruppe_kull']}</td>
                         <td>
                             <input type='hidden' name='trener_id' value='{$row['trener_id']}'>
                             <input type='hidden' name='gruppe_id' value='{$row['gruppe_id']}'>
