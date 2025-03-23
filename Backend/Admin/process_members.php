@@ -14,58 +14,91 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $fodselstall = $_POST['fodselstall'] ?? null;
 
     try {
- if ($action == "add") {
-    // 1️⃣ OPPRETT BRUKER I SUPABASE AUTH
-    $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-    $supabaseKey = getenv('SUPABASE_ANON_KEY');
+        if ($action == "add") {
+            // 1️⃣ OPPRETT BRUKER I SUPABASE AUTH
+            $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
+            $supabaseKey = getenv('SUPABASE_ANON_KEY');
 
-    $authData = [
-        "email" => $epost,
-        "password" => $passord // sendes i klartekst
-    ];
+            $authData = [
+                "email" => $epost,
+                "password" => $passord
+            ];
 
-    $headers = [
-        "Content-Type: application/json",
-        "apikey: $supabaseKey",
-        "Authorization: Bearer $supabaseKey"
-    ];
+            $headers = [
+                "Content-Type: application/json",
+                "apikey" => $supabaseKey,
+                "Authorization: Bearer $supabaseKey"
+            ];
 
-    $ch = curl_init("$supabaseUrl/auth/v1/signup");
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-    curl_setopt($ch, CURLOPT_POST, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($authData));
+            $ch = curl_init("$supabaseUrl/auth/v1/signup");
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($authData));
 
-    $response = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+            $response = curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
 
-    $responseData = json_decode($response, true);
+            $responseData = json_decode($response, true);
 
-    if ($httpCode === 200 && isset($responseData['id'])) {
-        $auth_user_id = $responseData['id'];
-        $hashed_password = password_hash($passord, PASSWORD_DEFAULT); // 🔒
+            if ($httpCode === 200 && isset($responseData['id'])) {
+                $auth_user_id = $responseData['id'];
+                $hashed_password = password_hash($passord, PASSWORD_DEFAULT); // 🔐 hash passord
 
-        $sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall) 
-                VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall)";
+                $sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall) 
+                        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall)";
 
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([
-            ':gruppe_id' => $gruppe_id ?: null,
-            ':medlemskapstype' => $medlemskapstype,
-            ':navn' => $navn,
-            ':epost' => $epost,
-            ':telefon' => $telefon,
-            ':passord' => $hashed_password, // lagres som hash
-            ':fodselstall' => $fodselstall
-        ]);
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute([
+                    ':gruppe_id' => $gruppe_id ?: null,
+                    ':medlemskapstype' => $medlemskapstype,
+                    ':navn' => $navn,
+                    ':epost' => $epost,
+                    ':telefon' => $telefon,
+                    ':passord' => $hashed_password,
+                    ':fodselstall' => $fodselstall
+                ]);
+            } else {
+                echo "Feil: Kunne ikke opprette bruker i Supabase Auth.";
+                if (isset($responseData['message'])) {
+                    echo " Melding: " . $responseData['message'];
+                }
+                exit();
+            }
 
-    } else {
-        echo "Feil ved opprettelse i Supabase Auth.";
-        if (isset($responseData['message'])) {
-            echo " Melding: " . $responseData['message'];
+        } elseif ($action == "update" && $medlem_id) {
+            $hashed_password = password_hash($passord, PASSWORD_DEFAULT);
+
+            $sql = "UPDATE Medlemmer 
+                    SET gruppe_id = :gruppe_id, medlemskapstype = :medlemskapstype, navn = :navn, epost = :epost, telefon = :telefon, passord = :passord,
+                        fodselstall = :fodselstall 
+                    WHERE medlem_id = :medlem_id";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':gruppe_id' => $gruppe_id ?: null,
+                ':medlemskapstype' => $medlemskapstype,
+                ':navn' => $navn,
+                ':epost' => $epost,
+                ':telefon' => $telefon,
+                ':passord' => $hashed_password,
+                ':fodselstall' => $fodselstall,
+                ':medlem_id' => $medlem_id
+            ]);
+
+        } elseif ($action == "delete" && $medlem_id) {
+            $sql = "DELETE FROM Medlemmer WHERE medlem_id = :medlem_id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([':medlem_id' => $medlem_id]);
         }
-        exit();
+
+    } catch (Exception $e) {
+        error_log("Database error: " . $e->getMessage());
     }
+
+    ob_end_clean();
+    header("Location: manage_members.php");
+    exit();
 }
 ?>
