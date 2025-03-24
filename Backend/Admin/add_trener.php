@@ -23,9 +23,6 @@
         <label for="erfaring">Erfaring:</label>
         <textarea name="erfaring"></textarea>
 
-        <label for="erfaring">Erfaring:</label>
-        <textarea name="erfaring"></textarea>
-
         <label for="passord">Passord:</label>
         <input type="password" name="passord" required>
 
