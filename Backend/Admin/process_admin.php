@@ -12,9 +12,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     try {
         if ($action == "add") {
-            // 1️⃣ OPPRETT ADMIN I SUPABASE AUTH
+            // 1️⃣ OPPRETT BRUKER I SUPABASE AUTH
             $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-            $supabaseKey = getenv('SUPABASE_ANON_KEY'); // Hent riktig nøkkel fra miljøvariabler
+            $supabaseKey = getenv('SUPABASE_ANON_KEY'); // Henter API-nøkkelen fra miljøvariabler
 
             $authData = [
                 "email" => $epost,
@@ -41,27 +41,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             if ($httpCode === 200 && isset($responseData['id'])) {
                 $auth_user_id = $responseData['id']; // UUID fra Supabase Auth
-
-                // 2️⃣ LEGG TIL ADMIN I `administratorer`-TABELLEN
-                $sql = "INSERT INTO administratorer (brukernavn, passord, epost, rolle)
-                        VALUES (:brukernavn, :passord, :epost, :rolle)";
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute([
-                    ':brukernavn' => $brukernavn,
-                    ':passord' => password_hash($passord, PASSWORD_DEFAULT),
-                    ':epost' => $epost,
-                    ':rolle' => $rolle
-                ]);
-
-                echo "Administrator lagt til og knyttet til Supabase Auth!";
-            } else {
-                echo "Feil: Kunne ikke opprette bruker i Supabase Auth. ";
-                if (isset($responseData['message'])) {
-                    echo "Melding fra Supabase: " . $responseData['message'];
-                }
-                exit();
-            }
-
+            // Legg til ny admin
+            $sql = "INSERT INTO administratorer (brukernavn, passord, epost, rolle)
+                    VALUES (:brukernavn, :passord, :epost, :rolle)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':brukernavn' => $brukernavn,
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                ':epost' => $epost,
+                ':rolle' => $rolle
+            ]);
+            echo "Administrator lagt til!";
         } elseif ($action == "update" && $admin_id) {
             // Oppdater admin
             $sql = "UPDATE administratorer 
@@ -80,6 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             ]);
             echo "Administrator oppdatert!";
         } elseif ($action == "delete" && $admin_id) {
+            // Slett admin
             $sql = "DELETE FROM administratorer WHERE admin_id = :admin_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':admin_id' => $admin_id]);
