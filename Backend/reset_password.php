@@ -73,33 +73,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['new_password'])) {
         exit();
     }
 
-    // Sjekk om e-posten finnes i Medlemmer-tabellen
-    $check_sql = "SELECT * FROM Medlemmer WHERE epost = :email";
-    $check_stmt = $pdo->prepare($check_sql);
-    $check_stmt->execute([':email' => $email]);
+$hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
 
-    if ($check_stmt->rowCount() === 0) {
-        echo "Fant ikke brukeren i medlemmer-tabellen.";
-        exit();
-    }
+// Prøv å oppdatere i Medlemmer-tabellen
+$update_sql = "UPDATE Medlemmer SET passord = :new_password WHERE epost = :email";
+$update_stmt = $pdo->prepare($update_sql);
+$update_stmt->execute([
+    ':new_password' => $hashed_password,
+    ':email' => $email
+]);
 
-// Oppdater passordet i medlemmer-tabellen
-	$hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
-
-	$update_sql = "UPDATE Medlemmer SET passord = :new_password WHERE epost = :email";
-	$update_stmt = $pdo->prepare($update_sql);
-	$success = $update_stmt->execute([
-		':new_password' => $hashed_password,
-		':email' => $email
-	]);
-
-
-    if ($success) {
-        echo "Passordet ditt er oppdatert! <a href='login.php'>Gå til innlogging</a>";
-    } else {
-        echo "Klarte ikke å oppdatere passordet.";
-    }
+if ($update_stmt->rowCount() > 0) {
+    echo "Passordet ditt er oppdatert for medlem! <a href='login.php'>Gå til innlogging</a>";
     exit();
+}
+
+// Hvis ikke funnet i Medlemmer, prøv Administratorer
+$update_admin_sql = "UPDATE administratorer SET passord = :new_password WHERE epost = :email";
+$update_admin_stmt = $pdo->prepare($update_admin_sql);
+$update_admin_stmt->execute([
+    ':new_password' => $hashed_password,
+    ':email' => $email
+]);
+
+if ($update_admin_stmt->rowCount() > 0) {
+    echo "Passordet ditt er oppdatert for administrator! <a href='login.php'>Gå til innlogging</a>";
+    exit();
+}
+
+echo "Fant ingen bruker med denne e-posten i systemet.";
+exit();
+
 }
 ?>
     <h2>Tilbakestill Passord</h2>
