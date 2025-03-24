@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':brukernavn' => $brukernavn,
-                ':passord' => $passord, // Hash passordet
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
                 ':epost' => $epost,
                 ':rolle' => $rolle
             ]);
@@ -34,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':brukernavn' => $brukernavn,
-                ':passord' => $passord, // Hash passordet
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
                 ':epost' => $epost,
                 ':rolle' => $rolle,
                 ':admin_id' => $admin_id
