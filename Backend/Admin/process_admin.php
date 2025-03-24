@@ -52,6 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':rolle' => $rolle
             ]);
             echo "Administrator lagt til!";
+			}
         } elseif ($action == "update" && $admin_id) {
             // Oppdater admin
             $sql = "UPDATE administratorer 
