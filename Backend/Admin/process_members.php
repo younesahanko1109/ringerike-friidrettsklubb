@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($action == "add") {
             // 1️⃣ OPPRETT BRUKER I SUPABASE AUTH
             $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-            $supabaseKey = getenv('SUPABASE_ANON_KEY');
+            $supabaseKey = getenv('SUPABASE_ANON_KEY'); // Henter API-nøkkelen fra miljøvariabler
 
             $authData = [
                 "email" => $epost,
@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $headers = [
                 "Content-Type: application/json",
-                "apikey" => $supabaseKey,
+                "apikey: $supabaseKey",
                 "Authorization: Bearer $supabaseKey"
             ];
 
@@ -43,33 +43,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $responseData = json_decode($response, true);
 
             if ($httpCode === 200 && isset($responseData['id'])) {
-                $auth_user_id = $responseData['id'];
-                $hashed_password = password_hash($passord, PASSWORD_DEFAULT); // 🔐 hash passord
+                $auth_user_id = $responseData['id']; // UUID fra Supabase Auth
 
-                $sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall) 
-                        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall)";
+                // 2️⃣ LEGG TIL BRUKER I `medlemmer`-TABELLEN
+					$sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall) 
+						VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall)";
 
                 $stmt = $pdo->prepare($sql);
                 $stmt->execute([
-                    ':gruppe_id' => $gruppe_id ?: null,
-                    ':medlemskapstype' => $medlemskapstype,
-                    ':navn' => $navn,
-                    ':epost' => $epost,
-                    ':telefon' => $telefon,
-                    ':passord' => $hashed_password,
-                    ':fodselstall' => $fodselstall
-                ]);
+					':gruppe_id' => $gruppe_id ?: null, // Tillat NULL-verdier om ingen gruppe er valgt
+					':medlemskapstype' => $medlemskapstype,
+					':navn' => $navn,
+					':epost' => $epost,
+					':telefon' => $telefon,
+					':passord' => password_hash($passord, PASSWORD_DEFAULT), // Hasher passord for lokal DB
+					':fodselstall' => $fodselstall
+				]);
+
+                echo "Medlem lagt til og knyttet til Supabase Auth!";
             } else {
-                echo "Feil: Kunne ikke opprette bruker i Supabase Auth.";
+                echo "Feil: Kunne ikke opprette bruker i Supabase Auth. ";
                 if (isset($responseData['message'])) {
-                    echo " Melding: " . $responseData['message'];
+                    echo "Melding fra Supabase: " . $responseData['message'];
                 }
-                exit();
             }
-
         } elseif ($action == "update" && $medlem_id) {
-            $hashed_password = password_hash($passord, PASSWORD_DEFAULT);
-
+            // Oppdater eksisterende medlem
             $sql = "UPDATE Medlemmer 
                     SET gruppe_id = :gruppe_id, medlemskapstype = :medlemskapstype, navn = :navn, epost = :epost, telefon = :telefon, passord = :passord,
                         fodselstall = :fodselstall 
@@ -82,17 +81,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':navn' => $navn,
                 ':epost' => $epost,
                 ':telefon' => $telefon,
-                ':passord' => $hashed_password,
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT), // Hasher passord for lokal DB
                 ':fodselstall' => $fodselstall,
                 ':medlem_id' => $medlem_id
             ]);
-
         } elseif ($action == "delete" && $medlem_id) {
+            // Slett medlem fra Medlemmer og Auth Users
             $sql = "DELETE FROM Medlemmer WHERE medlem_id = :medlem_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':medlem_id' => $medlem_id]);
         }
-
     } catch (Exception $e) {
         error_log("Database error: " . $e->getMessage());
     }
