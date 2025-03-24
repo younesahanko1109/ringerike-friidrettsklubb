@@ -21,6 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':epost' => $epost,
                 ':telefon' => $telefon,
                 ':spesialitet' => $spesialitet,
+				':passord' => password_hash($passord, PASSWORD_DEFAULT),
                 ':erfaring' => $erfaring
             ]);
         } elseif ($action == "update" && $trener_id) {
@@ -34,6 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':telefon' => $telefon,
                 ':spesialitet' => $spesialitet,
                 ':erfaring' => $erfaring,
+				':passord' => password_hash($passord, PASSWORD_DEFAULT),
 				':trener_id' => $trener_id
             ]);
         } elseif ($action == "delete" && $trener_id) {
