@@ -83,13 +83,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['new_password'])) {
         exit();
     }
 
-    // Oppdater passordet i medlemmer-tabellen
-    $update_sql = "UPDATE Medlemmer SET passord = :new_password WHERE epost = :email";
-    $update_stmt = $pdo->prepare($update_sql);
-    $success = $update_stmt->execute([
-        ':new_password' => $new_password, // MERK: Bør hashe passordet senere
-        ':email' => $email
-    ]);
+// Oppdater passordet i medlemmer-tabellen
+	$hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+
+	$update_sql = "UPDATE Medlemmer SET passord = :new_password WHERE epost = :email";
+	$update_stmt = $pdo->prepare($update_sql);
+	$success = $update_stmt->execute([
+		':new_password' => $hashed_password,
+		':email' => $email
+	]);
+
 
     if ($success) {
         echo "Passordet ditt er oppdatert! <a href='login.php'>Gå til innlogging</a>";
