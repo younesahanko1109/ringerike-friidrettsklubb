@@ -12,9 +12,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     try {
         if ($action == "add") {
-            // 1️⃣ OPPRETT BRUKER I SUPABASE AUTH
+            // 1. Opprett bruker i Supabase Auth
             $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-            $supabaseKey = getenv('SUPABASE_ANON_KEY'); // Henter API-nøkkelen fra miljøvariabler
+            $supabaseKey = getenv('SUPABASE_ANON_KEY');
 
             $authData = [
                 "email" => $epost,
@@ -40,21 +40,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $responseData = json_decode($response, true);
 
             if ($httpCode === 200 && isset($responseData['id'])) {
-                $auth_user_id = $responseData['id']; // UUID fra Supabase Auth
-            // Legg til ny admin
-            $sql = "INSERT INTO administratorer (brukernavn, passord, epost, rolle)
-                    VALUES (:brukernavn, :passord, :epost, :rolle)";
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([
-                ':brukernavn' => $brukernavn,
-                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
-                ':epost' => $epost,
-                ':rolle' => $rolle
-            ]);
-            echo "Administrator lagt til!";
-			}
+                $auth_user_id = $responseData['id'];
+
+                // 2. Legg til admin i egen tabell med auth_user_id
+                $sql = "INSERT INTO administratorer (brukernavn, passord, epost, rolle, auth_user_id)
+                        VALUES (:brukernavn, :passord, :epost, :rolle, :auth_user_id)";
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute([
+                    ':brukernavn' => $brukernavn,
+                    ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                    ':epost' => $epost,
+                    ':rolle' => $rolle,
+                    ':auth_user_id' => $auth_user_id
+                ]);
+
+                echo "Administrator lagt til!";
+            } else {
+                echo "Feil ved oppretting av bruker i Supabase Auth.";
+            }
+
         } elseif ($action == "update" && $admin_id) {
-            // Oppdater admin
             $sql = "UPDATE administratorer 
                     SET brukernavn = :brukernavn, 
                         passord = :passord, 
@@ -70,8 +75,36 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':admin_id' => $admin_id
             ]);
             echo "Administrator oppdatert!";
+
         } elseif ($action == "delete" && $admin_id) {
-            // Slett admin
+            // 1. Hent auth_user_id før sletting
+            $get_sql = "SELECT auth_user_id FROM administratorer WHERE admin_id = :admin_id";
+            $get_stmt = $pdo->prepare($get_sql);
+            $get_stmt->execute([':admin_id' => $admin_id]);
+            $auth_user = $get_stmt->fetch(PDO::FETCH_ASSOC);
+
+            // 2. Slett fra Supabase Auth
+            if ($auth_user && isset($auth_user['auth_user_id'])) {
+                $auth_user_id = $auth_user['auth_user_id'];
+                $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
+                $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
+
+                $headers = [
+                    "Content-Type: application/json",
+                    "apikey: $supabaseServiceKey",
+                    "Authorization: Bearer $supabaseServiceKey"
+                ];
+
+                $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
+
+                curl_exec($ch);
+                curl_close($ch);
+            }
+
+            // 3. Slett fra administratorer-tabellen
             $sql = "DELETE FROM administratorer WHERE admin_id = :admin_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':admin_id' => $admin_id]);
@@ -82,7 +115,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "En feil oppstod: " . $e->getMessage();
     }
 
-    ob_end_clean(); // Tøm output buffer før omdirigering
+    ob_end_clean();
     header("Location: manage_admin.php");
     exit();
 }
