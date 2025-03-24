@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt_admin->execute([':brukernavn' => $brukernavn]);
     $admin = $stmt_admin->fetch(PDO::FETCH_ASSOC);
 
-    if ($admin && $passord === $admin['passord']) {
+    if ($admin && password_verify($passord, $admin['passord'])) {
         $_SESSION['admin_id'] = $admin['admin_id'];
         $_SESSION['brukernavn'] = $admin['brukernavn'];
         header("Location: Admin/start_side.php");
