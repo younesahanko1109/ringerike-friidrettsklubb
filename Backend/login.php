@@ -25,7 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt_member->execute([':brukernavn' => $brukernavn]);
     $member = $stmt_member->fetch(PDO::FETCH_ASSOC);
 
-    if ($member && $passord === $member['passord']) {
+    if ($member && password_verify($passord, $member['passord'])) {
         $_SESSION['medlem_id'] = $member['medlem_id'];
         $_SESSION['brukernavn'] = $member['epost'];
         header("Location: Medlem/member_info.php");
