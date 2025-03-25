@@ -104,6 +104,19 @@ if ($update_admin_stmt->rowCount() > 0) {
 echo "Fant ingen bruker med denne e-posten i systemet.";
 exit();
 
+// Hvis ikke funnet i Medlemmer eller Admin, prøv Trenere
+$update_trener_sql = "UPDATE Trenere SET passord = :new_password WHERE epost = :email";
+$update_trener_stmt = $pdo->prepare($update_trener_sql);
+$update_trener_stmt->execute([
+    ':new_password' => $hashed_password,
+    ':email' => $email
+]);
+
+if ($update_trener_stmt->rowCount() > 0) {
+    echo "Passordet ditt er oppdatert for trener! <a href='login.php'>Gå til innlogging</a>";
+    exit();
+}
+
 }
 ?>
     <h2>Tilbakestill Passord</h2>
