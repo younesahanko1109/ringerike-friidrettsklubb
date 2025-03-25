@@ -16,6 +16,7 @@
             <th>Spesialitet</th>
             <th>Erfaring</th>
             <th>Passord</th>
+			<th>Handling</th>
         </tr>
 
         <?php
