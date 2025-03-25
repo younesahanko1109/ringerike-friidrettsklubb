@@ -86,7 +86,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 if ($auth_user && isset($auth_user['auth_user_id'])) {
     $auth_user_id = $auth_user['auth_user_id'];
     $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-    $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY'); // ✅ Denne må brukes her
+    $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY'); // ✅
+
 
     $headers = [
         "Content-Type: application/json",
