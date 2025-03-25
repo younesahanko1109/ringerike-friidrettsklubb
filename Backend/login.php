@@ -45,7 +45,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($trener && !empty($trener['passord']) && password_verify($passord, $trener['passord'])) {
         $_SESSION['trener_id'] = $trener['trener_id'];
         $_SESSION['brukernavn'] = $trener['epost'];
-        header("Location: Trener/trener_info.php"); // ✅ Pass på at path er riktig
+        header("Location: index.php");
+
         exit();
     }
 
