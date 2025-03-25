@@ -83,26 +83,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $get_stmt->execute([':admin_id' => $admin_id]);
             $auth_user = $get_stmt->fetch(PDO::FETCH_ASSOC);
 
-            // 2. Slett fra Supabase Auth
-            if ($auth_user && isset($auth_user['auth_user_id'])) {
-                $auth_user_id = $auth_user['auth_user_id'];
-                $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-                $supabaseKey = getenv('SUPABASE_ANON_KEY');
+if ($auth_user && isset($auth_user['auth_user_id'])) {
+    $auth_user_id = $auth_user['auth_user_id'];
+    $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
+    $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY'); // ✅ Denne må brukes her
 
-                $headers = [
-                    "Content-Type: application/json",
-                    "apikey: $supabaseServiceKey",
-                    "Authorization: Bearer $supabaseServiceKey"
-                ];
+    $headers = [
+        "Content-Type: application/json",
+        "apikey: $supabaseServiceKey",
+        "Authorization: Bearer $supabaseServiceKey"
+    ];
 
-                $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
-                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
+    $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
 
-                curl_exec($ch);
-                curl_close($ch);
-            }
+    curl_exec($ch);
+    curl_close($ch);
+}
+
 
             // 3. Slett fra administratorer-tabellen
             $sql = "DELETE FROM administratorer WHERE admin_id = :admin_id";
