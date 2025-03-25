@@ -36,25 +36,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
-    // TRENER
-    $sql_trener = "SELECT * FROM Trenere WHERE epost = :brukernavn";
-    $stmt_trener = $pdo->prepare($sql_trener);
-    $stmt_trener->execute([':brukernavn' => $brukernavn]);
-    $trener = $stmt_trener->fetch(PDO::FETCH_ASSOC);
 
-    if ($trener && !empty($trener['passord']) && password_verify($passord, $trener['passord'])) {
-        $_SESSION['trener_id'] = $trener['trener_id'];
-        $_SESSION['brukernavn'] = $trener['epost'];
-
-        // Sjekk om filen faktisk finnes
-        if (file_exists(__DIR__ . "/Admin/trener_info.php")) {
-            header("Location: Admin/trener_info.php");
-            exit();
-        } else {
-            echo "Filen Admin/trener_info.php finnes ikke.";
-            exit();
-        }
-    }
+    
 
     // Feilmelding hvis ingen passet
     echo "Feil brukernavn eller passord.";
