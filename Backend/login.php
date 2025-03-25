@@ -18,6 +18,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: Admin/start_side.php");
         exit();
     }
+	
+	    // Sjekk om brukeren er en trener
+    $sql_trener = "SELECT * FROM Trenere WHERE epost = :brukernavn";
+    $stmt_trener = $pdo->prepare($sql_member);
+    $stmt_trener->execute([':brukernavn' => $brukernavn]);
+    $trener = $stmt_trener->fetch(PDO::FETCH_ASSOC);
+
+    if ($trener && password_verify($passord, $trener['passord'])) {
+        $_SESSION['trener_id'] = $trener['trener_id'];
+        $_SESSION['brukernavn'] = $trener['epost'];
+        header("Location: Admin/trener_info.php");
+        exit();
+    }
+
 
     // Sjekk om brukeren er et medlem
     $sql_member = "SELECT * FROM Medlemmer WHERE epost = :brukernavn";
@@ -31,6 +45,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: Medlem/member_info.php");
         exit();
     }
+	
+	
 
     echo "Feil brukernavn eller passord.";
 }
