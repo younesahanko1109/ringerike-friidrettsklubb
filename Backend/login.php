@@ -21,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	
 	    // Sjekk om brukeren er en trener
     $sql_trener = "SELECT * FROM Trenere WHERE epost = :brukernavn";
-    $stmt_trener = $pdo->prepare($sql_member);
+    $stmt_trener = $pdo->prepare($sql_trener); // ✅ Riktig
     $stmt_trener->execute([':brukernavn' => $brukernavn]);
     $trener = $stmt_trener->fetch(PDO::FETCH_ASSOC);
 
