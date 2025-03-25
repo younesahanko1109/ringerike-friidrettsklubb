@@ -6,10 +6,6 @@ error_reporting(E_ALL);
 session_start();
 require 'supabase_connect.php';
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $brukernavn = $_POST['brukernavn'] ?? '';
     $passord = $_POST['passord'] ?? '';
@@ -49,11 +45,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($trener && !empty($trener['passord']) && password_verify($passord, $trener['passord'])) {
         $_SESSION['trener_id'] = $trener['trener_id'];
         $_SESSION['brukernavn'] = $trener['epost'];
-        header("Location: index.php");
 
-        exit();
+        // Sjekk om filen faktisk finnes
+        if (file_exists(__DIR__ . "/Admin/trener_info.php")) {
+            header("Location: Admin/trener_info.php");
+            exit();
+        } else {
+            echo "Filen Admin/trener_info.php finnes ikke.";
+            exit();
+        }
     }
 
+    // Feilmelding hvis ingen passet
     echo "Feil brukernavn eller passord.";
 }
 ?>
