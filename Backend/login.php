@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt_admin->execute([':brukernavn' => $brukernavn]);
     $admin = $stmt_admin->fetch(PDO::FETCH_ASSOC);
 
-    if ($admin && $passord === $admin['passord']) {
+    if ($admin && password_verify($passord, $admin['passord'])) {
         $_SESSION['admin_id'] = $admin['admin_id'];
         $_SESSION['brukernavn'] = $admin['brukernavn'];
         header("Location: Admin/start_side.php");
@@ -25,7 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt_member->execute([':brukernavn' => $brukernavn]);
     $member = $stmt_member->fetch(PDO::FETCH_ASSOC);
 
-    if ($member && $passord === $member['passord']) {
+    if ($member && password_verify($passord, $member['passord'])) {
         $_SESSION['medlem_id'] = $member['medlem_id'];
         $_SESSION['brukernavn'] = $member['epost'];
         header("Location: Medlem/member_info.php");
