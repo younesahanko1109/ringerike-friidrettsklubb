@@ -13,7 +13,11 @@ if (isset($_SESSION['medlem_id'])) {
     exit();
 }
 
-
+// Sjekk om brukeren er trener
+if (isset($_SESSION['trener_id'])) {
+    header("Location: Admin/trener_info.php");
+    exit();
+}
 
 // Hvis ingen er innlogget, send dem til login-siden
 header("Location: /Backend/bruker_login.php");
