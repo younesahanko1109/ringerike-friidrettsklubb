@@ -45,8 +45,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $auth_user_id = $responseData['id'];
 
                 // 2. Legg til trener i databasen
-                $sql = "INSERT INTO Trenere (navn, epost, telefon, spesialitet, erfaring, passord, auth_user_id) 
-                        VALUES (:navn, :epost, :telefon, :spesialitet, :erfaring, :passord, :auth_user_id)";
+				$sql = "INSERT INTO Trenere (navn, epost, telefon, spesialitet, erfaring, passord, auth_user_id) 
+					VALUES (:navn, :epost, :telefon, :spesialitet, :erfaring, :passord, :auth_user_id)";
+
                 $stmt = $pdo->prepare($sql);
                 $stmt->execute([
                     ':navn' => $navn,
