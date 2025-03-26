@@ -52,10 +52,11 @@ $grupper = $stmt_grupper->fetchAll(PDO::FETCH_ASSOC);
 
     <h3>Handlinger</h3>
     <ul>
-        <li><a href="add_trener_gruppe.php">Legg til deg selv i en gruppe</a></li>
-        <li><a href="manage_trener_gruppe.php">Se/Fjern deg fra grupper</a></li>
-        <li><a href="add_treningsgruppe.php">Opprett ny treningsgruppe</a></li>
-        <li><a href="manage_treningsgruppe.php">Administrer alle treningsgrupper</a></li>
+		<li><a href="../Admin/add_trener_gruppe.php">Legg til deg selv i en gruppe</a></li>
+		<li><a href="../Admin/manage_trener_gruppe.php">Se/Fjern deg fra grupper</a></li>
+		<li><a href="../Admin/add_treningsgruppe.php">Opprett ny treningsgruppe</a></li>
+		<li><a href="../Admin/manage_treningsgruppe.php">Administrer alle treningsgrupper</a></li>
+
     </ul>
 
     <p><a href="../logout.php">Logg ut</a></p>

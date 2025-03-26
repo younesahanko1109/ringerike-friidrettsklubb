@@ -28,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($trener && password_verify($passord, $trener['passord'])) {
         $_SESSION['trener_id'] = $trener['trener_id'];
         $_SESSION['brukernavn'] = $trener['epost'];
-        header("Location: Admin/trener_info.php");
+        header("Location: Trener/trener_info.php");
         exit();
     }
 
