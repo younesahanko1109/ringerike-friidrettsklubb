@@ -85,6 +85,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':fodselstall' => $fodselstall,
                 ':medlem_id' => $medlem_id
             ]);
+			
+			
+			} elseif ($action == "delete" && $ medlem_id) {
+            // 1. Hent auth_user_id før sletting
+            $get_sql = "SELECT auth_user_id FROM Medlemmer WHERE medlem_id = :medlem_id";
+            $get_stmt = $pdo->prepare($get_sql);
+            $get_stmt->execute([':medlem_id' => $medlem_id]);
+            $auth_user = $get_stmt->fetch(PDO::FETCH_ASSOC);
+
+if ($auth_user && isset($auth_user['auth_user_id'])) {
+    $auth_user_id = $auth_user['auth_user_id'];
+    $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
+    $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY'); // ✅
+
+
+    $headers = [
+        "Content-Type: application/json",
+        "apikey: $supabaseServiceKey",
+        "Authorization: Bearer $supabaseServiceKey"
+    ];
+
+    $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
+
+    curl_exec($ch);
+    curl_close($ch);
+}
         } elseif ($action == "delete" && $medlem_id) {
             // Slett medlem fra Medlemmer og Auth Users
             $sql = "DELETE FROM Medlemmer WHERE medlem_id = :medlem_id";
