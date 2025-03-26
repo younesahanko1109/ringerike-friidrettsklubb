@@ -1,28 +1,38 @@
 <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $email = $_POST['email'] ?? '';
+    require 'supabase_connect.php';  // Inkluder Supabase-tilkobling
 
-    if (!empty($email)) {
+    $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
+
+    if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-        $supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV6YWVxanViYnJneWVueHBqc2l0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzY5NDA2MDYsImV4cCI6MjA1MjUxNjYwNn0.Y0mLJ6GQLxXDPdpCXre8HfFZLH5Uly8O3KaYIZUiMp8";
+        $supabaseKey = getenv('SUPABASE_ANON_KEY'); // Hent riktig API-nøkkel fra miljøvariabler
 
         $data = ["email" => $email];
 
-        $options = [
-            'http' => [
-                'header'  => "Content-Type: application/json\r\napikey: $supabaseKey\r\nAuthorization: Bearer $supabaseKey",
-                'method'  => 'POST',
-                'content' => json_encode($data),
-            ],
+        $headers = [
+            "Content-Type: application/json",
+            "apikey: $supabaseKey",
+            "Authorization: Bearer $supabaseKey"
         ];
 
-        $context  = stream_context_create($options);
-        $result = file_get_contents("$supabaseUrl/auth/v1/recover", false, $context);
+        $ch = curl_init("$supabaseUrl/auth/v1/recover");
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
 
-        if ($result === FALSE) {
-            echo "Kunne ikke sende tilbakestillings-e-post.";
+        $result = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        $responseData = json_decode($result, true); // Konverter responsen til JSON
+
+        if ($httpCode === 200) {
+            echo "En e-post med tilbakestillingslenke har blitt sendt til $email.";
         } else {
-            echo "En e-post med tilbakestillingslenke har blitt sendt.";
+            echo "Kunne ikke sende e-post. Feilmelding: ";
+            print_r($responseData); // Vis Supabase sin feilmelding
         }
     } else {
         echo "Vennligst skriv inn en gyldig e-postadresse.";

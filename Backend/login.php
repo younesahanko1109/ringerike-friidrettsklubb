@@ -12,12 +12,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt_admin->execute([':brukernavn' => $brukernavn]);
     $admin = $stmt_admin->fetch(PDO::FETCH_ASSOC);
 
-    if ($admin && $passord === $admin['passord']) {
+    if ($admin && password_verify($passord, $admin['passord'])) {
         $_SESSION['admin_id'] = $admin['admin_id'];
         $_SESSION['brukernavn'] = $admin['brukernavn'];
         header("Location: Admin/start_side.php");
         exit();
     }
+	
+	    // Sjekk om brukeren er en trener
+    $sql_trener = "SELECT * FROM Trenere WHERE epost = :brukernavn";
+    $stmt_trener = $pdo->prepare($sql_trener);
+    $stmt_trener->execute([':brukernavn' => $brukernavn]);
+    $trener = $stmt_trener->fetch(PDO::FETCH_ASSOC);
+
+    if ($trener && password_verify($passord, $trener['passord'])) {
+        $_SESSION['trener_id'] = $trener['trener_id'];
+        $_SESSION['brukernavn'] = $trener['epost'];
+        header("Location: Trener/trener_info.php");
+        exit();
+    }
+
 
     // Sjekk om brukeren er et medlem
     $sql_member = "SELECT * FROM Medlemmer WHERE epost = :brukernavn";
@@ -25,12 +39,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt_member->execute([':brukernavn' => $brukernavn]);
     $member = $stmt_member->fetch(PDO::FETCH_ASSOC);
 
-    if ($member && $passord === $member['passord']) {
+    if ($member && password_verify($passord, $member['passord'])) {
         $_SESSION['medlem_id'] = $member['medlem_id'];
         $_SESSION['brukernavn'] = $member['epost'];
         header("Location: Medlem/member_info.php");
         exit();
     }
+	
+	
 
     echo "Feil brukernavn eller passord.";
 }

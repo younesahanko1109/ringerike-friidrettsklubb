@@ -23,6 +23,9 @@
         <label for="erfaring">Erfaring:</label>
         <textarea name="erfaring"></textarea>
 
+        <label for="passord">Passord:</label>
+        <input type="password" name="passord" required>
+
         <button type="submit" name="action" value="add">Legg til trener</button>
     </form>
 
