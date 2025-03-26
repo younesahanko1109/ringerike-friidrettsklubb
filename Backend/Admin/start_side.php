@@ -185,7 +185,7 @@ if (!isset($_SESSION['admin_id'])) {
         </div>
         =======
 
-        >>>>>>> 5ef019380914f4d916e8f7e79d178b04f322fc83
+
 </body>
 
 </html>
