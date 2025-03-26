@@ -46,19 +46,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $auth_user_id = $responseData['id']; // UUID fra Supabase Auth
 
                 // 2️⃣ LEGG TIL BRUKER I `medlemmer`-TABELLEN
-					$sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall) 
-						VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall)";
+$sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id) 
+        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id)";
 
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute([
-					':gruppe_id' => $gruppe_id ?: null, // Tillat NULL-verdier om ingen gruppe er valgt
-					':medlemskapstype' => $medlemskapstype,
-					':navn' => $navn,
-					':epost' => $epost,
-					':telefon' => $telefon,
-					':passord' => password_hash($passord, PASSWORD_DEFAULT), // Hasher passord for lokal DB
-					':fodselstall' => $fodselstall
-				]);
+$stmt = $pdo->prepare($sql);
+$stmt->execute([
+    ':gruppe_id' => $gruppe_id ?: null,
+    ':medlemskapstype' => $medlemskapstype,
+    ':navn' => $navn,
+    ':epost' => $epost,
+    ':telefon' => $telefon,
+    ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+    ':fodselstall' => $fodselstall,
+    ':auth_user_id' => $auth_user_id
+]);
+
 
                 echo "Medlem lagt til og knyttet til Supabase Auth!";
             } else {
@@ -87,39 +89,39 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             ]);
 			
 			
-			} elseif ($action == "delete" && $ $medlem_id) {
-            // 1. Hent auth_user_id før sletting
+        } elseif ($action == "delete" && $medlem_id) {
+            // 1. Hent auth_user_id
             $get_sql = "SELECT auth_user_id FROM Medlemmer WHERE medlem_id = :medlem_id";
             $get_stmt = $pdo->prepare($get_sql);
             $get_stmt->execute([':medlem_id' => $medlem_id]);
             $auth_user = $get_stmt->fetch(PDO::FETCH_ASSOC);
 
-if ($auth_user && isset($auth_user['auth_user_id'])) {
-    $auth_user_id = $auth_user['auth_user_id'];
-    $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-    $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY'); // ✅
+            // 2. Slett fra Supabase Auth
+            if ($auth_user && isset($auth_user['auth_user_id'])) {
+                $auth_user_id = $auth_user['auth_user_id'];
+                $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
+                $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
 
+                $headers = [
+                    "Content-Type: application/json",
+                    "apikey: $supabaseServiceKey",
+                    "Authorization: Bearer $supabaseServiceKey"
+                ];
 
-    $headers = [
-        "Content-Type: application/json",
-        "apikey: $supabaseServiceKey",
-        "Authorization: Bearer $supabaseServiceKey"
-    ];
+                $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
+                curl_exec($ch);
+                curl_close($ch);
+            }
 
-    $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-
-    curl_exec($ch);
-    curl_close($ch);
-}
-        } elseif ($action == "delete" && $medlem_id) {
-            // Slett medlem fra Medlemmer og Auth Users
+            // 3. Slett medlem fra databasen
             $sql = "DELETE FROM Medlemmer WHERE medlem_id = :medlem_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':medlem_id' => $medlem_id]);
         }
+
     } catch (Exception $e) {
         error_log("Database error: " . $e->getMessage());
     }
