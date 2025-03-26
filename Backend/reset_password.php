@@ -103,7 +103,7 @@ if ($update_admin_stmt->rowCount() > 0) {
 
 
 
-// Hvis ikke funnet i Medlemmer eller Admin, prøv Trenere
+// Hvis ikke funnet i Medlemmer eller Admin, prøv Trener
 $update_trener_sql = "UPDATE Trenere SET passord = :new_password WHERE epost = :email";
 $update_trener_stmt = $pdo->prepare($update_trener_sql);
 $update_trener_stmt->execute([
