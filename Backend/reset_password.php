@@ -32,7 +32,7 @@ $supabaseKey = getenv('SUPABASE_ANON_KEY');
 
 $headers = [
     "Content-Type: application/json",
-    "apikey" => $supabaseKey,
+    "apikey: $supabaseKey",
     "Authorization: Bearer $access_token" // Brukerens token fra URL
 ];
 
@@ -46,6 +46,8 @@ $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 curl_close($ch);
 
 $responseData = json_decode($response, true);
+
+
 
 // SJEKK OM TOKEN ER GYLDIG
 if ($httpCode !== 200 || !isset($responseData['email'])) {
@@ -71,50 +73,50 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['new_password'])) {
         exit();
     }
 
-    $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+$hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
 
-    // 1. Prøv å oppdatere i Medlemmer-tabellen
-    $update_sql = "UPDATE Medlemmer SET passord = :new_password WHERE epost = :email";
-    $update_stmt = $pdo->prepare($update_sql);
-    $update_stmt->execute([
-        ':new_password' => $hashed_password,
-        ':email' => $email
-    ]);
+// Prøv å oppdatere i Medlemmer-tabellen
+$update_sql = "UPDATE Medlemmer SET passord = :new_password WHERE epost = :email";
+$update_stmt = $pdo->prepare($update_sql);
+$update_stmt->execute([
+    ':new_password' => $hashed_password,
+    ':email' => $email
+]);
 
-    if ($update_stmt->rowCount() > 0) {
-        echo "Passordet ditt er oppdatert for medlem! <a href='login.php'>Gå til innlogging</a>";
-        exit();
-    }
-
-    // 2. Prøv å oppdatere i Administratorer-tabellen
-    $update_admin_sql = "UPDATE administratorer SET passord = :new_password WHERE epost = :email";
-    $update_admin_stmt = $pdo->prepare($update_admin_sql);
-    $update_admin_stmt->execute([
-        ':new_password' => $hashed_password,
-        ':email' => $email
-    ]);
-
-    if ($update_admin_stmt->rowCount() > 0) {
-        echo "Passordet ditt er oppdatert for administrator! <a href='login.php'>Gå til innlogging</a>";
-        exit();
-    }
-
-    // 3. Prøv å oppdatere i Trenere-tabellen
-    $update_trener_sql = "UPDATE Trenere SET passord = :new_password WHERE epost = :email";
-    $update_trener_stmt = $pdo->prepare($update_trener_sql);
-    $update_trener_stmt->execute([
-        ':new_password' => $hashed_password,
-        ':email' => $email
-    ]);
-
-    if ($update_trener_stmt->rowCount() > 0) {
-        echo "Passordet ditt er oppdatert for trener! <a href='login.php'>Gå til innlogging</a>";
-        exit();
-    }
-
-    // Fant ingen bruker
-    echo "Fant ingen bruker med denne e-posten i systemet.";
+if ($update_stmt->rowCount() > 0) {
+    echo "Passordet ditt er oppdatert for medlem! <a href='login.php'>Gå til innlogging</a>";
     exit();
+}
+
+// Hvis ikke funnet i Medlemmer, prøv Administratorer
+$update_admin_sql = "UPDATE administratorer SET passord = :new_password WHERE epost = :email";
+$update_admin_stmt = $pdo->prepare($update_admin_sql);
+$update_admin_stmt->execute([
+    ':new_password' => $hashed_password,
+    ':email' => $email
+]);
+
+if ($update_admin_stmt->rowCount() > 0) {
+    echo "Passordet ditt er oppdatert for administrator! <a href='login.php'>Gå til innlogging</a>";
+    exit();
+}
+
+
+
+// Hvis ikke funnet i Medlemmer eller Admin, prøv Trenere
+$update_trener_sql = "UPDATE Trenere SET passord = :new_password WHERE epost = :email";
+$update_trener_stmt = $pdo->prepare($update_trener_sql);
+$update_trener_stmt->execute([
+    ':new_password' => $hashed_password,
+    ':email' => $email
+]);
+
+if ($update_trener_stmt->rowCount() > 0) {
+    echo "Passordet ditt er oppdatert for trener! <a href='login.php'>Gå til innlogging</a>";
+    exit();
+}
+echo "Fant ingen bruker med denne e-posten i systemet.";
+exit();
 }
 ?>
     <h2>Tilbakestill Passord</h2>
