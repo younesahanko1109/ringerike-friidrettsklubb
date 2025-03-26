@@ -87,7 +87,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             ]);
 			
 			
-			} elseif ($action == "delete" && $ medlem_id) {
+			} elseif ($action == "delete" && $ $medlem_id) {
             // 1. Hent auth_user_id før sletting
             $get_sql = "SELECT auth_user_id FROM Medlemmer WHERE medlem_id = :medlem_id";
             $get_stmt = $pdo->prepare($get_sql);
