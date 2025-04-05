@@ -4,10 +4,17 @@
     <meta charset="UTF-8">
     <title>Legg til Medlem</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .error {
+            color: red;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+    </style>
 </head>
 <body>
     <h2>Legg til nytt medlem</h2> 
-    <form action="process_members.php" method="POST">
+    <form id="medlemForm" action="process_members.php" method="POST">
 
         <label for="medlemskapstype">Medlemskapstype:</label>
         <select name="medlemskapstype" required>
@@ -18,19 +25,23 @@
         </select>
 
         <label for="navn">Navn:</label>
-        <input type="text" name="navn" required>
-        
+        <input type="text" name="navn" id="navn" required>
+        <div id="navnError" class="error"></div>
+
         <label for="epost">E-post:</label>
-        <input type="email" name="epost" required>
-        
+        <input type="email" name="epost" id="epost" required>
+        <div id="epostError" class="error"></div>
+
         <label for="telefon">Telefon:</label>
-        <input type="text" name="telefon" required>
+        <input type="text" name="telefon" id="telefon" required>
+        <div id="telefonError" class="error"></div>
 
         <label for="passord">Passord:</label>
         <input type="password" name="passord" required>
 
         <label for="fodselstall">Fødselsår:</label>
-        <input type="number" name="fodselstall" required>
+        <input type="text" name="fodselstall" id="fodselstall" required>
+        <div id="fodselstallError" class="error"></div>
 
         <label for="gruppe_id">Treningsgruppe:</label>
         <select name="gruppe_id">
@@ -47,12 +58,50 @@
             ?>
         </select>
 
+        <br><br>
         <button type="submit" name="action" value="add">Legg til medlem</button>
     </form>
-    
+
     <br>
     <a href="manage_members.php">
         <button>Administrer Medlemmer</button>
     </a>
+
+<script>
+    document.querySelector("form").addEventListener("submit", function(e) {
+        const navn = document.querySelector("[name='navn']").value;
+        const epost = document.querySelector("[name='epost']").value;
+        const telefon = document.querySelector("[name='telefon']").value;
+        const fodselstall = document.querySelector("[name='fodselstall']").value;
+
+        let feilmelding = "";
+
+        // Navn: ikke tall
+        if (/\d/.test(navn)) {
+            feilmelding += "Navn kan ikke inneholde tall.\n";
+        }
+
+        // E-post: må inneholde @
+        if (!epost.includes("@")) {
+            feilmelding += "E-post må inneholde @.\n";
+        }
+
+        // Telefon: kun tall
+        if (!/^\d+$/.test(telefon)) {
+            feilmelding += "Telefon kan kun inneholde tall.\n";
+        }
+
+        // Fødselsår: maks 4 tall
+        if (!/^\d{4}$/.test(fodselstall)) {
+            feilmelding += "Fødselsår må være nøyaktig 4 sifre.\n";
+        }
+
+        if (feilmelding) {
+            alert(feilmelding);
+            e.preventDefault(); // Hindrer innsending
+        }
+    });
+</script>
+
 </body>
 </html>
