@@ -63,6 +63,6 @@ $treningsgruppe = $stmt_treningsgruppe->fetch(PDO::FETCH_ASSOC);
         <p>Du er ikke registrert i en treningsgruppe.</p>
     <?php endif; ?>
 
-    <p><a href="../logout.php">Logg ut</a></p>
+    <p><a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a></p>
 </body>
 </html>

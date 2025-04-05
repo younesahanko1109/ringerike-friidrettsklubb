@@ -60,6 +60,6 @@ $grupper = $stmt_grupper->fetchAll(PDO::FETCH_ASSOC);
 
     </ul>
 
-    <p><a href="../logout.php">Logg ut</a></p>
+    <p><a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a></p>
 </body>
 </html>
