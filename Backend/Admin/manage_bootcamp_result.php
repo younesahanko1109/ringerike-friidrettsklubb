@@ -54,7 +54,7 @@
     </a>
 	
 	<br>
-    <a href="index.php">
+    <a href="start_side.php">
         <button>Tilbake til forsiden</button>
     </a>
 </body>
