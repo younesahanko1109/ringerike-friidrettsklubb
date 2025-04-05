@@ -83,12 +83,27 @@ if (!isset($_SESSION['admin_id'])) {
         color: #1abc9c;
         margin-bottom: 10px;
     }
-	.logout-button {
+.logout-link {
     position: absolute;
     bottom: 20px;
     left: 20px;
-    width: 90%;
+    right: 20px;
+    background-color: #c0392b;
+    color: white;
+    text-align: center;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s;
 }
+
+.logout-link:hover {
+    background-color: #e74c3c;
+    text-decoration: none;
+    color: white;
+}
+
 
 
     @media (max-width: 768px) {
@@ -193,7 +208,10 @@ if (!isset($_SESSION['admin_id'])) {
         </div>
 		
 		
-		<a href="../logout.php" class="btn btn-danger">Logg ut</a>
+		<a href="../logout.php" class="logout-link">
+    <i class="fas fa-sign-out-alt me-2"></i>Logg ut
+</a>
+
 
         =======
 
