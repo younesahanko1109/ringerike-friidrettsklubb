@@ -292,7 +292,7 @@ footer {
         <h1>Velkommen til Ringerike Friidrettsklubb</h1>
         <p>Opplev gleden ved friidrett! Bli med i dag.</p>
         <div class="buttons">
-            <a href="medlem.html">Bli medlem</a>
+            <a href="medlemskap_soknad">Bli medlem</a>
             <a href="Backend/bruker_login.php">Logg inn</a>
             <a href="#">Arrangement</a>
         </div>
