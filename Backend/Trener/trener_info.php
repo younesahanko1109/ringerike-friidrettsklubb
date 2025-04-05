@@ -26,6 +26,7 @@ $stmt_grupper->execute([':trener_id' => $trener_id]);
 $grupper = $stmt_grupper->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
+
 <!DOCTYPE html>
 <html lang="no">
 <head>
@@ -55,7 +56,7 @@ $grupper = $stmt_grupper->fetchAll(PDO::FETCH_ASSOC);
 		<li><a href="../Admin/add_trener_gruppe.php">Legg til deg selv i en gruppe</a></li>
 		<li><a href="../Admin/manage_trener_gruppe.php">Se/Fjern deg fra grupper</a></li>
 		<li><a href="../Admin/add_treningsgruppe.php">Opprett ny treningsgruppe</a></li>
-		<li><a href="../Admin/manage_treningsgruppe.php">Administrer alle treningsgrupper</a></li>
+		<li><a href="../Admin/manage_treningsgrupper.php">Administrer alle treningsgrupper</a></li>
 
     </ul>
 
