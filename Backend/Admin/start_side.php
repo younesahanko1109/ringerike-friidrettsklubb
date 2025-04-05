@@ -208,9 +208,7 @@ if (!isset($_SESSION['admin_id'])) {
         </div>
 		
 		
-		<a href="../logout.php" class="logout-link">
-    <i class="fas fa-sign-out-alt me-2"></i>Logg ut
-</a>
+
 
 
         =======
