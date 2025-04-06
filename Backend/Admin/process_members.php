@@ -12,6 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $telefon = $_POST['telefon'] ?? null;
     $passord = $_POST['passord'] ?? null;
     $fodselstall = $_POST['fodselstall'] ?? null;
+	$status = $_POST['status'] ?? null;
 
     try {
         if ($action == "add") {
@@ -46,8 +47,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $auth_user_id = $responseData['id']; // UUID fra Supabase Auth
 
                 // 2️⃣ LEGG TIL BRUKER I `medlemmer`-TABELLEN
-$sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id) 
-        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id)";
+$sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id, status) 
+        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id, :status,)";
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute([
@@ -58,7 +59,8 @@ $stmt->execute([
     ':telefon' => $telefon,
     ':passord' => password_hash($passord, PASSWORD_DEFAULT),
     ':fodselstall' => $fodselstall,
-    ':auth_user_id' => $auth_user_id
+    ':auth_user_id' => $auth_user_id,
+	':status' => $status
 ]);
 
 
@@ -85,7 +87,8 @@ $stmt->execute([
                 ':telefon' => $telefon,
                 ':passord' => password_hash($passord, PASSWORD_DEFAULT), // Hasher passord for lokal DB
                 ':fodselstall' => $fodselstall,
-                ':medlem_id' => $medlem_id
+                ':medlem_id' => $medlem_id,
+				':status' => $status
             ]);
 			
 			

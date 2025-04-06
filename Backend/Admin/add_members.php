@@ -57,6 +57,12 @@
             }
             ?>
         </select>
+		        <label for="status">Status:</label>
+        <select name="status">
+            <option value="ventende">Ventende</option>
+            <option value="fullført">Fullført</option>
+            <option value="avbrutt">Avbrutt</option>
+        </select>
 
         <br><br>
         <button type="submit" name="action" value="add">Legg til medlem</button>
