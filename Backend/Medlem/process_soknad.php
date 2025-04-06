@@ -131,7 +131,7 @@ $sql = "UPDATE Medlemmer
     }
 
     ob_end_clean();
-    header("Location: manage_members.php");
+    header("Location: bekreftelse.php");
     exit();
 }
 ?>
