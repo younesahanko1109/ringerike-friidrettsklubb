@@ -14,7 +14,7 @@
 </head>
 <body>
     <h2>Legg til nytt medlem</h2> 
-    <form id="medlemForm" action="process_members.php" method="POST">
+    <form id="medlemForm" action="process_soknad.php" method="POST">
 
         <label for="medlemskapstype">Medlemskapstype:</label>
         <select name="medlemskapstype" required>
