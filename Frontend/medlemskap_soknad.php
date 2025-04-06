@@ -57,6 +57,7 @@
         </select>
 
         <br><br>
+        <!-- Endret knappetekst og action-verdi -->
         <button type="submit" name="action" value="sok">Send forespørsel om medlemskap</button>
     </form>
 
@@ -66,15 +67,15 @@
     </a>
 
     <script>
-        // Validering (samme prinsipp som i add_members.php)
+        // Samme validering som i add_members.php
         document.querySelector("form").addEventListener("submit", function(e) {
             const navn = document.querySelector("[name='navn']").value;
             const epost = document.querySelector("[name='epost']").value;
             const telefon = document.querySelector("[name='telefon']").value;
             const fodselstall = document.querySelector("[name='fodselstall']").value;
-    
+
             let feilmelding = "";
-    
+
             if (/\d/.test(navn)) {
                 feilmelding += "Navn kan ikke inneholde tall.\n";
             }
@@ -87,7 +88,7 @@
             if (!/^\d{4}$/.test(fodselstall)) {
                 feilmelding += "Fødselsår må være nøyaktig 4 sifre.\n";
             }
-    
+
             if (feilmelding) {
                 alert(feilmelding);
                 e.preventDefault();
