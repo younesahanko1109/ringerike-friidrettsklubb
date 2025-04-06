@@ -1,16 +1,17 @@
 <?php
 ob_start();
-require __DIR__ . '/supabase_connect.php';
+require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $action = $_POST['action'];
     
     // Sjekk at handlingen er "sok" for søknad
     if ($action !== "sok") {
-        header("Location: Medlem/member_soknad.php");
+        header("Location: member_soknad.php");
         exit();
     }
     
+    // Hent data fra POST
     $gruppe_id = $_POST['gruppe_id'] ?? null;
     $medlemskapstype = $_POST['medlemskapstype'] ?? null;
     $navn = $_POST['navn'] ?? null;
@@ -20,10 +21,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $fodselstall = $_POST['fodselstall'] ?? null;
     
     try {
-        // 1️⃣ OPPRETT BRUKER I SUPABASE AUTH
+        // 1️⃣ Opprett bruker i Supabase Auth
         $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-        $supabaseKey = getenv('SUPABASE_ANON_KEY'); // Henter API-nøkkelen
-        
+        $supabaseKey = getenv('SUPABASE_ANON_KEY'); // Henter API-nøkkelen fra miljøvariabler
+
         $authData = [
             "email" => $epost,
             "password" => $passord
@@ -50,9 +51,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($httpCode === 200 && isset($responseData['id'])) {
             $auth_user_id = $responseData['id']; // UUID fra Supabase Auth
             
-            // 2️⃣ LEGG TIL BRUKER I Medlemmer-tabellen med status "ventende"
+            // 2️⃣ Legg til bruker i Medlemmer-tabellen med status "ventende"
             $sql = "INSERT INTO Medlemmer 
-                    (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id, status) 
+                    (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id, status)
                     VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id, :status)";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
@@ -67,14 +68,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':status' => 'ventende'
             ]);
             
-            // Debugging: Sjekk om innsettingen gikk bra
+            // Debug: Sjekk for databasefeil (fjern eller kommenter ut i produksjon)
             $error = $stmt->errorInfo();
             if ($error[0] !== '00000') {
-                echo "Databasefeil: " . $error[2];
+                echo "Databasefeil ved innsetting: " . $error[2];
                 exit();
             }
             
-            echo "Søknad sendt! Du vil motta en bekreftelse når medlemskapet er godkjent.";
+            // Alt gikk bra – redirect til bekreftelsessiden
+            ob_end_clean();
+            header("Location: bekreftelse.php");
+            exit();
         } else {
             echo "Feil: Kunne ikke opprette bruker i Supabase Auth.";
             if (isset($responseData['message'])) {
@@ -87,10 +91,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "Unntak: " . $e->getMessage();
         exit();
     }
-    
-    ob_end_clean();
-    // Omdiriger til bekreftelsessiden (pass på at stien er riktig)
-    header("Location: bekreftelse.php");
-    exit();
 }
 ?>

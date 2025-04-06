@@ -13,10 +13,8 @@
     </style>
 </head>
 <body>
-    <h2>Søknad om medlemskap</h2> 
-    <!-- Legg merke til at action bruker "../process_soknad.php" siden filen ligger én mappe opp -->
-    <form id="medlemForm" action="../process_soknad.php" method="POST">
-
+    <h2>Søknad om medlemskap</h2>
+    <form id="medlemForm" action="process_soknad.php" method="POST">
         <label for="medlemskapstype">Medlemskapstype:</label>
         <select name="medlemskapstype" required>
             <option value="">Velg medlemskapstype</option>
@@ -48,6 +46,7 @@
         <select name="gruppe_id">
             <option value="">Velg treningsgruppe</option>
             <?php
+            // Henter treningsgrupper fra databasen – supabase_connect.php ligger én mappe opp.
             require __DIR__ . '/../supabase_connect.php';
             $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
             $stmt = $pdo->query($sql);
@@ -58,24 +57,25 @@
         </select>
 
         <br><br>
-        <!-- Viktig: Knappen sender med action-verdi "sok" slik at process_soknad.php kjører riktig kode -->
+        <!-- Bruker value "sok" for å matche prosesseringen -->
         <button type="submit" name="action" value="sok">Send forespørsel om medlemskap</button>
     </form>
 
     <br>
-    <a href="../index.php">
+    <a href="index.php">
         <button>Tilbake til hjemmeside</button>
     </a>
 
     <script>
-        // Enkel klientvalidering
+        // Enkel klientvalidering – vis alert ved feil
         document.querySelector("form").addEventListener("submit", function(e) {
             const navn = document.querySelector("[name='navn']").value;
             const epost = document.querySelector("[name='epost']").value;
             const telefon = document.querySelector("[name='telefon']").value;
             const fodselstall = document.querySelector("[name='fodselstall']").value;
+
             let feilmelding = "";
-            
+
             if (/\d/.test(navn)) {
                 feilmelding += "Navn kan ikke inneholde tall.\n";
             }
@@ -88,6 +88,7 @@
             if (!/^\d{4}$/.test(fodselstall)) {
                 feilmelding += "Fødselsår må være nøyaktig 4 sifre.\n";
             }
+
             if (feilmelding) {
                 alert(feilmelding);
                 e.preventDefault();
