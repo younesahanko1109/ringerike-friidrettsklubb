@@ -63,7 +63,7 @@
 
     <br>
     <a href="index.php">
-        <button>Tilbake</button>
+        <button>Tilbake til hjemmesiden</button>
     </a>
 
     <script>
