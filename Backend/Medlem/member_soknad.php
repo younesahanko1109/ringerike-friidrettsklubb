@@ -2,8 +2,8 @@
 <html lang="no">
 <head>
     <meta charset="UTF-8">
-    <title>Legg til Medlem</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Søknad om Medlemskap</title>
+    <link rel="stylesheet" href="../../styles.css">
     <style>
         .error {
             color: red;
@@ -13,9 +13,8 @@
     </style>
 </head>
 <body>
-    <h2>Legg til nytt medlem</h2> 
+    <h2>Søknad om medlemskap</h2> 
     <form id="medlemForm" action="process_soknad.php" method="POST">
-
         <label for="medlemskapstype">Medlemskapstype:</label>
         <select name="medlemskapstype" required>
             <option value="">Velg medlemskapstype</option>
@@ -47,62 +46,52 @@
         <select name="gruppe_id">
             <option value="">Velg treningsgruppe</option>
             <?php
-            require __DIR__ . '/../supabase_connect.php';
+            // Endret sti: nå to nivåer opp
+            require __DIR__ . '/../../supabase_connect.php';
             $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['gruppe_id']}'>
-                          {$row['gruppe_id']} - {$row['kull']}
-                      </option>";
+                echo "<option value='{$row['gruppe_id']}'>{$row['gruppe_id']} - {$row['kull']}</option>";
             }
             ?>
         </select>
 
         <br><br>
+        <!-- Verdien her skal være "sok" for at process_soknad.php skal kjøre innsendingen -->
         <button type="submit" name="action" value="sok">Send forespørsel om medlemskap</button>
-
     </form>
 
     <br>
-    <a href="index.php">
+    <a href="../../index.php">
         <button>Tilbake til hjemmeside</button>
     </a>
 
-<script>
-    document.querySelector("form").addEventListener("submit", function(e) {
-        const navn = document.querySelector("[name='navn']").value;
-        const epost = document.querySelector("[name='epost']").value;
-        const telefon = document.querySelector("[name='telefon']").value;
-        const fodselstall = document.querySelector("[name='fodselstall']").value;
+    <script>
+        document.querySelector("form").addEventListener("submit", function(e) {
+            const navn = document.querySelector("[name='navn']").value;
+            const epost = document.querySelector("[name='epost']").value;
+            const telefon = document.querySelector("[name='telefon']").value;
+            const fodselstall = document.querySelector("[name='fodselstall']").value;
 
-        let feilmelding = "";
+            let feilmelding = "";
 
-        // Navn: ikke tall
-        if (/\d/.test(navn)) {
-            feilmelding += "Navn kan ikke inneholde tall.\n";
-        }
-
-        // E-post: må inneholde @
-        if (!epost.includes("@")) {
-            feilmelding += "E-post må inneholde @.\n";
-        }
-
-        // Telefon: kun tall
-        if (!/^\d+$/.test(telefon)) {
-            feilmelding += "Telefon kan kun inneholde tall.\n";
-        }
-
-        // Fødselsår: maks 4 tall
-        if (!/^\d{4}$/.test(fodselstall)) {
-            feilmelding += "Fødselsår må være nøyaktig 4 sifre.\n";
-        }
-
-        if (feilmelding) {
-            alert(feilmelding);
-            e.preventDefault(); // Hindrer innsending
-        }
-    });
-</script>
-
+            if (/\d/.test(navn)) {
+                feilmelding += "Navn kan ikke inneholde tall.\n";
+            }
+            if (!epost.includes("@")) {
+                feilmelding += "E-post må inneholde @.\n";
+            }
+            if (!/^\d+$/.test(telefon)) {
+                feilmelding += "Telefon kan kun inneholde tall.\n";
+            }
+            if (!/^\d{4}$/.test(fodselstall)) {
+                feilmelding += "Fødselsår må være nøyaktig 4 sifre.\n";
+            }
+            if (feilmelding) {
+                alert(feilmelding);
+                e.preventDefault();
+            }
+        });
+    </script>
 </body>
 </html>

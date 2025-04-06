@@ -1,13 +1,13 @@
 <?php
 ob_start();
-require __DIR__ . '/../supabase_connect.php';
+require __DIR__ . '/../../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $action = $_POST['action'];
     
-    // Sjekk at handlingen kun er "sok" (søknad)
+    // Sjekk at handlingen er "sok" (søknad)
     if ($action !== "sok") {
-        header("Location: medlemskap_soknad.php");
+        header("Location: member_soknad.php");
         exit();
     }
     
@@ -54,7 +54,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $sql = "INSERT INTO Medlemmer 
                     (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id, status) 
                     VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id, :status)";
-
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':gruppe_id' => $gruppe_id ?: null,
@@ -67,20 +66,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':auth_user_id' => $auth_user_id,
                 ':status' => 'ventende'
             ]);
-
-            echo "Søknad sendt! Du vil motta en bekreftelse når medlemskapet er godkjent.";
+            
+            // Debug: sjekk for databasefeil (fjern denne delen i produksjon)
+            $error = $stmt->errorInfo();
+            if ($error[0] !== '00000') {
+                echo "Databasefeil ved innsetting: " . $error[2];
+                exit();
+            }
+            
+            ob_end_clean();
+            header("Location: ../../bekreftelse.php");
+            exit();
         } else {
             echo "Feil: Kunne ikke opprette bruker i Supabase Auth.";
             if (isset($responseData['message'])) {
                 echo " Melding fra Supabase: " . $responseData['message'];
             }
+            exit();
         }
     } catch (Exception $e) {
         error_log("Database error: " . $e->getMessage());
+        echo "Unntak: " . $e->getMessage();
+        exit();
     }
-
-    ob_end_clean();
-    header("Location: bekreftelse.php");
-    exit();
 }
 ?>
