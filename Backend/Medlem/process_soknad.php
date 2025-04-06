@@ -12,6 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $telefon = $_POST['telefon'] ?? null;
     $passord = $_POST['passord'] ?? null;
     $fodselstall = $_POST['fodselstall'] ?? null;
+	$status = $_POST['status'] ?? null;
 
     try {
         if ($action == "add") {
@@ -60,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ':passord' => password_hash($passord, PASSWORD_DEFAULT),
                     ':fodselstall' => $fodselstall,
                     ':auth_user_id' => $auth_user_id,
-                    ':status' => 'ventende'
+                    ':status' => $status,
                 ]);
 
                 echo "Medlem lagt til og knyttet til Supabase Auth!";
