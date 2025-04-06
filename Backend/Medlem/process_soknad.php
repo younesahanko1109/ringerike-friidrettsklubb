@@ -12,7 +12,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $telefon = $_POST['telefon'] ?? null;
     $passord = $_POST['passord'] ?? null;
     $fodselstall = $_POST['fodselstall'] ?? null;
-	$status = $_POST['status'] ?? null;
 
     try {
         if ($action == "add") {
@@ -48,8 +47,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 // 2️⃣ LEGG TIL BRUKER I Medlemmer‑TABELLEN MED STATUS "ventende"
                 $sql = "INSERT INTO Medlemmer 
-                        (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id, status) 
-                        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id, :status)";
+                        (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id) 
+                        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id)";
 
                 $stmt = $pdo->prepare($sql);
                 $stmt->execute([
@@ -61,7 +60,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ':passord' => password_hash($passord, PASSWORD_DEFAULT),
                     ':fodselstall' => $fodselstall,
                     ':auth_user_id' => $auth_user_id,
-                    ':status' => $status,
                 ]);
 
                 echo "Medlem lagt til og knyttet til Supabase Auth!";
