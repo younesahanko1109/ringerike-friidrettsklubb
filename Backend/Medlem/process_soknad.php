@@ -1,63 +1,81 @@
-<!-- Fil: Backend/Medlem/member_soknad.php -->
-<!DOCTYPE html>
-<html lang="no">
-<head>
-    <meta charset="UTF-8">
-    <title>Send inn søknad om medlemskap</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <h2>Søknad om medlemskap</h2> 
-    <form id="medlemForm" action="process_soknad.php" method="POST">
+<?php
+ob_start();
+require __DIR__ . '/../supabase_connect.php';
 
-        <label for="medlemskapstype">Medlemskapstype:</label>
-        <select name="medlemskapstype" required>
-            <option value="">Velg medlemskapstype</option>
-            <option value="Friidrett">Friidrett</option>
-            <option value="Bootcamp">Bootcamp</option>
-            <option value="Kombinasjon">Kombinasjon</option>
-        </select>
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $action = $_POST['action'];
+    $medlem_id = $_POST['medlem_id'] ?? null;
+    $gruppe_id = $_POST['gruppe_id'] ?? null;
+    $medlemskapstype = $_POST['medlemskapstype'] ?? null;
+    $navn = $_POST['navn'] ?? null;
+    $epost = $_POST['epost'] ?? null;
+    $telefon = $_POST['telefon'] ?? null;
+    $passord = $_POST['passord'] ?? null;
+    $fodselstall = $_POST['fodselstall'] ?? null;
+    $status = $_POST['status'] ?? null;
 
-        <label for="navn">Navn:</label>
-        <input type="text" name="navn" required>
+    try {
+        if ($action == "add") {
+            // Supabase Auth
+            $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
+            $supabaseKey = getenv('SUPABASE_ANON_KEY');
 
-        <label for="epost">E-post:</label>
-        <input type="email" name="epost" required>
+            $authData = [
+                "email" => $epost,
+                "password" => $passord
+            ];
 
-        <label for="telefon">Telefon:</label>
-        <input type="text" name="telefon" required>
+            $headers = [
+                "Content-Type: application/json",
+                "apikey: $supabaseKey",
+                "Authorization: Bearer $supabaseKey"
+            ];
 
-        <label for="passord">Passord:</label>
-        <input type="password" name="passord" required>
+            $ch = curl_init("$supabaseUrl/auth/v1/signup");
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($authData));
 
-        <label for="fodselstall">Fødselsår:</label>
-        <input type="text" name="fodselstall" required>
+            $response = curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
 
-        <label for="gruppe_id">Treningsgruppe:</label>
-        <select name="gruppe_id">
-            <option value="">Velg treningsgruppe</option>
-            <?php
-            require __DIR__ . '/../supabase_connect.php';
-            $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
-            $stmt = $pdo->query($sql);
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['gruppe_id']}'>{$row['gruppe_id']} - {$row['kull']}</option>";
+            $responseData = json_decode($response, true);
+
+            if ($httpCode === 200 && isset($responseData['id'])) {
+                $auth_user_id = $responseData['id'];
+
+                $sql = "INSERT INTO Medlemmer 
+                        (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id, status) 
+                        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id, :status)";
+
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute([
+                    ':gruppe_id' => $gruppe_id ?: null,
+                    ':medlemskapstype' => $medlemskapstype,
+                    ':navn' => $navn,
+                    ':epost' => $epost,
+                    ':telefon' => $telefon,
+                    ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                    ':fodselstall' => $fodselstall,
+                    ':auth_user_id' => $auth_user_id,
+                    ':status' => $status
+                ]);
+            } else {
+                echo "❌ Feil ved registrering i Supabase Auth. HTTP-kode: $httpCode<br>";
+                echo json_encode($responseData, JSON_PRETTY_PRINT);
+                ob_end_flush();
+                exit();
             }
-            ?>
-        </select>
+        }
 
-        <label for="status">Status:</label>
-        <select name="status">
-            <option value="ventende">Ventende</option>
-            <option value="fullført">Fullført</option>
-            <option value="avbrutt">Avbrutt</option>
-        </select>
+    } catch (Exception $e) {
+        error_log("Database error: " . $e->getMessage());
+    }
 
-        <br><br>
-        <button type="submit" name="action" value="add">Send søknad</button>
-    </form>
-
-    <br>
-    <a href="bekreftelse.php"><button>Tilbake</button></a>
-</body>
-</html>
+    ob_end_clean();
+    header("Location: bekreftelse.php");
+    exit();
+}
+?>
