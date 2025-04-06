@@ -41,12 +41,15 @@
                         <td><input type='text' name='telefon' value='{$row['telefon']}' required></td>
                         <td><input type='text' name='passord' value='{$row['passord']}' required></td>
                         <td><input type='number' name='fodselstall' value='{$row['fodselstall']}' required></td>
-						<select name='status'>
-                                <option value='ventende' " . ($row['status'] == 'ventende' ? 'selected' : '') . ">Ventende</option>
-                                <option value='aktiv' " . ($row['status'] == 'aktiv' ? 'selected' : '') . ">Aktiv</option>
-                                <option value='uaktiv' " . ($row['status'] == 'uaktiv' ? 'selected' : '') . ">Uaktiv</option>
-                            </select>
-                        </td>
+						
+<td>
+    <select name='status'>
+        <option value='ventende' " . ($row['status'] == 'ventende' ? 'selected' : '') . ">Ventende</option>
+        <option value='aktiv' " . ($row['status'] == 'aktiv' ? 'selected' : '') . ">Aktiv</option>
+        <option value='uaktiv' " . ($row['status'] == 'uaktiv' ? 'selected' : '') . ">Uaktiv</option>
+    </select>
+</td>
+
 
                         <td>
                             <select name='gruppe_id'>
