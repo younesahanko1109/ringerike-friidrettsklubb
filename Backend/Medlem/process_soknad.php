@@ -80,7 +80,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     ob_end_clean();
-    header("Location: manage_members.php");
+    header("Location: bekreftelse.php");
     exit();
 }
 ?>
