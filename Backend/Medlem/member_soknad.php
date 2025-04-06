@@ -58,7 +58,7 @@
 
         <br><br>
         <!-- Bruker value "sok" for å matche prosesseringen -->
-        <button type="submit" name="action" value="sok">Send forespørsel om medlemskap</button>
+        <button type="submit" name="action" value="add">Send forespørsel om medlemskap</button>
     </form>
 
     <br>
