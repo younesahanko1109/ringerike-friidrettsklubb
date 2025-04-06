@@ -2,7 +2,7 @@
 <html lang="no">
 <head>
     <meta charset="UTF-8">
-    <title>Søknad om Medlemskap</title>
+    <title>Legg til Medlem</title>
     <link rel="stylesheet" href="styles.css">
     <style>
         .error {
@@ -13,8 +13,8 @@
     </style>
 </head>
 <body>
-    <h2>Søknad om medlemskap</h2> 
-    <form id="medlemForm" action="process_soknad.php" method="POST">
+    <h2>Legg til nytt medlem</h2> 
+    <form id="medlemForm" action="process_members.php" method="POST">
 
         <label for="medlemskapstype">Medlemskapstype:</label>
         <select name="medlemskapstype" required>
@@ -24,7 +24,7 @@
             <option value="Kombinasjon">Kombinasjon</option>
         </select>
 
-        <label for="navn">Navhhn:</label>
+        <label for="navn">Navn:</label>
         <input type="text" name="navn" id="navn" required>
         <div id="navnError" class="error"></div>
 
@@ -51,49 +51,57 @@
             $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['gruppe_id']}'>{$row['gruppe_id']} - {$row['kull']}</option>";
+                echo "<option value='{$row['gruppe_id']}'>
+                          {$row['gruppe_id']} - {$row['kull']}
+                      </option>";
             }
             ?>
         </select>
 
         <br><br>
-        <!-- Endret knappetekst og action-verdi -->
-        <button type="submit" name="action" value="sok">Send forespørsel om medlemskap</button>
+        <button type="submit" name="action" value="add">Legg til medlem</button>
     </form>
 
     <br>
     <a href="index.php">
-        <button>Tilbake til hjemmesiden</button>
+        <button>Tilbake til hjemmeside</button>
     </a>
 
-    <script>
-        // Samme validering som i add_members.php
-        document.querySelector("form").addEventListener("submit", function(e) {
-            const navn = document.querySelector("[name='navn']").value;
-            const epost = document.querySelector("[name='epost']").value;
-            const telefon = document.querySelector("[name='telefon']").value;
-            const fodselstall = document.querySelector("[name='fodselstall']").value;
+<script>
+    document.querySelector("form").addEventListener("submit", function(e) {
+        const navn = document.querySelector("[name='navn']").value;
+        const epost = document.querySelector("[name='epost']").value;
+        const telefon = document.querySelector("[name='telefon']").value;
+        const fodselstall = document.querySelector("[name='fodselstall']").value;
 
-            let feilmelding = "";
+        let feilmelding = "";
 
-            if (/\d/.test(navn)) {
-                feilmelding += "Navn kan ikke inneholde tall.\n";
-            }
-            if (!epost.includes("@")) {
-                feilmelding += "E-post må inneholde @.\n";
-            }
-            if (!/^\d+$/.test(telefon)) {
-                feilmelding += "Telefon kan kun inneholde tall.\n";
-            }
-            if (!/^\d{4}$/.test(fodselstall)) {
-                feilmelding += "Fødselsår må være nøyaktig 4 sifre.\n";
-            }
+        // Navn: ikke tall
+        if (/\d/.test(navn)) {
+            feilmelding += "Navn kan ikke inneholde tall.\n";
+        }
 
-            if (feilmelding) {
-                alert(feilmelding);
-                e.preventDefault();
-            }
-        });
-    </script>
+        // E-post: må inneholde @
+        if (!epost.includes("@")) {
+            feilmelding += "E-post må inneholde @.\n";
+        }
+
+        // Telefon: kun tall
+        if (!/^\d+$/.test(telefon)) {
+            feilmelding += "Telefon kan kun inneholde tall.\n";
+        }
+
+        // Fødselsår: maks 4 tall
+        if (!/^\d{4}$/.test(fodselstall)) {
+            feilmelding += "Fødselsår må være nøyaktig 4 sifre.\n";
+        }
+
+        if (feilmelding) {
+            alert(feilmelding);
+            e.preventDefault(); // Hindrer innsending
+        }
+    });
+</script>
+
 </body>
 </html>
