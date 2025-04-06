@@ -68,10 +68,7 @@
         <button type="submit" name="action" value="add">Legg til medlem</button>
     </form>
 
-    <br>
-    <a href="bekreftelse.php">
-        <button>Administrer Medlemmer</button>
-    </a>
+    
 
 
 </body>
