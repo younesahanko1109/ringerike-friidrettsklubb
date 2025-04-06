@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Søknad om Medlemskap</title>
-    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="styles.css">
     <style>
         .error {
             color: red;
@@ -14,7 +14,9 @@
 </head>
 <body>
     <h2>Søknad om medlemskap</h2> 
-    <form id="medlemForm" action="process_soknad.php" method="POST">
+    <!-- Legg merke til at action bruker "../process_soknad.php" siden filen ligger én mappe opp -->
+    <form id="medlemForm" action="../process_soknad.php" method="POST">
+
         <label for="medlemskapstype">Medlemskapstype:</label>
         <select name="medlemskapstype" required>
             <option value="">Velg medlemskapstype</option>
@@ -46,8 +48,7 @@
         <select name="gruppe_id">
             <option value="">Velg treningsgruppe</option>
             <?php
-            // Endret sti: nå to nivåer opp
-            require __DIR__ . '/../../supabase_connect.php';
+            require __DIR__ . '/../supabase_connect.php';
             $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -57,24 +58,24 @@
         </select>
 
         <br><br>
-        <!-- Verdien her skal være "sok" for at process_soknad.php skal kjøre innsendingen -->
+        <!-- Viktig: Knappen sender med action-verdi "sok" slik at process_soknad.php kjører riktig kode -->
         <button type="submit" name="action" value="sok">Send forespørsel om medlemskap</button>
     </form>
 
     <br>
-    <a href="../../index.php">
+    <a href="../index.php">
         <button>Tilbake til hjemmeside</button>
     </a>
 
     <script>
+        // Enkel klientvalidering
         document.querySelector("form").addEventListener("submit", function(e) {
             const navn = document.querySelector("[name='navn']").value;
             const epost = document.querySelector("[name='epost']").value;
             const telefon = document.querySelector("[name='telefon']").value;
             const fodselstall = document.querySelector("[name='fodselstall']").value;
-
             let feilmelding = "";
-
+            
             if (/\d/.test(navn)) {
                 feilmelding += "Navn kan ikke inneholde tall.\n";
             }
