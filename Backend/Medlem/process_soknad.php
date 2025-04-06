@@ -12,10 +12,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $telefon = $_POST['telefon'] ?? null;
     $passord = $_POST['passord'] ?? null;
     $fodselstall = $_POST['fodselstall'] ?? null;
-    $status = $_POST['status'] ?? 'ventende'; // fallback hvis ikke valgt
+    $status = $_POST['status'] ?? 'ventende';
 
     try {
-        if ($action === "add") {
+        if ($action == "add") {
             // 1️⃣ OPPRETT BRUKER I SUPABASE AUTH
             $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
             $supabaseKey = getenv('SUPABASE_ANON_KEY');
@@ -38,25 +38,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($authData));
 
             $response = curl_exec($ch);
-
-            if ($response === false) {
-                echo "❌ cURL-feil: " . curl_error($ch);
-                curl_close($ch);
-                exit();
-            }
-
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             curl_close($ch);
 
             $responseData = json_decode($response, true);
 
-            // Debugging (kan fjernes når det fungerer)
-            // file_put_contents("debug_log.txt", "HTTP $httpCode\n" . print_r($responseData, true), FILE_APPEND);
-
             if ($httpCode === 200 && isset($responseData['user']['id'])) {
                 $auth_user_id = $responseData['user']['id'];
 
-                // 2️⃣ LEGG TIL I `Medlemmer`-TABELLEN
+                // 2️⃣ LEGG TIL BRUKER I Medlemmer-tabellen
                 $sql = "INSERT INTO Medlemmer 
                         (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id, status) 
                         VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id, :status)";
@@ -73,21 +63,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ':auth_user_id' => $auth_user_id,
                     ':status' => $status
                 ]);
-
-                header("Location: bekreftelse.php");
-                exit();
             } else {
                 echo "❌ Feil ved registrering i Supabase Auth. HTTP-kode: $httpCode<br>";
-                echo "<pre>" . json_encode($responseData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "</pre>";
+                echo "<pre>" . json_encode($responseData, JSON_PRETTY_PRINT) . "</pre>";
+                ob_end_flush();
                 exit();
             }
         }
 
-        // Du trenger ikke update/slett her for søknadsfunksjonen
+        // Du kan legge til update / delete her hvis du ønsker senere
+
     } catch (Exception $e) {
-        echo "Feil: " . $e->getMessage();
+        error_log("Database error: " . $e->getMessage());
+        echo "En feil oppstod: " . $e->getMessage();
+        ob_end_flush();
+        exit();
     }
 
     ob_end_clean();
+    header("Location: bekreftelse.php");
+    exit();
 }
 ?>
