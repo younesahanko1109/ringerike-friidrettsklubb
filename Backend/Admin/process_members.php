@@ -73,10 +73,11 @@ $stmt->execute([
             }
         } elseif ($action == "update" && $medlem_id) {
             // Oppdater eksisterende medlem
-            $sql = "UPDATE Medlemmer 
-                    SET gruppe_id = :gruppe_id, medlemskapstype = :medlemskapstype, navn = :navn, epost = :epost, telefon = :telefon, passord = :passord,
-                        fodselstall = :fodselstall 
-                    WHERE medlem_id = :medlem_id";
+$sql = "UPDATE Medlemmer 
+        SET gruppe_id = :gruppe_id, medlemskapstype = :medlemskapstype, navn = :navn, epost = :epost, telefon = :telefon, passord = :passord,
+            fodselstall = :fodselstall, status = :status
+        WHERE medlem_id = :medlem_id";
+
 
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
