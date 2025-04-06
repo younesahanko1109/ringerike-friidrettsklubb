@@ -24,7 +24,7 @@
             <option value="Kombinasjon">Kombinasjon</option>
         </select>
 
-        <label for="navn">Navn:</label>
+        <label for="navn">Navhhn:</label>
         <input type="text" name="navn" id="navn" required>
         <div id="navnError" class="error"></div>
 
