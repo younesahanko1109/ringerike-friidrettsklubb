@@ -1,19 +1,13 @@
+<!-- Fil: Backend/Medlem/member_soknad.php -->
 <!DOCTYPE html>
 <html lang="no">
 <head>
     <meta charset="UTF-8">
-    <title>Legg til Medlem</title>
+    <title>Send inn søknad om medlemskap</title>
     <link rel="stylesheet" href="styles.css">
-    <style>
-        .error {
-            color: red;
-            margin-top: 5px;
-            font-size: 0.9em;
-        }
-    </style>
 </head>
 <body>
-    <h2>Legg til nytt medlem</h2> 
+    <h2>Søknad om medlemskap</h2> 
     <form id="medlemForm" action="process_soknad.php" method="POST">
 
         <label for="medlemskapstype">Medlemskapstype:</label>
@@ -25,23 +19,19 @@
         </select>
 
         <label for="navn">Navn:</label>
-        <input type="text" name="navn" id="navn" required>
-        <div id="navnError" class="error"></div>
+        <input type="text" name="navn" required>
 
         <label for="epost">E-post:</label>
-        <input type="email" name="epost" id="epost" required>
-        <div id="epostError" class="error"></div>
+        <input type="email" name="epost" required>
 
         <label for="telefon">Telefon:</label>
-        <input type="text" name="telefon" id="telefon" required>
-        <div id="telefonError" class="error"></div>
+        <input type="text" name="telefon" required>
 
         <label for="passord">Passord:</label>
         <input type="password" name="passord" required>
 
         <label for="fodselstall">Fødselsår:</label>
-        <input type="text" name="fodselstall" id="fodselstall" required>
-        <div id="fodselstallError" class="error"></div>
+        <input type="text" name="fodselstall" required>
 
         <label for="gruppe_id">Treningsgruppe:</label>
         <select name="gruppe_id">
@@ -51,13 +41,12 @@
             $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['gruppe_id']}'>
-                          {$row['gruppe_id']} - {$row['kull']}
-                      </option>";
+                echo "<option value='{$row['gruppe_id']}'>{$row['gruppe_id']} - {$row['kull']}</option>";
             }
             ?>
         </select>
-		        <label for="status">Status:</label>
+
+        <label for="status">Status:</label>
         <select name="status">
             <option value="ventende">Ventende</option>
             <option value="fullført">Fullført</option>
@@ -65,11 +54,10 @@
         </select>
 
         <br><br>
-        <button type="submit" name="action" value="add">Legg til medlem</button>
+        <button type="submit" name="action" value="add">Send søknad</button>
     </form>
 
-    
-
-
+    <br>
+    <a href="bekreftelse.php"><button>Tilbake</button></a>
 </body>
 </html>
