@@ -4,19 +4,16 @@ require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $action = $_POST['action'];
-    $medlem_id = $_POST['medlem_id'] ?? null;
-    $gruppe_id = $_POST['gruppe_id'] ?? null;
     $medlemskapstype = $_POST['medlemskapstype'] ?? null;
     $navn = $_POST['navn'] ?? null;
     $epost = $_POST['epost'] ?? null;
     $telefon = $_POST['telefon'] ?? null;
     $passord = $_POST['passord'] ?? null;
     $fodselstall = $_POST['fodselstall'] ?? null;
-    $status = $_POST['status'] ?? null;
 
     try {
-        if ($action == "add") {
-            // Supabase Auth
+        if ($action === "add") {
+            // Supabase Auth-registrering
             $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
             $supabaseKey = getenv('SUPABASE_ANON_KEY');
 
@@ -46,25 +43,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if ($httpCode === 200 && isset($responseData['id'])) {
                 $auth_user_id = $responseData['id'];
 
+                // Sett status til "ventende" og gruppe_id til NULL
                 $sql = "INSERT INTO Medlemmer 
                         (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id, status) 
-                        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id, :status)";
+                        VALUES (NULL, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id, 'ventende')";
 
                 $stmt = $pdo->prepare($sql);
                 $stmt->execute([
-                    ':gruppe_id' => $gruppe_id ?: null,
                     ':medlemskapstype' => $medlemskapstype,
                     ':navn' => $navn,
                     ':epost' => $epost,
                     ':telefon' => $telefon,
                     ':passord' => password_hash($passord, PASSWORD_DEFAULT),
                     ':fodselstall' => $fodselstall,
-                    ':auth_user_id' => $auth_user_id,
-                    ':status' => $status
+                    ':auth_user_id' => $auth_user_id
                 ]);
             } else {
                 echo "❌ Feil ved registrering i Supabase Auth. HTTP-kode: $httpCode<br>";
-                echo json_encode($responseData, JSON_PRETTY_PRINT);
+                echo "<pre>" . json_encode($responseData, JSON_PRETTY_PRINT) . "</pre>";
                 ob_end_flush();
                 exit();
             }
@@ -72,6 +68,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     } catch (Exception $e) {
         error_log("Database error: " . $e->getMessage());
+        echo "En feil oppstod. Vennligst prøv igjen senere.";
+        ob_end_flush();
+        exit();
     }
 
     ob_end_clean();

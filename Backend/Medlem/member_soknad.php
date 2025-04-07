@@ -33,26 +33,6 @@
         <label for="fodselstall">Fødselsår:</label>
         <input type="text" name="fodselstall" required>
 
-        <label for="gruppe_id">Treningsgruppe:</label>
-        <select name="gruppe_id">
-            <option value="">Velg treningsgruppe</option>
-            <?php
-            require __DIR__ . '/../supabase_connect.php';
-            $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
-            $stmt = $pdo->query($sql);
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['gruppe_id']}'>{$row['gruppe_id']} - {$row['kull']}</option>";
-            }
-            ?>
-        </select>
-
-        <label for="status">Status:</label>
-        <select name="status">
-            <option value="ventende">Ventende</option>
-            <option value="fullført">Fullført</option>
-            <option value="avbrutt">Avbrutt</option>
-        </select>
-
         <br><br>
         <button type="submit" name="action" value="add">Send søknad</button>
     </form>
