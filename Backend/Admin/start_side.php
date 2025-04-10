@@ -123,6 +123,7 @@ if (!isset($_SESSION['admin_id'])) {
         <div class="sidebar">
             <h4>Adminpanel</h4>
             <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til Medlem</a>
+			<a href="manage_medlem_soknad.php"><i class="fas fa-user-shield me-2"></i>Se forespørsler for medlemskap</a>
             <a href="add_friidrett_resultat.php"><i class="fas fa-running me-2"></i>Legg til friidrett Resultat</a>
             <a href="add_bootcamp_resultat.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
             <a href="add_payment.php"><i class="fas fa-credit-card me-2"></i>Legg til Betaling</a>
