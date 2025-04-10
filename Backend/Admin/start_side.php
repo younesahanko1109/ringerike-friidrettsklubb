@@ -130,6 +130,7 @@ if (!isset($_SESSION['admin_id'])) {
         <a href="add_trener.php"><i class="fas fa-user-tie me-2"></i>Legg til Trener</a>
         <a href="add_training_session.php"><i class="fas fa-calendar-check me-2"></i>Legg til Treningsøkter</a>
         <a href="admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
+        <a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
     </div>
 
     <!-- Content -->
