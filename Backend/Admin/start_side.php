@@ -157,7 +157,7 @@ if (!isset($_SESSION['admin_id'])) {
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="add_bootcamp_resultat.php" class="text-decoration-none text-dark">
+                <a href="add_bootcamp_result.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
                         <i class="fas fa-dumbbell"></i>
                         <h5>Legg til Bootcamp Resultat</h5>
