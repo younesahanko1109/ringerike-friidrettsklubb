@@ -21,16 +21,21 @@
         <textarea name="beskrivelse" id="beskrivelse"></textarea>
 
         <label for="trenere">Velg trener(e):</label>
-        <select name="trenere[]" id="trenere" multiple required>
+        <div id="trenere" style="margin-bottom: 1em;">
             <?php
             require __DIR__ . '/../supabase_connect.php';
             $sql = "SELECT trener_id, navn FROM Trenere ORDER BY navn ASC";
             $stmt = $pdo->query($sql);
             while ($trener = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$trener['trener_id']}'>{$trener['navn']}</option>";
+                echo "<div>
+                        <label>
+                            <input type='checkbox' name='trenere[]' value='{$trener['trener_id']}'>
+                            {$trener['navn']}
+                        </label>
+                      </div>";
             }
             ?>
-        </select>
+        </div>
 
         <button type="submit">Legg til treningsgruppe</button>
     </form>
