@@ -188,10 +188,18 @@ if (!isset($_SESSION['admin_id'])) {
                     </a>
                 </div>
                 <div class="col-md-4">
-                    <a href="add_trener_gruppe.php" class="text-decoration-none text-dark">
+                    <a href="add_treningsgruppe.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-user-shield"></i>
+                            <h5>Legg til Treningsgruppe</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="manage_treningsgrupper_oversikt.php" class="text-decoration-none text-dark">
                         <div class="card-tile">
                             <i class="fas fa-user-tie"></i>
-                            <h5>Legg Trener til en gruppe</h5>
+                            <h5>Se Alle Grupper og Deltakere</h5>
                         </div>
                     </a>
                 </div>
@@ -200,15 +208,6 @@ if (!isset($_SESSION['admin_id'])) {
                         <div class="card-tile">
                             <i class="fas fa-user-shield"></i>
                             <h5>Legg til Admin</h5>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="col-md-4">
-                    <a href="add_treningsgruppe.php" class="text-decoration-none text-dark">
-                        <div class="card-tile">
-                            <i class="fas fa-user-shield"></i>
-                            <h5>Legg til Treningsgruppe</h5>
                         </div>
                     </a>
                 </div>
