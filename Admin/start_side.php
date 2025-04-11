@@ -119,7 +119,7 @@ if (!isset($_SESSION['admin_id'])) {
 </head>
 
 <body>
-
+    <<<<<<< HEAD <!-- Sidebar -->
         <div class="sidebar">
             <h4>Adminpanel</h4>
             <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til Medlem</a>
@@ -128,8 +128,6 @@ if (!isset($_SESSION['admin_id'])) {
             <a href="add_bootcamp_resultat.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
             <a href="add_payment.php"><i class="fas fa-credit-card me-2"></i>Legg til Betaling</a>
             <a href="add_trener.php"><i class="fas fa-user-tie me-2"></i>Legg til Trener</a>
-			<a href="add_treningsgruppe.php"><i class="fas fa-user-tie me-2"></i>Legg til Treningsgruppe</a>
-			<a href="manage_treningsgrupper_oversikt.php"><i class="fas fa-user-tie me-2"></i>Se Alle Grupper og Deltakere</a>
             <a href="admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
 			<a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
         </div>
@@ -190,14 +188,6 @@ if (!isset($_SESSION['admin_id'])) {
                     </a>
                 </div>
                 <div class="col-md-4">
-                    <a href="add_treningsgruppe.php" class="text-decoration-none text-dark">
-                        <div class="card-tile">
-                            <i class="fas fa-user-shield"></i>
-                            <h5>Legg til Treningsgruppe</h5>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-md-4">
                     <a href="manage_treningsgrupper_oversikt.php" class="text-decoration-none text-dark">
                         <div class="card-tile">
                             <i class="fas fa-user-tie"></i>
@@ -213,6 +203,15 @@ if (!isset($_SESSION['admin_id'])) {
                         </div>
                     </a>
                 </div>
+
+                <div class="col-md-4">
+                    <a href="add_treningsgruppe.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-user-shield"></i>
+                            <h5>Legg til Treningsgruppe</h5>
+                        </div>
+                    </a>
+                </div>
             </div>
         </div>
 		
@@ -220,7 +219,7 @@ if (!isset($_SESSION['admin_id'])) {
 
 
 
-
+        =======
 
 
 </body>
