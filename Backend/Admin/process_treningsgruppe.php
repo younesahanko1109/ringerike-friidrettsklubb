@@ -1,5 +1,5 @@
 <?php
-ob_start(); // Start output buffering
+ob_start();
 require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -8,6 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $kull = $_POST['kull'] ?? null;
     $treningsdager = $_POST['treningsdager'] ?? null;
     $beskrivelse = $_POST['beskrivelse'] ?? null;
+    $valgte_trenere = $_POST['trenere'] ?? [];
 
     try {
         if ($action == "add") {
@@ -19,6 +20,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':treningsdager' => $treningsdager,
                 ':beskrivelse' => $beskrivelse
             ]);
+
+            $ny_gruppe_id = $pdo->lastInsertId();
+
+            foreach ($valgte_trenere as $trener_id) {
+                $sql_rel = "INSERT INTO Trener_Gruppe (trener_id, gruppe_id)
+                            VALUES (:trener_id, :gruppe_id)";
+                $stmt_rel = $pdo->prepare($sql_rel);
+                $stmt_rel->execute([
+                    ':trener_id' => $trener_id,
+                    ':gruppe_id' => $ny_gruppe_id
+                ]);
+            }
+
         } elseif ($action == "update" && $gruppe_id) {
             $sql = "UPDATE Treningsgrupper 
                     SET kull = :kull, treningsdager = :treningsdager, beskrivelse = :beskrivelse
@@ -39,7 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         error_log("Database error: " . $e->getMessage());
     }
 
-    ob_end_clean(); // Tøm output buffer før omdirigering
+    ob_end_clean();
     header("Location: manage_treningsgrupper.php");
     exit();
 }
