@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Administrer Betalinger</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h2>Administrer Betalinger</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Medlem ID</th>
+            <th>Beløp</th>
+            <th>Dato</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Referansenummer</th>
+        </tr>
+
+        <?php
+        require __DIR__ . '/../supabase_connect.php';
+
+        $sql = "SELECT * FROM betalinger ORDER BY betaling_id ASC";
+        $stmt = $pdo->query($sql);
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            echo "<tr>
+                    <form action='process_payment.php' method='POST'>
+                        <td>{$row['betaling_id']}</td>
+                        <td><input type='number' name='medlem_id' value='{$row['medlem_id']}' readonly></td>
+                        <td><input type='number' step='0.01' name='belop' value='{$row['belop']}' required></td>
+                        <td><input type='date' name='dato' value='{$row['dato']}' required></td>
+                        <td><input type='text' name='type' value='{$row['type']}' required></td>
+                        <td>
+                            <select name='status'>
+                                <option value='ventende' " . ($row['status'] == 'ventende' ? 'selected' : '') . ">Ventende</option>
+                                <option value='fullført' " . ($row['status'] == 'fullført' ? 'selected' : '') . ">Fullført</option>
+                                <option value='avbrutt' " . ($row['status'] == 'avbrutt' ? 'selected' : '') . ">Avbrutt</option>
+                            </select>
+                        </td>
+                        <td><input type='text' name='referansenummer' value='{$row['referansenummer']}'></td>
+                        <td>
+                            <input type='hidden' name='betaling_id' value='{$row['betaling_id']}'>
+                            <button type='submit' name='action' value='update'>Oppdater</button>
+                            <button type='submit' name='action' value='delete' onclick='return confirm(\"Er du sikker på at du vil slette denne betalingen?\")'>Slett</button>
+                        </td>
+                    </form>
+                </tr>";
+        }
+        ?>
+    </table>
+
+    <br>
+    <a href="add_payment.php">
+        <button>Legg til ny betaling</button>
+    </a>
+	
+	<br>
+    <a href="start_side.php">
+        <button>Tilbake til forsiden</button>
+    </a>	
+	
+</body>
+</html>
