@@ -188,6 +188,14 @@ if (!isset($_SESSION['admin_id'])) {
                     </a>
                 </div>
                 <div class="col-md-4">
+                    <a href="add_trener_gruppe.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-user-tie"></i>
+                            <h5>Legg Trener til en gruppe</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
                     <a href="add_admin.php" class="text-decoration-none text-dark">
                         <div class="card-tile">
                             <i class="fas fa-user-shield"></i>
