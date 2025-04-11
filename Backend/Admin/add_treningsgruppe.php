@@ -20,6 +20,18 @@
         <label for="beskrivelse">Beskrivelse:</label>
         <textarea name="beskrivelse" id="beskrivelse"></textarea>
 
+        <label for="trenere">Velg trener(e):</label>
+        <select name="trenere[]" id="trenere" multiple required>
+            <?php
+            require __DIR__ . '/../supabase_connect.php';
+            $sql = "SELECT trener_id, navn FROM Trenere ORDER BY navn ASC";
+            $stmt = $pdo->query($sql);
+            while ($trener = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                echo "<option value='{$trener['trener_id']}'>{$trener['navn']}</option>";
+            }
+            ?>
+        </select>
+
         <button type="submit">Legg til treningsgruppe</button>
     </form>
 
