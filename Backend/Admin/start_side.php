@@ -83,27 +83,26 @@ if (!isset($_SESSION['admin_id'])) {
         color: #1abc9c;
         margin-bottom: 10px;
     }
+.logout-link {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background-color: #c0392b;
+    color: white;
+    text-align: center;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
 
-    .logout-link {
-        position: absolute;
-        bottom: 20px;
-        left: 20px;
-        right: 20px;
-        background-color: #c0392b;
-        color: white;
-        text-align: center;
-        padding: 10px 15px;
-        border-radius: 5px;
-        font-weight: bold;
-        text-decoration: none;
-        transition: background-color 0.3s;
-    }
-
-    .logout-link:hover {
-        background-color: #e74c3c;
-        text-decoration: none;
-        color: white;
-    }
+.logout-link:hover {
+    background-color: #e74c3c;
+    text-decoration: none;
+    color: white;
+}
 
 
 
@@ -120,94 +119,99 @@ if (!isset($_SESSION['admin_id'])) {
 </head>
 
 <body>
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <h4>Adminpanel</h4>
-        <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til Medlem</a>
-        <a href="add_friidrett_result.php"><i class="fas fa-running me-2"></i>Legg til friidrett Resultat</a>
-        <a href="add_bootcamp_result.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
-        <a href="add_payment.php"><i class="fas fa-credit-card me-2"></i>Legg til Betaling</a>
-        <a href="add_trener.php"><i class="fas fa-user-tie me-2"></i>Legg til Trener</a>
-        <a href="add_training_session.php"><i class="fas fa-calendar-check me-2"></i>Legg til Treningsøkter</a>
-        <a href="admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
-        <a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
-    </div>
-
-    <!-- Content -->
-    <div class="content">
-        <div class="dashboard-header">
-            <h2>Velkommen til Admin-panelet</h2>
+    <<<<<<< HEAD <!-- Sidebar -->
+        <div class="sidebar">
+            <h4>Adminpanel</h4>
+            <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til Medlem</a>
+			<a href="manage_medlem_soknad.php"><i class="fas fa-user-shield me-2"></i>Se forespørsler for medlemskap</a>
+            <a href="add_friidrett_resultat.php"><i class="fas fa-running me-2"></i>Legg til friidrett Resultat</a>
+            <a href="add_bootcamp_resultat.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
+            <a href="add_payment.php"><i class="fas fa-credit-card me-2"></i>Legg til Betaling</a>
+            <a href="add_trener.php"><i class="fas fa-user-tie me-2"></i>Legg til Trener</a>
+            <a href="admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
+			<a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
         </div>
 
-        <div class="row g-4">
-            <div class="col-md-4">
-                <a href="add_members.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-user-plus"></i>
-                        <h5>Legg til Medlem</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_friidrett_result.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-running"></i>
-                        <h5>Legg til Friidrett Resultat</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_bootcamp_result.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-dumbbell"></i>
-                        <h5>Legg til Bootcamp Resultat</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_payment.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-credit-card"></i>
-                        <h5>Legg til Betaling</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_trener.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-user-tie"></i>
-                        <h5>Legg til Trener</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_training_session.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-calendar-check"></i>
-                        <h5>Legg til Treningsøkter</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_admin.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-user-shield"></i>
-                        <h5>Legg til Admin</h5>
-                    </div>
-                </a>
+        <!-- Content -->
+        <div class="content">
+            <div class="dashboard-header">
+                <h2>Velkommen til Admin-panelet</h2>
             </div>
 
-            <div class="col-md-4">
-                <a href="add_treningsgruppe.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-user-shield"></i>
-                        <h5>Legg til Treningsgruppe</h5>
-                    </div>
-                </a>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="add_members.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-user-plus"></i>
+                            <h5>Legg til Medlem</h5>
+                        </div>
+                    </a>
+                </div>
+				                <div class="col-md-4">
+                    <a href="manage_medlem_soknad.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-calendar-check"></i>
+                            <h5>Se forespørsler for medlemskap</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="add_friidrett_result.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-running"></i>
+                            <h5>Legg til Friidrett Resultat</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="add_bootcamp_result.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-dumbbell"></i>
+                            <h5>Legg til Bootcamp Resultat</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="add_payment.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-credit-card"></i>
+                            <h5>Legg til Betaling</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="add_trener.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-user-tie"></i>
+                            <h5>Legg til Trener</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="add_admin.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-user-shield"></i>
+                            <h5>Legg til Admin</h5>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="add_treningsgruppe.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-user-shield"></i>
+                            <h5>Legg til Treningsgruppe</h5>
+                        </div>
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
+		
+		
 
+
+
+        =======
 
 
 </body>
