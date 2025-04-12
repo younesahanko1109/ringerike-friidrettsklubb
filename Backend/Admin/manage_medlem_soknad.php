@@ -43,7 +43,7 @@ require __DIR__ . '/../supabase_connect.php';
                     <td><input type='email' name='epost' value='{$row['epost']}' required></td>
                     <td><input type='text' name='telefon' value='{$row['telefon']}' required></td>
                     <td><input type='text' name='passord' value='{$row['passord']}' required></td>
-                    <td><input type='number' name='fodselsdato' value='{$row['fodselsdato']}' required></td>
+                    <td><input type='date' name='fodselsdato' value='{$row['fodselsdato']}' required></td>
                     
                     <td>
                         <select name='gruppe_id'>
