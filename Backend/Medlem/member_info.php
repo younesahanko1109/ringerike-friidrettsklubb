@@ -9,29 +9,15 @@ if (!isset($_SESSION['medlem_id'])) {
 
 $medlem_id = $_SESSION['medlem_id'];
 
-// Hent medlemsstatus
-$status_sql = "SELECT status FROM Medlemmer WHERE medlem_id = :medlem_id";
-$stmt_status = $pdo->prepare($status_sql);
-$stmt_status->execute([':medlem_id' => $medlem_id]);
-$medlemsdata = $stmt_status->fetch(PDO::FETCH_ASSOC);
-$status = $medlemsdata['status'] ?? null;
-
-$melding = null;
-
-// Håndter avslutning
+// Håndter avslutning av medlemskap
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['avslutt_medlemskap'])) {
-    if ($status === 'uaktiv') {
-        $melding = "Medlemskapet ditt er allerede avsluttet.";
-    } else {
-        $update_sql = "UPDATE Medlemmer SET status = 'uaktiv' WHERE medlem_id = :medlem_id";
-        $stmt = $pdo->prepare($update_sql);
-        $stmt->execute([':medlem_id' => $medlem_id]);
-        $status = 'uaktiv';
-        $melding = "Medlemskapet ditt er nå avsluttet.";
-    }
+    $update_sql = "UPDATE Medlemmer SET status = 'uaktiv' WHERE medlem_id = :medlem_id";
+    $stmt = $pdo->prepare($update_sql);
+    $stmt->execute([':medlem_id' => $medlem_id]);
+    $status_oppdatert = true;
 }
 
-// Hent resultater og treningsgruppe
+// Hent resultater og gruppe
 $sql_friidrett = "SELECT dato, sted, ovelse, distanse, startnummer, resultat, plassering FROM FriidrettResultater WHERE medlem_id = :medlem_id";
 $sql_bootcamp = "SELECT dato, sted, intensitet, ovelse, prestasjon FROM BootcampResultater WHERE medlem_id = :medlem_id";
 $sql_treningsgruppe = "SELECT Treningsgrupper.kull, Treningsgrupper.treningsdager, Treningsgrupper.beskrivelse 
@@ -57,40 +43,12 @@ $treningsgruppe = $stmt_treningsgruppe->fetch(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <title>Medlemsinformasjon</title>
-    <style>
-        .avslutt-btn {
-            background-color: #c0392b;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-            margin-top: 15px;
-        }
-
-        .avslutt-btn:hover {
-            background-color: #e74c3c;
-        }
-
-        .melding {
-            margin-top: 15px;
-            color: #b22222;
-            font-weight: bold;
-        }
-
-        .logout-link {
-            margin-top: 30px;
-            display: inline-block;
-        }
-    </style>
 </head>
 <body>
     <h2>Velkommen, <?php echo htmlspecialchars($_SESSION['brukernavn']); ?>!</h2>
 
-    <?php if ($melding): ?>
-        <p class="melding"><?php echo htmlspecialchars($melding); ?></p>
+    <?php if (!empty($status_oppdatert)): ?>
+        <p style="color: red;"><strong>Medlemskapet ditt er nå avsluttet.</strong></p>
     <?php endif; ?>
 
     <h3>Dine Friidrettsresultater</h3>
@@ -118,9 +76,9 @@ $treningsgruppe = $stmt_treningsgruppe->fetch(PDO::FETCH_ASSOC);
 
     <form method="POST" onsubmit="return confirm('Er du sikker på at du vil avslutte medlemskapet ditt?');">
         <input type="hidden" name="avslutt_medlemskap" value="1">
-        <button type="submit" class="avslutt-btn">Avslutt medlemskap</button>
+        <button type="submit" style="color: white; background-color: red; padding: 10px; border: none; border-radius: 5px;">Avslutt medlemskap</button>
     </form>
 
-    <p class="logout-link"><a href="../logout.php">Logg ut</a></p>
+    <p><a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a></p>
 </body>
 </html>
