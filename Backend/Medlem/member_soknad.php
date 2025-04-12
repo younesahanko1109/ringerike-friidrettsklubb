@@ -30,8 +30,9 @@
         <label for="passord">Passord:</label>
         <input type="password" name="passord" required>
 
-        <label for="fodselstall">Fødselsår:</label>
-        <input type="text" name="fodselstall" required>
+        <label for="fodselsdato">Fødselsdato:</label>
+        <input type="date" name="fodselsdato" id="fodselsdato" required>
+        <div id="fodselsdatoError" class="error"></div>
 
         <br><br>
         <button type="submit" name="action" value="add">Send søknad</button>

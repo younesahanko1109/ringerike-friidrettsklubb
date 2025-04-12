@@ -60,9 +60,9 @@
 
         <label for="status">Status:</label>
         <select name="status">
-            <option value="ventende">Ventende</option>
-            <option value="fullført">Fullført</option>
-            <option value="avbrutt">Avbrutt</option>
+            <option value="aktiv">Aktiv</option>
+			<option value="ventende">Ventende</option>
+            <option value="uaktiv">Uaktiv</option>
         </select>
 
         <br><br>

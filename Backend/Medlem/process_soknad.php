@@ -9,9 +9,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $epost = $_POST['epost'] ?? null;
     $telefon = $_POST['telefon'] ?? null;
     $passord = $_POST['passord'] ?? null;
-    $fodselstall = $_POST['fodselstall'] ?? null;
+    $fodselsdato = $_POST['fodselsdato'] ?? null;
 
     try {
+        // Valider fødselsdato-format (YYYY-MM-DD)
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fodselsdato)) {
+            throw new Exception("Fødselsdato må være i formatet YYYY-MM-DD.");
+        }
+		
         if ($action === "add") {
             // Supabase Auth-registrering
             $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
@@ -45,8 +50,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 // Sett status til "ventende" og gruppe_id til NULL
                 $sql = "INSERT INTO Medlemmer 
-                        (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselstall, auth_user_id, status) 
-                        VALUES (NULL, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselstall, :auth_user_id, 'ventende')";
+                        (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselsdato, auth_user_id, status) 
+                        VALUES (NULL, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselsdato, :auth_user_id, 'ventende')";
 
                 $stmt = $pdo->prepare($sql);
                 $stmt->execute([
@@ -55,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ':epost' => $epost,
                     ':telefon' => $telefon,
                     ':passord' => password_hash($passord, PASSWORD_DEFAULT),
-                    ':fodselstall' => $fodselstall,
+                    ':fodselsdato' => $fodselsdato,
                     ':auth_user_id' => $auth_user_id
                 ]);
             } else {
