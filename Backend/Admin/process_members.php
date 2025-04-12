@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $headers = [
                 "Content-Type: application/json",
-                "apikey: $supabaseKey",
+                "apikey" => $supabaseKey,
                 "Authorization: Bearer $supabaseKey"
             ];
 
@@ -35,6 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($authData));
+
             $response = curl_exec($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             curl_close($ch);
@@ -62,8 +63,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         } elseif ($action == "update" && $medlem_id) {
             $sql = "UPDATE Medlemmer 
-                    SET gruppe_id = :gruppe_id, medlemskapstype = :medlemskapstype, navn = :navn, epost = :epost, telefon = :telefon, 
-                        passord = :passord, fodselsdato = :fodselsdato, status = :status
+                    SET gruppe_id = :gruppe_id, medlemskapstype = :medlemskapstype, navn = :navn, epost = :epost, telefon = :telefon, passord = :passord,
+                        fodselsdato = :fodselsdato, status = :status
                     WHERE medlem_id = :medlem_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
@@ -86,34 +87,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             if ($auth_user && isset($auth_user['auth_user_id'])) {
                 $auth_user_id = $auth_user['auth_user_id'];
-                $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
                 $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
-
                 $headers = [
                     "Content-Type: application/json",
-                    "apikey: $supabaseServiceKey",
+                    "apikey" => $supabaseServiceKey,
                     "Authorization: Bearer $supabaseServiceKey"
                 ];
-
-                $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
-                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-                curl_exec($ch);
-                curl_close($ch);
-            }
-
-            $sql = "DELETE FROM Medlemmer WHERE medlem_id = :medlem_id";
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([':medlem_id' => $medlem_id]);
-        }
-
-    } catch (Exception $e) {
-        error_log("Database error: " . $e->getMessage());
-    }
-
-    ob_end_clean();
-    header("Location: manage_members.php");
-    exit();
-}
-?>
+                $ch = curl_init("https://uzaeqjubbrgyenxpjsit.supabase.co/auth/v1/admin/users/$auth_user_id");
+                curl_setopt($ch_
