@@ -210,7 +210,7 @@ form {
             </form>
 
             <p class="register-link">
-                Ikke medlem? <a href="create_user.php">Registrer deg her!</a>
+                Ikke medlem? <a href="Medlem/member_soknad.php">Registrer deg her!</a>
             </p>
         </div>
     </div>

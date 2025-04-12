@@ -39,9 +39,9 @@
         <label for="passord">Passord:</label>
         <input type="password" name="passord" required>
 
-        <label for="fodselstall">Fødselsår:</label>
-        <input type="text" name="fodselstall" id="fodselstall" required>
-        <div id="fodselstallError" class="error"></div>
+        <label for="fodselsdato">Fødselsdato:</label>
+        <input type="date" name="fodselsdato" id="fodselsdato" required>
+        <div id="fodselsdatoError" class="error"></div>
 
         <label for="gruppe_id">Treningsgruppe:</label>
         <select name="gruppe_id">
@@ -51,13 +51,12 @@
             $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['gruppe_id']}'>
-                          {$row['gruppe_id']} - {$row['kull']}
-                      </option>";
+                echo "<option value='{$row['gruppe_id']}'>{$row['gruppe_id']} - {$row['kull']}</option>";
             }
             ?>
         </select>
-		        <label for="status">Status:</label>
+
+        <label for="status">Status:</label>
         <select name="status">
             <option value="ventende">Ventende</option>
             <option value="fullført">Fullført</option>
@@ -72,7 +71,5 @@
     <a href="manage_members.php">
         <button>Administrer Medlemmer</button>
     </a>
-
-
 </body>
 </html>

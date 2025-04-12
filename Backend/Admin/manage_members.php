@@ -15,7 +15,7 @@
             <th>E-post</th>
             <th>Telefon</th>
             <th>Passord</th>
-            <th>Fødselsår</th>
+            <th>Fødselsdato</th>
             <th>Treningsgruppe</th>
             <th>Registreringsdato</th>
             <th>Status</th>
@@ -42,7 +42,7 @@
                     <td><input type='email' name='epost' value='{$row['epost']}' required></td>
                     <td><input type='text' name='telefon' value='{$row['telefon']}' required></td>
                     <td><input type='text' name='passord' value='{$row['passord']}' required></td>
-                    <td><input type='number' name='fodselstall' value='{$row['fodselstall']}' required></td>
+                    <td><input type='date' name='fodselsdato' value='{$row['fodselsdato']}' required></td>
                     
                     <td>
                         <select name='gruppe_id'>
