@@ -2,7 +2,6 @@
 session_start();
 require '../supabase_connect.php';
 
-// Sjekk om medlem er innlogget
 if (!isset($_SESSION['medlem_id'])) {
     header("Location: ../bruker_login.php");
     exit();
@@ -10,7 +9,15 @@ if (!isset($_SESSION['medlem_id'])) {
 
 $medlem_id = $_SESSION['medlem_id'];
 
-// Hent medlemmenes resultater og treningsgruppe
+// Håndter avslutning av medlemskap
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['avslutt_medlemskap'])) {
+    $update_sql = "UPDATE Medlemmer SET status = 'uaktiv' WHERE medlem_id = :medlem_id";
+    $stmt = $pdo->prepare($update_sql);
+    $stmt->execute([':medlem_id' => $medlem_id]);
+    $status_oppdatert = true;
+}
+
+// Hent resultater og gruppe
 $sql_friidrett = "SELECT dato, sted, ovelse, distanse, startnummer, resultat, plassering FROM FriidrettResultater WHERE medlem_id = :medlem_id";
 $sql_bootcamp = "SELECT dato, sted, intensitet, ovelse, prestasjon FROM BootcampResultater WHERE medlem_id = :medlem_id";
 $sql_treningsgruppe = "SELECT Treningsgrupper.kull, Treningsgrupper.treningsdager, Treningsgrupper.beskrivelse 
@@ -40,6 +47,10 @@ $treningsgruppe = $stmt_treningsgruppe->fetch(PDO::FETCH_ASSOC);
 <body>
     <h2>Velkommen, <?php echo htmlspecialchars($_SESSION['brukernavn']); ?>!</h2>
 
+    <?php if (!empty($status_oppdatert)): ?>
+        <p style="color: red;"><strong>Medlemskapet ditt er nå avsluttet.</strong></p>
+    <?php endif; ?>
+
     <h3>Dine Friidrettsresultater</h3>
     <ul>
         <?php foreach ($friidrett_resultater as $resultat): ?>
@@ -62,6 +73,11 @@ $treningsgruppe = $stmt_treningsgruppe->fetch(PDO::FETCH_ASSOC);
     <?php else: ?>
         <p>Du er ikke registrert i en treningsgruppe.</p>
     <?php endif; ?>
+
+    <form method="POST" onsubmit="return confirm('Er du sikker på at du vil avslutte medlemskapet ditt?');">
+        <input type="hidden" name="avslutt_medlemskap" value="1">
+        <button type="submit" style="color: white; background-color: red; padding: 10px; border: none; border-radius: 5px;">Avslutt medlemskap</button>
+    </form>
 
     <p><a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a></p>
 </body>
