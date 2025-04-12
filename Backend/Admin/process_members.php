@@ -12,13 +12,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $telefon = $_POST['telefon'] ?? null;
     $passord = $_POST['passord'] ?? null;
     $fodselsdato = $_POST['fodselsdato'] ?? null;
-	$status = $_POST['status'] ?? null;
+    $status = $_POST['status'] ?? null;
 
     try {
         if ($action == "add") {
-            // 1️⃣ OPPRETT BRUKER I SUPABASE AUTH
             $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-            $supabaseKey = getenv('SUPABASE_ANON_KEY'); // Henter API-nøkkelen fra miljøvariabler
+            $supabaseKey = getenv('SUPABASE_ANON_KEY');
 
             $authData = [
                 "email" => $epost,
@@ -36,7 +35,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($authData));
-
             $response = curl_exec($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             curl_close($ch);
@@ -44,41 +42,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $responseData = json_decode($response, true);
 
             if ($httpCode === 200 && isset($responseData['id'])) {
-                $auth_user_id = $responseData['id']; // UUID fra Supabase Auth
+                $auth_user_id = $responseData['id'];
 
-                // 2️⃣ LEGG TIL BRUKER I `medlemmer`-TABELLEN
-$sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselsdato, auth_user_id, status) 
-        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselsdato, :auth_user_id, :status)";
-
-$stmt = $pdo->prepare($sql);
-$stmt->execute([
-    ':gruppe_id' => $gruppe_id ?: null,
-    ':medlemskapstype' => $medlemskapstype,
-    ':navn' => $navn,
-    ':epost' => $epost,
-    ':telefon' => $telefon,
-    ':passord' => password_hash($passord, PASSWORD_DEFAULT),
-    ':fodselsdato' => $fodselsdato,
-    ':auth_user_id' => $auth_user_id,
-	':status' => $status
-]);
-
-
-                echo "Medlem lagt til og knyttet til Supabase Auth!";
-            } else {
-                echo "Feil: Kunne ikke opprette bruker i Supabase Auth. ";
-                if (isset($responseData['message'])) {
-                    echo "Melding fra Supabase: " . $responseData['message'];
-                }
+                $sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselsdato, auth_user_id, status) 
+                        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselsdato, :auth_user_id, :status)";
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute([
+                    ':gruppe_id' => $gruppe_id ?: null,
+                    ':medlemskapstype' => $medlemskapstype,
+                    ':navn' => $navn,
+                    ':epost' => $epost,
+                    ':telefon' => $telefon,
+                    ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                    ':fodselsdato' => $fodselsdato,
+                    ':auth_user_id' => $auth_user_id,
+                    ':status' => $status
+                ]);
             }
+
         } elseif ($action == "update" && $medlem_id) {
-            // Oppdater eksisterende medlem
-$sql = "UPDATE Medlemmer 
-        SET gruppe_id = :gruppe_id, medlemskapstype = :medlemskapstype, navn = :navn, epost = :epost, telefon = :telefon, passord = :passord,
-            fodselsdato = :fodselsdato, status = :status
-        WHERE medlem_id = :medlem_id";
-
-
+            $sql = "UPDATE Medlemmer 
+                    SET gruppe_id = :gruppe_id, medlemskapstype = :medlemskapstype, navn = :navn, epost = :epost, telefon = :telefon, 
+                        passord = :passord, fodselsdato = :fodselsdato, status = :status
+                    WHERE medlem_id = :medlem_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':gruppe_id' => $gruppe_id ?: null,
@@ -86,21 +72,18 @@ $sql = "UPDATE Medlemmer
                 ':navn' => $navn,
                 ':epost' => $epost,
                 ':telefon' => $telefon,
-                ':passord' => password_hash($passord, PASSWORD_DEFAULT), // Hasher passord for lokal DB
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
                 ':fodselsdato' => $fodselsdato,
-                ':medlem_id' => $medlem_id,
-				':status' => $status
+                ':status' => $status,
+                ':medlem_id' => $medlem_id
             ]);
-			
-			
+
         } elseif ($action == "delete" && $medlem_id) {
-            // 1. Hent auth_user_id
             $get_sql = "SELECT auth_user_id FROM Medlemmer WHERE medlem_id = :medlem_id";
             $get_stmt = $pdo->prepare($get_sql);
             $get_stmt->execute([':medlem_id' => $medlem_id]);
             $auth_user = $get_stmt->fetch(PDO::FETCH_ASSOC);
 
-            // 2. Slett fra Supabase Auth
             if ($auth_user && isset($auth_user['auth_user_id'])) {
                 $auth_user_id = $auth_user['auth_user_id'];
                 $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
@@ -120,7 +103,6 @@ $sql = "UPDATE Medlemmer
                 curl_close($ch);
             }
 
-            // 3. Slett medlem fra databasen
             $sql = "DELETE FROM Medlemmer WHERE medlem_id = :medlem_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':medlem_id' => $medlem_id]);
