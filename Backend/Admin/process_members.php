@@ -15,7 +15,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $status = $_POST['status'] ?? null;
 
     try {
+        // Valider fødselsdato-format (YYYY-MM-DD)
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fodselsdato)) {
+            throw new Exception("Fødselsdato må være i formatet YYYY-MM-DD.");
+        }
+
         if ($action == "add") {
+            // 1️⃣ OPPRETT BRUKER I SUPABASE AUTH
             $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
             $supabaseKey = getenv('SUPABASE_ANON_KEY');
 
@@ -47,6 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 $sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselsdato, auth_user_id, status) 
                         VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselsdato, :auth_user_id, :status)";
+
                 $stmt = $pdo->prepare($sql);
                 $stmt->execute([
                     ':gruppe_id' => $gruppe_id ?: null,
@@ -59,6 +66,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ':auth_user_id' => $auth_user_id,
                     ':status' => $status
                 ]);
+            } else {
+                echo "Feil: Kunne ikke opprette bruker i Supabase Auth. ";
+                if (isset($responseData['message'])) {
+                    echo "Melding fra Supabase: " . $responseData['message'];
+                }
             }
 
         } elseif ($action == "update" && $medlem_id) {
@@ -66,6 +78,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     SET gruppe_id = :gruppe_id, medlemskapstype = :medlemskapstype, navn = :navn, epost = :epost, telefon = :telefon, passord = :passord,
                         fodselsdato = :fodselsdato, status = :status
                     WHERE medlem_id = :medlem_id";
+
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':gruppe_id' => $gruppe_id ?: null,
@@ -75,11 +88,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':telefon' => $telefon,
                 ':passord' => password_hash($passord, PASSWORD_DEFAULT),
                 ':fodselsdato' => $fodselsdato,
-                ':status' => $status,
-                ':medlem_id' => $medlem_id
+                ':medlem_id' => $medlem_id,
+                ':status' => $status
             ]);
 
         } elseif ($action == "delete" && $medlem_id) {
+            // Hent auth_user_id
             $get_sql = "SELECT auth_user_id FROM Medlemmer WHERE medlem_id = :medlem_id";
             $get_stmt = $pdo->prepare($get_sql);
             $get_stmt->execute([':medlem_id' => $medlem_id]);
@@ -87,11 +101,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             if ($auth_user && isset($auth_user['auth_user_id'])) {
                 $auth_user_id = $auth_user['auth_user_id'];
+                $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
                 $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
+
                 $headers = [
                     "Content-Type: application/json",
                     "apikey" => $supabaseServiceKey,
                     "Authorization: Bearer $supabaseServiceKey"
                 ];
-                $ch = curl_init("https://uzaeqjubbrgyenxpjsit.supabase.co/auth/v1/admin/users/$auth_user_id");
-                curl_setopt($ch_
+
+                $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
+                curl_exec($ch);
+                curl_close($ch);
+            }
+
+            $sql = "DELETE FROM Medlemmer WHERE medlem_id = :medlem_id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([':medlem_id' => $medlem_id]);
+        }
+
+    } catch (Exception $e) {
+        error_log("Feil i databaseoperasjon: " . $e->getMessage());
+        echo "En feil oppstod: " . $e->getMessage();
+        ob_end_flush(); // Vis feilmelding
+        exit();
+    }
+
+    ob_end_clean();
+    header("Location: manage_members.php");
+    exit();
+}
+?>

@@ -34,6 +34,9 @@
 
         $stmt = $pdo->query($sql);
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            // Sørg for at fødselsdato vises i formatet YYYY-MM-DD
+            $fodselsdato = htmlspecialchars($row['fodselsdato']);
+
             echo "<tr>
                 <form action='process_members.php' method='POST'>
                     <td>{$row['medlem_id']}</td>
@@ -42,7 +45,7 @@
                     <td><input type='email' name='epost' value='{$row['epost']}' required></td>
                     <td><input type='text' name='telefon' value='{$row['telefon']}' required></td>
                     <td><input type='text' name='passord' value='{$row['passord']}' required></td>
-                    <td><input type='date' name='fodselsdato' value='{$row['fodselsdato']}' required></td>
+                    <td><input type='date' name='fodselsdato' value='$fodselsdato' required></td>
                     
                     <td>
                         <select name='gruppe_id'>
