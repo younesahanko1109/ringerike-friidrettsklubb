@@ -42,7 +42,7 @@
     <div class="container">
         <h1>Takk for din forespørsel!</h1>
         <p>Du vil høre tilbake fra oss på e-post.</p>
-        <a href="index.php">Tilbake til hjemmesiden</a>
+        <a href="ringerike-friidrettsklubb/index.php">Tilbake til hjemmesiden</a>
     </div>
 </body>
 </html>
