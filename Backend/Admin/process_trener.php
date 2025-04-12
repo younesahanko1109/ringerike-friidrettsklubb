@@ -75,8 +75,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':trener_id' => $trener_id
             ]);
 
+
         } elseif ($action == "delete" && $trener_id) {
-            // 1. Hent auth_user_id før sletting
+            // Hent auth_user_id
             $get_sql = "SELECT auth_user_id FROM Trenere WHERE trener_id = :trener_id";
             $get_stmt = $pdo->prepare($get_sql);
             $get_stmt->execute([':trener_id' => $trener_id]);
@@ -89,7 +90,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 $headers = [
                     "Content-Type: application/json",
-                    "apikey: $supabaseServiceKey",
+                    "apikey" => $supabaseServiceKey,
                     "Authorization: Bearer $supabaseServiceKey"
                 ];
 
@@ -101,16 +102,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 curl_close($ch);
             }
 
-            // 2. Slett trener fra databasen
             $sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':trener_id' => $trener_id]);
         }
+
     } catch (Exception $e) {
-        error_log("Database error: " . $e->getMessage());
+        error_log("Feil i databaseoperasjon: " . $e->getMessage());
+        echo "En feil oppstod: " . $e->getMessage();
+        ob_end_flush(); // Vis feilmelding
+        exit();
     }
 
-    ob_end_clean(); // Tøm output buffer før omdirigering
+    ob_end_clean();
     header("Location: manage_trenere.php");
     exit();
 }
