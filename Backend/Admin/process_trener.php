@@ -102,9 +102,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 curl_close($ch);
             }
 
-            $sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([':trener_id' => $trener_id]);
+// 2. Slett tilknytninger i Trener_Gruppe først (pga. foreign key constraint)
+$sql_trenergruppe = "DELETE FROM Trener_Gruppe WHERE trener_id = :trener_id";
+$stmt_trenergruppe = $pdo->prepare($sql_trenergruppe);
+$stmt_trenergruppe->execute([':trener_id' => $trener_id]);
+
+// 3. Slett trener fra databasen
+$sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([':trener_id' => $trener_id]);
+
         }
 
     } catch (Exception $e) {
