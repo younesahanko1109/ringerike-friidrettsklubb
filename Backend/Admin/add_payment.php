@@ -54,5 +54,12 @@
     <a href="manage_payments.php">
         <button>Administrer betalinger</button>
     </a>
+    <script>
+        document.getElementById('medlem_id').addEventListener('change', function() {
+            const selected = this.options[this.selectedIndex];
+            const medlemskap = selected.getAttribute('data-medlemskap');
+            document.getElementById('type').value = medlemskap || '';
+        });
+    </script>
 </body>
 </html>
