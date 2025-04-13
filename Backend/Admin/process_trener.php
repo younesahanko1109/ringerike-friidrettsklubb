@@ -44,28 +44,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             // DEBUG INFO
             if ($curlError) {
-                echo "cURL-feil ved Supabase-kall: $curlError";
-                ob_end_flush();
-                exit();
+                echo "❌ cURL-feil ved Supabase-kall: $curlError";
+                ob_end_flush(); exit();
             }
 
             if (!$responseData) {
-                echo "Kunne ikke tolke JSON-respons fra Supabase: $response";
-                ob_end_flush();
-                exit();
+                echo "❌ Kunne ikke tolke JSON-respons fra Supabase: $response";
+                ob_end_flush(); exit();
             }
 
             if ($httpCode !== 200) {
-                echo "Feil ved oppretting av Supabase-bruker. HTTP-kode: $httpCode<br>";
+                echo "❌ Feil ved oppretting av Supabase-bruker. HTTP-kode: $httpCode<br>";
                 echo "Respons fra Supabase: <pre>" . print_r($responseData, true) . "</pre>";
-                ob_end_flush();
-                exit();
+                ob_end_flush(); exit();
             }
 
             if (!isset($responseData['id'])) {
-                echo "auth_user_id ikke funnet i responsen: <pre>" . print_r($responseData, true) . "</pre>";
-                ob_end_flush();
-                exit();
+                echo "❌ auth_user_id ikke funnet i responsen: <pre>" . print_r($responseData, true) . "</pre>";
+                ob_end_flush(); exit();
             }
 
             $auth_user_id = $responseData['id'];
@@ -89,6 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $sql = "UPDATE Trenere 
                     SET navn = :navn, epost = :epost, telefon = :telefon, spesialitet = :spesialitet, erfaring = :erfaring, passord = :passord 
                     WHERE trener_id = :trener_id";
+
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':navn' => $navn,
@@ -122,8 +119,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
                 curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
                 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-                curl_exec($ch);
+                $response = curl_exec($ch);
+                $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+                $curlError = curl_error($ch);
                 curl_close($ch);
+
+                if ($curlError) {
+                    echo "❌ cURL-feil under sletting: $curlError";
+                    ob_end_flush(); exit();
+                }
+
+                if ($httpCode !== 204) {
+                    echo "❌ Supabase AUTH-bruker ble IKKE slettet. HTTP-kode: $httpCode<br>";
+                    echo "Respons: <pre>$response</pre>";
+                    ob_end_flush(); exit();
+                }
             }
 
             // 2. Slett trener fra databasen
@@ -132,10 +142,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt->execute([':trener_id' => $trener_id]);
         }
     } catch (Exception $e) {
-        error_log("Database error: " . $e->getMessage());
+        error_log("🛑 Database error (trener): " . $e->getMessage());
         echo "En feil oppstod: " . $e->getMessage();
-        ob_end_flush();
-        exit();
+        ob_end_flush(); exit();
     }
 
     ob_end_clean(); // Tøm output buffer før omdirigering
