@@ -30,11 +30,11 @@
                         <td><input type='number' name='medlem_id' value='{$row['medlem_id']}' readonly></td>
                         <td><input type='number' step='0.01' name='belop' value='{$row['belop']}' required></td>
                         <td><input type='date' name='dato' value='{$row['dato']}' required></td>
-                        <td><input type='text' name='type' value='{$row['type']}' required></td>
+                        <td><input type='text' name='type' value='{$row['type']}' readonly></td>
                         <td>
                             <select name='status'>
                                 <option value='ventende' " . ($row['status'] == 'ventende' ? 'selected' : '') . ">Ventende</option>
-                                <option value='fullført' " . ($row['status'] == 'fullført' ? 'selected' : '') . ">Fullført</option>
+                                <option value='betalt' " . ($row['status'] == 'betalt' ? 'selected' : '') . ">Betalt</option>
                                 <option value='avbrutt' " . ($row['status'] == 'avbrutt' ? 'selected' : '') . ">Avbrutt</option>
                             </select>
                         </td>

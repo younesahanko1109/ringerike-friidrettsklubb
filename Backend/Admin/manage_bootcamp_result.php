@@ -10,7 +10,7 @@
     <table border="1">
         <tr>
             <th>ID</th>
-            <th>Bruker ID</th>
+            <th>Medlem ID</th>
             <th>Medlemskapstype</th>
             <th>Navn</th>
             <th>Dato</th>
