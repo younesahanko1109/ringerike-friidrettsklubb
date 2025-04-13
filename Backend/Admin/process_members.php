@@ -15,13 +15,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $status = $_POST['status'] ?? null;
 
     try {
-        // Valider fødselsdato-format (YYYY-MM-DD)
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fodselsdato)) {
             throw new Exception("Fødselsdato må være i formatet YYYY-MM-DD.");
         }
 
         if ($action == "add") {
-            // 1️⃣ OPPRETT BRUKER I SUPABASE AUTH
             $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
             $supabaseKey = getenv('SUPABASE_ANON_KEY');
 
@@ -32,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $headers = [
                 "Content-Type: application/json",
-                "apikey" => $supabaseKey,
+                "apikey: $supabaseKey",
                 "Authorization: Bearer $supabaseKey"
             ];
 
@@ -44,33 +42,44 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $response = curl_exec($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $curlError = curl_error($ch);
             curl_close($ch);
 
+            if ($curlError) {
+                echo "❌ cURL-feil: $curlError";
+                ob_end_flush(); exit();
+            }
+
             $responseData = json_decode($response, true);
+            if ($httpCode !== 200 || !isset($responseData['id'])) {
+                echo "❌ Feil ved opprettelse i Supabase (HTTP $httpCode):<br>";
+                echo "<pre>"; print_r($responseData); echo "</pre>";
+                ob_end_flush(); exit();
+            }
 
-            if ($httpCode === 200 && isset($responseData['id'])) {
-                $auth_user_id = $responseData['id'];
+            $auth_user_id = $responseData['id'];
 
-                $sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselsdato, auth_user_id, status) 
-                        VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselsdato, :auth_user_id, :status)";
+            $sql = "INSERT INTO Medlemmer (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselsdato, auth_user_id, status) 
+                    VALUES (:gruppe_id, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselsdato, :auth_user_id, :status)";
 
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute([
-                    ':gruppe_id' => $gruppe_id ?: null,
-                    ':medlemskapstype' => $medlemskapstype,
-                    ':navn' => $navn,
-                    ':epost' => $epost,
-                    ':telefon' => $telefon,
-                    ':passord' => password_hash($passord, PASSWORD_DEFAULT),
-                    ':fodselsdato' => $fodselsdato,
-                    ':auth_user_id' => $auth_user_id,
-                    ':status' => $status
-                ]);
-            } else {
-                echo "Feil: Kunne ikke opprette bruker i Supabase Auth. ";
-                if (isset($responseData['message'])) {
-                    echo "Melding fra Supabase: " . $responseData['message'];
-                }
+            $stmt = $pdo->prepare($sql);
+            $success = $stmt->execute([
+                ':gruppe_id' => $gruppe_id ?: null,
+                ':medlemskapstype' => $medlemskapstype,
+                ':navn' => $navn,
+                ':epost' => $epost,
+                ':telefon' => $telefon,
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                ':fodselsdato' => $fodselsdato,
+                ':auth_user_id' => $auth_user_id,
+                ':status' => $status
+            ]);
+
+            if (!$success) {
+                echo "❌ Feil ved innsetting i Medlemmer-tabellen.";
+                $errorInfo = $stmt->errorInfo();
+                echo "<pre>"; print_r($errorInfo); echo "</pre>";
+                ob_end_flush(); exit();
             }
 
         } elseif ($action == "update" && $medlem_id) {
@@ -93,7 +102,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             ]);
 
         } elseif ($action == "delete" && $medlem_id) {
-            // Hent auth_user_id
             $get_sql = "SELECT auth_user_id FROM Medlemmer WHERE medlem_id = :medlem_id";
             $get_stmt = $pdo->prepare($get_sql);
             $get_stmt->execute([':medlem_id' => $medlem_id]);
@@ -106,7 +114,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 $headers = [
                     "Content-Type: application/json",
-                    "apikey" => $supabaseServiceKey,
+                    "apikey: $supabaseServiceKey",
                     "Authorization: Bearer $supabaseServiceKey"
                 ];
 
@@ -126,8 +134,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } catch (Exception $e) {
         error_log("Feil i databaseoperasjon: " . $e->getMessage());
         echo "En feil oppstod: " . $e->getMessage();
-        ob_end_flush(); // Vis feilmelding
-        exit();
+        ob_end_flush(); exit();
     }
 
     ob_end_clean();
