@@ -12,7 +12,7 @@
             <th>Gruppe ID</th>
             <th>Gruppenavn (kull)</th>
             <th>Trenernavn</th>
-            <th>Trener E-post</th>
+            <th>Trener Telefon</th>
         </tr>
 
         <?php
@@ -20,7 +20,7 @@
 
         // Trenere i grupper
         $sql_trenere = "
-            SELECT tg.gruppe_id, g.kull, t.navn, t.epost
+            SELECT tg.gruppe_id, g.kull, t.navn, t.telefon
             FROM Trener_Gruppe tg
             JOIN Trenere t ON tg.trener_id = t.trener_id
             JOIN Treningsgrupper g ON tg.gruppe_id = g.gruppe_id
@@ -32,7 +32,7 @@
                 <td>{$row['gruppe_id']}</td>
                 <td>{$row['kull']}</td>
                 <td>{$row['navn']}</td>
-                <td>{$row['epost']}</td>
+                <td>{$row['telefon']}</td>
             </tr>";
         }
         ?>
@@ -44,14 +44,14 @@
             <th>Gruppe ID</th>
             <th>Gruppenavn (kull)</th>
             <th>Medlemsnavn</th>
-            <th>Medlem E-post</th>
+            <th>Medlem Telefon</th>
             <th>Status</th>
         </tr>
 
         <?php
         // Medlemmer i grupper
         $sql_medlemmer = "
-            SELECT m.gruppe_id, g.kull, m.navn, m.epost, m.status
+            SELECT m.gruppe_id, g.kull, m.navn, m.telefon, m.status
             FROM Medlemmer m
             JOIN Treningsgrupper g ON m.gruppe_id = g.gruppe_id
             ORDER BY m.gruppe_id, m.navn
@@ -62,7 +62,7 @@
                 <td>{$row['gruppe_id']}</td>
                 <td>{$row['kull']}</td>
                 <td>{$row['navn']}</td>
-                <td>{$row['epost']}</td>
+                <td>{$row['telefon']}</td>
                 <td>{$row['status']}</td>
             </tr>";
         }
