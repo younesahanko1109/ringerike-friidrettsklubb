@@ -86,7 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':navn' => $navn,
                 ':epost' => $epost,
                 ':telefon' => $telefon,
-                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                ':passord' => $passord,
                 ':fodselsdato' => $fodselsdato,
                 ':medlem_id' => $medlem_id,
                 ':status' => $status
