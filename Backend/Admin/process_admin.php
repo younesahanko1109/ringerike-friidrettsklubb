@@ -69,7 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':brukernavn' => $brukernavn,
-                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                ':passord' => $passord,
                 ':epost' => $epost,
                 ':rolle' => $rolle,
                 ':admin_id' => $admin_id
@@ -86,7 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 if ($auth_user && isset($auth_user['auth_user_id'])) {
     $auth_user_id = $auth_user['auth_user_id'];
     $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-    $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY'); // ✅
+    $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
 
 
     $headers = [

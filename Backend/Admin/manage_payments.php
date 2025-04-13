@@ -13,7 +13,7 @@
             <th>Medlem ID</th>
             <th>Beløp</th>
             <th>Dato</th>
-            <th>Type</th>
+            <th>Medlemskapstype</th>
             <th>Status</th>
             <th>Referansenummer</th>
         </tr>
@@ -28,9 +28,9 @@
                     <form action='process_payment.php' method='POST'>
                         <td>{$row['betaling_id']}</td>
                         <td><input type='number' name='medlem_id' value='{$row['medlem_id']}' readonly></td>
+						<td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' readonly></td>
                         <td><input type='number' step='0.01' name='belop' value='{$row['belop']}' required></td>
-                        <td><input type='date' name='dato' value='{$row['dato']}' required></td>
-                        <td><input type='text' name='type' value='{$row['type']}' readonly></td>
+                        <td><input type='date' name='dato' value='{$row['dato']}' required></td>                       
                         <td>
                             <select name='status'>
                                 <option value='ventende' " . ($row['status'] == 'ventende' ? 'selected' : '') . ">Ventende</option>
