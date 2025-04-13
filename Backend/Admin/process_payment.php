@@ -6,7 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $action = $_POST['action'];
     $betaling_id = $_POST['betaling_id'] ?? null;
     $medlem_id = $_POST['medlem_id'] ?? null;
-	$medlemskapstype = $_POST['medlemskapstype'] ?? null;,
+	$medlemskapstype = $_POST['medlemskapstype'] ?? null;
     $belop = $_POST['belop'] ?? null;
     $dato = $_POST['dato'] ?? null;
     $status = $_POST['status'] ?? null;
