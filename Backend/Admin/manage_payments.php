@@ -11,11 +11,12 @@
         <tr>
             <th>ID</th>
             <th>Medlem ID</th>
+            <th>Medlemskapstype</th>
             <th>Beløp</th>
             <th>Dato</th>
-            <th>Medlemskapstype</th>
             <th>Status</th>
             <th>Referansenummer</th>
+            <th>Handling</th>
         </tr>
 
         <?php
@@ -28,7 +29,7 @@
                     <form action='process_payment.php' method='POST'>
                         <td>{$row['betaling_id']}</td>
                         <td><input type='number' name='medlem_id' value='{$row['medlem_id']}' readonly></td>
-						<td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' readonly></td>
+                        <td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' readonly></td>
                         <td><input type='number' step='0.01' name='belop' value='{$row['belop']}' required></td>
                         <td><input type='date' name='dato' value='{$row['dato']}' required></td>                       
                         <td>
@@ -55,7 +56,7 @@
         <button>Legg til ny betaling</button>
     </a>
 	
-	<br>
+    <br>
     <a href="start_side.php">
         <button>Tilbake til forsiden</button>
     </a>	
