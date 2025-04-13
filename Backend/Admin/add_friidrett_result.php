@@ -16,7 +16,9 @@
             <option value="">Velg medlem ID</option>
             <?php
             require __DIR__ . '/../supabase_connect.php';
-            $sql = "SELECT medlem_id, navn, medlemskapstype FROM Medlemmer";
+            $sql = "SELECT medlem_id, navn, medlemskapstype 
+                    FROM Medlemmer 
+                    WHERE medlemskapstype IN ('Friidrett', 'Kombinasjon')";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 echo "<option value='{$row['medlem_id']}' 
