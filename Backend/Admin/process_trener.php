@@ -42,7 +42,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $responseData = json_decode($response, true);
 
-            // DEBUG INFO
             if ($curlError) {
                 echo "❌ cURL-feil ved Supabase-kall: $curlError";
                 ob_end_flush(); exit();
@@ -111,37 +110,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 if (!$supabaseServiceKey) {
                     echo "❌ SUPABASE_SERVICE_ROLE_KEY mangler!";
-                    ob_end_flush(); exit();
-                }
+                } else {
+                    $headers = [
+                        "Content-Type: application/json",
+                        "apikey: $supabaseServiceKey",
+                        "Authorization: Bearer $supabaseServiceKey"
+                    ];
 
-                $headers = [
-                    "Content-Type: application/json",
-                    "apikey: $supabaseServiceKey",
-                    "Authorization: Bearer $supabaseServiceKey"
-                ];
+                    $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
+                    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+                    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
+                    $response = curl_exec($ch);
+                    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+                    curl_close($ch);
 
-                $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
-                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-                $response = curl_exec($ch);
-                $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-                $curlError = curl_error($ch);
-                curl_close($ch);
-
-                if ($curlError) {
-                    echo "❌ cURL-feil under sletting: $curlError";
-                    ob_end_flush(); exit();
-                }
-
-                if ($httpCode !== 204) {
-                    echo "❌ Supabase AUTH-bruker ble IKKE slettet. HTTP-kode: $httpCode<br>";
-                    echo "Respons: <pre>$response</pre>";
-                    ob_end_flush(); exit();
+                    if ($httpCode !== 204) {
+                        echo "❌ Supabase AUTH-bruker ble IKKE slettet. HTTP-kode: $httpCode<br>";
+                        echo "Respons: <pre>$response</pre>";
+                        // Ikke exit – fortsett å slette trener fra lokal DB
+                    }
                 }
             }
 
-            // 2. Slett trener fra databasen
+            // 2. Slett trener fra databasen uansett
             $sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':trener_id' => $trener_id]);
