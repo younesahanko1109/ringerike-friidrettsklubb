@@ -16,24 +16,26 @@
             <option value="">Velg medlem ID</option>
             <?php
             require __DIR__ . '/../supabase_connect.php';
-            $sql = "SELECT medlem_id, navn FROM Medlemmer";
+            $sql = "SELECT medlem_id, navn, medlemskapstype FROM Medlemmer";
             $stmt = $pdo->query($sql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['medlem_id']}'>
-                          {$row['medlem_id']} - {$row['navn']}
+                echo "<option value='{$row['medlem_id']}' 
+                            data-navn='{$row['navn']}' 
+                            data-medlemskap='{$row['medlemskapstype']}'>
+                            {$row['medlem_id']} - {$row['navn']} ({$row['medlemskapstype']})
                       </option>";
             }
             ?>
         </select>
+
+        <label for="type">Medlemskapstype:</label>
+        <input type="text" name="type" id="type" readonly required>
 
         <label for="belop">Beløp:</label>
         <input type="number" step="0.01" name="belop" required>
 
         <label for="dato">Dato:</label>
         <input type="date" name="dato" required>
-
-        <label for="type">Type:</label>
-        <input type="text" name="type" required>
 
         <label for="status">Status:</label>
         <select name="status">
