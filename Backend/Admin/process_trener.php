@@ -37,28 +37,53 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $response = curl_exec($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $curlError = curl_error($ch);
             curl_close($ch);
 
             $responseData = json_decode($response, true);
 
-            if ($httpCode === 200 && isset($responseData['id'])) {
-                $auth_user_id = $responseData['id'];
-
-                // 2. Legg til trener i databasen
-				$sql = "INSERT INTO Trenere (navn, epost, telefon, spesialitet, erfaring, passord, auth_user_id) 
-					VALUES (:navn, :epost, :telefon, :spesialitet, :erfaring, :passord, :auth_user_id)";
-
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute([
-                    ':navn' => $navn,
-                    ':epost' => $epost,
-                    ':telefon' => $telefon,
-                    ':spesialitet' => $spesialitet,
-                    ':erfaring' => $erfaring,
-                    ':passord' => password_hash($passord, PASSWORD_DEFAULT),
-                    ':auth_user_id' => $auth_user_id
-                ]);
+            // DEBUG INFO
+            if ($curlError) {
+                echo "cURL-feil ved Supabase-kall: $curlError";
+                ob_end_flush();
+                exit();
             }
+
+            if (!$responseData) {
+                echo "Kunne ikke tolke JSON-respons fra Supabase: $response";
+                ob_end_flush();
+                exit();
+            }
+
+            if ($httpCode !== 200) {
+                echo "Feil ved oppretting av Supabase-bruker. HTTP-kode: $httpCode<br>";
+                echo "Respons fra Supabase: <pre>" . print_r($responseData, true) . "</pre>";
+                ob_end_flush();
+                exit();
+            }
+
+            if (!isset($responseData['id'])) {
+                echo "auth_user_id ikke funnet i responsen: <pre>" . print_r($responseData, true) . "</pre>";
+                ob_end_flush();
+                exit();
+            }
+
+            $auth_user_id = $responseData['id'];
+
+            // 2. Legg til trener i databasen
+            $sql = "INSERT INTO Trenere (navn, epost, telefon, spesialitet, erfaring, passord, auth_user_id) 
+                    VALUES (:navn, :epost, :telefon, :spesialitet, :erfaring, :passord, :auth_user_id)";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':navn' => $navn,
+                ':epost' => $epost,
+                ':telefon' => $telefon,
+                ':spesialitet' => $spesialitet,
+                ':erfaring' => $erfaring,
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
+                ':auth_user_id' => $auth_user_id
+            ]);
 
         } elseif ($action == "update" && $trener_id) {
             $sql = "UPDATE Trenere 
@@ -71,13 +96,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':telefon' => $telefon,
                 ':spesialitet' => $spesialitet,
                 ':erfaring' => $erfaring,
-                ':passord' => $passord,
+                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
                 ':trener_id' => $trener_id
             ]);
 
-
         } elseif ($action == "delete" && $trener_id) {
-            // Hent auth_user_id
+            // 1. Hent auth_user_id før sletting
             $get_sql = "SELECT auth_user_id FROM Trenere WHERE trener_id = :trener_id";
             $get_stmt = $pdo->prepare($get_sql);
             $get_stmt->execute([':trener_id' => $trener_id]);
@@ -90,7 +114,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 $headers = [
                     "Content-Type: application/json",
-                    "apikey" => $supabaseServiceKey,
+                    "apikey: $supabaseServiceKey",
                     "Authorization: Bearer $supabaseServiceKey"
                 ];
 
@@ -102,26 +126,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 curl_close($ch);
             }
 
-// 2. Slett tilknytninger i Trener_Gruppe først (pga. foreign key constraint)
-$sql_trenergruppe = "DELETE FROM Trener_Gruppe WHERE trener_id = :trener_id";
-$stmt_trenergruppe = $pdo->prepare($sql_trenergruppe);
-$stmt_trenergruppe->execute([':trener_id' => $trener_id]);
-
-// 3. Slett trener fra databasen
-$sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
-$stmt = $pdo->prepare($sql);
-$stmt->execute([':trener_id' => $trener_id]);
-
+            // 2. Slett trener fra databasen
+            $sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([':trener_id' => $trener_id]);
         }
-
     } catch (Exception $e) {
-        error_log("Feil i databaseoperasjon: " . $e->getMessage());
+        error_log("Database error: " . $e->getMessage());
         echo "En feil oppstod: " . $e->getMessage();
-        ob_end_flush(); // Vis feilmelding
+        ob_end_flush();
         exit();
     }
 
-    ob_end_clean();
+    ob_end_clean(); // Tøm output buffer før omdirigering
     header("Location: manage_trenere.php");
     exit();
 }
