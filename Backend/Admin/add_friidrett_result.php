@@ -43,7 +43,7 @@
         <label for="ovelse">Øvelse:</label>
         <input type="text" name="ovelse" required>
 
-        <label for="distanse">Distanse:</label>
+        <label for="distanse">Distanse i M:</label>
         <input type="number" name="distanse">
 
         <label for="startnummer">Startnummer:</label>
