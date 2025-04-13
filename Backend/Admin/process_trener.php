@@ -100,42 +100,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':trener_id' => $trener_id
             ]);
 
-} elseif ($action == "delete" && $trener_id) {
-    // 1. Hent auth_user_id før sletting
-    $get_sql = "SELECT auth_user_id FROM Trenere WHERE trener_id = :trener_id";
-    $get_stmt = $pdo->prepare($get_sql);
-    $get_stmt->execute([':trener_id' => $trener_id]);
-    $auth_user = $get_stmt->fetch(PDO::FETCH_ASSOC);
+        } elseif ($action == "delete" && $trener_id) {
+            // 1. Hent auth_user_id før sletting
+            $get_sql = "SELECT auth_user_id FROM Trenere WHERE trener_id = :trener_id";
+            $get_stmt = $pdo->prepare($get_sql);
+            $get_stmt->execute([':trener_id' => $trener_id]);
+            $auth_user = $get_stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($auth_user && isset($auth_user['auth_user_id'])) {
-        $auth_user_id = $auth_user['auth_user_id'];
-        $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-        $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
+            if ($auth_user && isset($auth_user['auth_user_id'])) {
+                $auth_user_id = $auth_user['auth_user_id'];
+                $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
+                $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
 
-        $headers = [
-            "Content-Type: application/json",
-            "apikey: $supabaseServiceKey",
-            "Authorization: Bearer $supabaseServiceKey"
-        ];
+                $headers = [
+                    "Content-Type: application/json",
+                    "apikey: $supabaseServiceKey",
+                    "Authorization: Bearer $supabaseServiceKey"
+                ];
 
-        $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-        curl_exec($ch);
-        curl_close($ch);
-    }
+                $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
+                curl_exec($ch);
+                curl_close($ch);
+            }
 
-    // 2. Fjern trener fra Trener_Gruppe før sletting
-    $stmt = $pdo->prepare("DELETE FROM Trener_Gruppe WHERE trener_id = :trener_id");
-    $stmt->execute([':trener_id' => $trener_id]);
-
-    // 3. Slett trener fra Trenere
-    $sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([':trener_id' => $trener_id]);
-}
-
+            // 2. Slett trener fra databasen
+            $sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([':trener_id' => $trener_id]);
+        }
     } catch (Exception $e) {
         error_log("Database error: " . $e->getMessage());
         echo "En feil oppstod: " . $e->getMessage();
