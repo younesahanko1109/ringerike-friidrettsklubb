@@ -109,6 +109,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
                 $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
 
+                if (!$supabaseServiceKey) {
+                    echo "❌ SUPABASE_SERVICE_ROLE_KEY mangler!";
+                    ob_end_flush(); exit();
+                }
+
                 $headers = [
                     "Content-Type: application/json",
                     "apikey: $supabaseServiceKey",
@@ -141,6 +146,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':trener_id' => $trener_id]);
         }
+
     } catch (Exception $e) {
         error_log("🛑 Database error (trener): " . $e->getMessage());
         echo "En feil oppstod: " . $e->getMessage();
