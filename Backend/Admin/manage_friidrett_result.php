@@ -16,7 +16,7 @@
             <th>Dato</th>
             <th>Sted</th>
             <th>Øvelse</th>
-            <th>Distanse</th>
+            <th>Distanse i M</th>
             <th>Startnummer</th>
             <th>Resultat</th>
             <th>Plassering</th>

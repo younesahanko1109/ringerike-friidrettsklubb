@@ -119,7 +119,7 @@ if (!isset($_SESSION['admin_id'])) {
 </head>
 
 <body>
-    <<<<<<< HEAD <!-- Sidebar -->
+
         <div class="sidebar">
             <h4>Adminpanel</h4>
             <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til Medlem</a>
@@ -219,7 +219,7 @@ if (!isset($_SESSION['admin_id'])) {
 
 
 
-        =======
+
 
 
 </body>
