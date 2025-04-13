@@ -28,6 +28,25 @@
                         <td><input type='text' name='kull' value='{$row['kull']}' required></td>
                         <td><input type='text' name='treningsdager' value='{$row['treningsdager']}' required></td>
                         <td><input type='text' name='beskrivelse' value='{$row['beskrivelse']}'></td>
+<td>
+<select name='trenere[]' multiple size='3'>
+<?php
+// Hent alle trenere
+$trenere_stmt = $pdo->query("SELECT trener_id, navn FROM Trenere");
+$alle_trenere = $trenere_stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Hent trenere knyttet til gruppen
+$gruppe_trenere_stmt = $pdo->prepare("SELECT trener_id FROM Trener_Gruppe WHERE gruppe_id = ?");
+$gruppe_trenere_stmt->execute([$row['gruppe_id']]);
+$valgte_trenere = array_column($gruppe_trenere_stmt->fetchAll(PDO::FETCH_ASSOC), 'trener_id');
+
+foreach ($alle_trenere as $trener) {
+    $selected = in_array($trener['trener_id'], $valgte_trenere) ? "selected" : "";
+    echo "<option value='{$trener['trener_id']}' $selected>{$trener['navn']}</option>";
+}
+?>
+</select>
+</td>
                         <td>
                             <input type='hidden' name='gruppe_id' value='{$row['gruppe_id']}'>
                             <button type='submit' name='action' value='update'>Oppdater</button>

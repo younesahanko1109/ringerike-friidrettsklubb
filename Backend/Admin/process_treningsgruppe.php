@@ -15,7 +15,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $sql = "INSERT INTO Treningsgrupper (kull, treningsdager, beskrivelse)
                     VALUES (:kull, :treningsdager, :beskrivelse)";
             $stmt = $pdo->prepare($sql);
-            $stmt->execute([
+            
+        // Oppdater trenere i Trener_Gruppe-tabellen
+        $trenere = $_POST['trenere'] ?? [];
+
+        // Slett gamle koblinger
+        $stmt = $pdo->prepare("DELETE FROM Trener_Gruppe WHERE gruppe_id = :gruppe_id");
+        $stmt->execute([':gruppe_id' => $gruppe_id]);
+
+        // Legg til nye koblinger
+        if (!empty($trenere)) {
+            $stmt = $pdo->prepare("INSERT INTO Trener_Gruppe (trener_id, gruppe_id) VALUES (:trener_id, :gruppe_id)");
+            foreach ($trenere as $trener_id) {
+                $stmt->execute([
+                    ':trener_id' => $trener_id,
+                    ':gruppe_id' => $gruppe_id
+                ]);
+            }
+        }
+
+        $stmt->execute([
                 ':kull' => $kull,
                 ':treningsdager' => $treningsdager,
                 ':beskrivelse' => $beskrivelse
