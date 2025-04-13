@@ -15,26 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $sql = "INSERT INTO Treningsgrupper (kull, treningsdager, beskrivelse)
                     VALUES (:kull, :treningsdager, :beskrivelse)";
             $stmt = $pdo->prepare($sql);
-            
-        // Oppdater trenere i Trener_Gruppe-tabellen
-        $trenere = $_POST['trenere'] ?? [];
-
-        // Slett gamle koblinger
-        $stmt = $pdo->prepare("DELETE FROM Trener_Gruppe WHERE gruppe_id = :gruppe_id");
-        $stmt->execute([':gruppe_id' => $gruppe_id]);
-
-        // Legg til nye koblinger
-        if (!empty($trenere)) {
-            $stmt = $pdo->prepare("INSERT INTO Trener_Gruppe (trener_id, gruppe_id) VALUES (:trener_id, :gruppe_id)");
-            foreach ($trenere as $trener_id) {
-                $stmt->execute([
-                    ':trener_id' => $trener_id,
-                    ':gruppe_id' => $gruppe_id
-                ]);
-            }
-        }
-
-        $stmt->execute([
+            $stmt->execute([
                 ':kull' => $kull,
                 ':treningsdager' => $treningsdager,
                 ':beskrivelse' => $beskrivelse
@@ -51,7 +32,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ':gruppe_id' => $ny_gruppe_id
                 ]);
             }
-
         } elseif ($action == "update" && $gruppe_id) {
             $sql = "UPDATE Treningsgrupper 
                     SET kull = :kull, treningsdager = :treningsdager, beskrivelse = :beskrivelse
@@ -63,13 +43,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':beskrivelse' => $beskrivelse,
                 ':gruppe_id' => $gruppe_id
             ]);
+
+            // Oppdater trenere i Trener_Gruppe-tabellen
+            $stmt = $pdo->prepare("DELETE FROM Trener_Gruppe WHERE gruppe_id = :gruppe_id");
+            $stmt->execute([':gruppe_id' => $gruppe_id]);
+
+            if (!empty($valgte_trenere)) {
+                $stmt = $pdo->prepare("INSERT INTO Trener_Gruppe (trener_id, gruppe_id) VALUES (:trener_id, :gruppe_id)");
+                foreach ($valgte_trenere as $trener_id) {
+                    $stmt->execute([
+                        ':trener_id' => $trener_id,
+                        ':gruppe_id' => $gruppe_id
+                    ]);
+                }
+            }
         } elseif ($action == "delete" && $gruppe_id) {
-            $sql = "DELETE FROM Treningsgrupper WHERE gruppe_id = :gruppe_id";
-            $stmt = $pdo->prepare($sql);
+            $stmt = $pdo->prepare("DELETE FROM Trener_Gruppe WHERE gruppe_id = :gruppe_id");
+            $stmt->execute([':gruppe_id' => $gruppe_id]);
+
+            $stmt = $pdo->prepare("DELETE FROM Treningsgrupper WHERE gruppe_id = :gruppe_id");
             $stmt->execute([':gruppe_id' => $gruppe_id]);
         }
     } catch (Exception $e) {
         error_log("Database error: " . $e->getMessage());
+        echo "Feil: " . $e->getMessage();
+        ob_end_flush();
+        exit();
     }
 
     ob_end_clean();
