@@ -138,39 +138,41 @@
         <a href="start_side.php"><i class="fas fa-user-shield me-2"></i>Tilbake til Panel</a>
         <a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
     </div>
-    <h2>Legg til nytt medlem</h2>
-    <form id="medlemForm" action="process_members.php" method="POST">
-        <label for="medlemskapstype">Medlemskapstype:</label>
-        <select name="medlemskapstype" class="form-control" required>
-            <option value="">Velg medlemskapstype</option>
-            <option value="Friidrett">Friidrett</option>
-            <option value="Bootcamp">Bootcamp</option>
-            <option value="Kombinasjon">Kombinasjon</option>
-        </select>
 
-        <label for="navn">Navn:</label>
-        <input type="text" name="navn" id="navn" required>
-        <div id="navnError" class="error"></div>
+    <div class="content">
+        <h2>Legg til nytt medlem</h2>
+        <form id="medlemForm" action="process_members.php" method="POST">
+            <label for="medlemskapstype">Medlemskapstype:</label>
+            <select name="medlemskapstype" class="form-control" required>
+                <option value="">Velg medlemskapstype</option>
+                <option value="Friidrett">Friidrett</option>
+                <option value="Bootcamp">Bootcamp</option>
+                <option value="Kombinasjon">Kombinasjon</option>
+            </select>
 
-        <label for="epost">E-post:</label>
-        <input type="email" name="epost" id="epost" required>
-        <div id="epostError" class="error"></div>
+            <label for="navn">Navn:</label>
+            <input type="text" name="navn" id="navn" required>
+            <div id="navnError" class="error"></div>
 
-        <label for="telefon">Telefon:</label>
-        <input type="text" name="telefon" id="telefon" required>
-        <div id="telefonError" class="error"></div>
+            <label for="epost">E-post:</label>
+            <input type="email" name="epost" id="epost" required>
+            <div id="epostError" class="error"></div>
 
-        <label for="passord">Passord:</label>
-        <input type="password" name="passord" required>
+            <label for="telefon">Telefon:</label>
+            <input type="text" name="telefon" id="telefon" required>
+            <div id="telefonError" class="error"></div>
 
-        <label for="fodselsdato">Fødselsdato:</label>
-        <input type="date" name="fodselsdato" id="fodselsdato" required>
-        <div id="fodselsdatoError" class="error"></div>
+            <label for="passord">Passord:</label>
+            <input type="password" name="passord" required>
 
-        <label for="gruppe_id">Treningsgruppe:</label>
-        <select name="gruppe_id">
-            <option value="">Velg treningsgruppe</option>
-            <?php
+            <label for="fodselsdato">Fødselsdato:</label>
+            <input type="date" name="fodselsdato" id="fodselsdato" required>
+            <div id="fodselsdatoError" class="error"></div>
+
+            <label for="gruppe_id">Treningsgruppe:</label>
+            <select name="gruppe_id">
+                <option value="">Velg treningsgruppe</option>
+                <?php
             require __DIR__ . '/../supabase_connect.php';
             $sql = "SELECT gruppe_id, kull FROM Treningsgrupper ORDER BY gruppe_id ASC";
             $stmt = $pdo->query($sql);
@@ -180,25 +182,27 @@
                       </option>";
             }
             ?>
-        </select>
+            </select>
 
-        <label for="status">Status:</label>
-        <select name="status">
-            <option value="aktiv">Aktiv</option>
-            <option value="ventende">Ventende</option>
-            <option value="uaktiv">Uaktiv</option>
-        </select>
+            <label for="status">Status:</label>
+            <select name="status">
+                <option value="aktiv">Aktiv</option>
+                <option value="ventende">Ventende</option>
+                <option value="uaktiv">Uaktiv</option>
+            </select>
 
-        <div class="text-center mt-4">
-            <button type="submit" name="action" value="add" class="btn btn-primary me-2">
-                Legg til medlem
-            </button>
-            <button class="btn btn-primary me-2">
-                <a href="manage_members.php"></a>
-                Administrer medlemmer
-            </button>
-        </div>
-    </form>
+            <div class="text-center mt-4">
+                <button type="submit" name="action" value="add" class="btn btn-primary me-2">
+                    Legg til medlem
+                </button>
+                <button class="btn btn-primary me-2">
+                    <a href="manage_members.php"></a>
+                    Administrer medlemmer
+                </button>
+            </div>
+        </form>
+
+    </div>
 
 
 </body>
