@@ -134,7 +134,7 @@
         <a href="add_bootcamp_result.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
         <a href="add_payment.php"><i class="fas fa-credit-card me-2"></i>Legg til Betaling</a>
         <a href="add_trener.php"><i class="fas fa-user-tie me-2"></i>Legg til Trener</a>
-        <a href="admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
+        <a href="add_admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
         <a href="start_side.php"><i class="fas fa-user-shield me-2"></i>Tilbake til Panel</a>
         <a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
     </div>
