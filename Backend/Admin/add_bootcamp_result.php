@@ -178,12 +178,18 @@
             <label for="prestasjon">Prestasjon:</label>
             <input type="text" name="prestasjon" />
 
-            <button type="submit">Legg til resultat</button>
+            <div class="text-center mt-4">
+                <button type="submit" name="action" value="add" class="btn btn-primary me-2">
+                    Legg til resultater
+                </button>
+                <button class="btn btn-primary me-2">
+                    <a href="manage_members.php"></a>
+                    Administrer resultater
+                </button>
+            </div>
         </form>
 
-        <a href="manage_bootcamp_result.php" class="mt-3">
-            <button>Administrer resultater</button>
-        </a>
+
     </div>
 
     <script>
