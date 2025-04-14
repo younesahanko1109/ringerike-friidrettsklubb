@@ -60,9 +60,8 @@ nav ul li a {
     font-weight: bold;
 }
 
-nav ul li:hover {
-    border: 2px solid white;
-    border-radius: 5px;
+nav ul li a:hover {
+    color: #ffcc00;
 }
 
 .hero {
