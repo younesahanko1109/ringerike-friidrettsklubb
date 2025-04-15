@@ -195,9 +195,10 @@
     <button type="submit" name="action" value="add" class="btn btn-primary me-2">
         Legg til medlem
     </button>
-    <a href="manage_members.php" class="btn btn-primary me-2">
-        Administrer medlemmer
-    </a>
+<a href="manage_members.php" class="btn btn-primary me-2" role="button" style="padding: 10px 15px; font-size: 16px;">
+    Administrer medlemmer
+</a>
+
 </div>
 
         </form>
