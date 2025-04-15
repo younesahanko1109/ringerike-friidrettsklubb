@@ -147,15 +147,17 @@
             <label for="rolle">Rolle:</label>
             <input type="text" name="rolle" value="standard" required>
 
-            <div class="text-center mt-4">
-                <button type="submit" name="action" value="add" class="btn btn-primary me-2">
-                    Legg til Admin
-                </button>
-                <button class="btn btn-primary me-2">
-                    <a href="manage_admin.php"></a>
-                    Administrer Admin
-                </button>
-            </div>
+
+			
+			
+			<div class="text-center mt-4 d-flex justify-content-center gap-3">
+    <button type="submit" name="action" value="add" class="btn btn-primary">
+        Legg til Admin
+    </button>
+    <button type="button" class="btn btn-primary" onclick="window.location.href='manage_admin.php'">
+        Administrer Admin
+    </button>
+</div>
         </form>
     </div>
 

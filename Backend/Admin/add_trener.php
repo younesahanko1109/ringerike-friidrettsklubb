@@ -151,16 +151,18 @@
             <input type="password" name="passord" required>
 
 
-            <div class="text-center mt-4">
-                <button type="submit" name="action" value="add" class="btn btn-primary me-2">
-                    Legg til trener
-                </button>
-                <button class="btn btn-primary me-2">
-                    <a href="manage_trenere.php"></a>
-                    Administrer Trenere
-                </button>
-            </div>
+
+			
+						<div class="text-center mt-4 d-flex justify-content-center gap-3">
+    <button type="submit" name="action" value="add" class="btn btn-primary">
+        Legg til Trener
+    </button>
+    <button type="button" class="btn btn-primary" onclick="window.location.href='manage_trenere.php'">
+        Administrer Trenere
+    </button>
+</div>
         </form>
+		
 
     </div>
 

@@ -173,15 +173,17 @@
             <input type="text" name="referansenummer">
 
 
-            <div class="text-center mt-4">
-                <button type="submit" name="action" value="add" class="btn btn-primary me-2">
-                    Legg til betaling
-                </button>
-                <button class="btn btn-primary me-2">
-                    <a href="manage_payments.php"></a>
-                    Administrer betalinger
-                </button>
-            </div>
+			
+			
+						
+						<div class="text-center mt-4 d-flex justify-content-center gap-3">
+    <button type="submit" name="action" value="add" class="btn btn-primary">
+        Legg til Betaling
+    </button>
+    <button type="button" class="btn btn-primary" onclick="window.location.href='manage_payments.php'">
+        Administrer Betalinger
+    </button>
+</div>
         </form>
 
 
