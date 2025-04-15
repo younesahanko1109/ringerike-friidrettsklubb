@@ -191,15 +191,15 @@
                 <option value="uaktiv">Uaktiv</option>
             </select>
 
-            <div class="text-center mt-4">
-                <button type="submit" name="action" value="add" class="btn btn-primary me-2">
-                    Legg til medlem
-                </button>
-                <button class="btn btn-primary me-2">
-                    <a href="manage_members.php"></a>
-                    Administrer medlemmer
-                </button>
-            </div>
+<div class="text-center mt-4">
+    <button type="submit" name="action" value="add" class="btn btn-primary me-2">
+        Legg til medlem
+    </button>
+    <a href="manage_members.php" class="btn btn-primary me-2">
+        Administrer medlemmer
+    </a>
+</div>
+
         </form>
 
     </div>
