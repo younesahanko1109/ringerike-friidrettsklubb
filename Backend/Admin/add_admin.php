@@ -67,6 +67,36 @@
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     }
 
+	#message {
+  display: none;
+  background: #f1f1f1;
+  color: #000;
+  padding: 15px;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+#message p {
+  margin: 0;
+  font-size: 0.9em;
+}
+
+.valid {
+  color: green;
+}
+
+.valid:before {
+  content: "✔ ";
+}
+
+.invalid {
+  color: red;
+}
+
+.invalid:before {
+  content: "✖ ";
+}
+
     form label {
         font-weight: bold;
         margin-top: 10px;
@@ -138,8 +168,19 @@
             <label for="brukernavn">Brukernavn:</label>
             <input type="text" name="brukernavn" required>
 
-            <label for="passord">Passord:</label>
-            <input type="password" name="passord" required>
+<label for="passord">Passord:</label>
+<input type="password" name="passord" id="passord" 
+       pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}" 
+       title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn." 
+       required>
+<div id="message">
+  <p id="letter" class="invalid">Minst én <b>liten bokstav</b></p>
+  <p id="capital" class="invalid">Minst én <b>stor bokstav</b></p>
+  <p id="number" class="invalid">Minst ett <b>tall</b></p>
+  <p id="special" class="invalid">Minst ett <b>spesialtegn</b></p>
+  <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
+</div>
+
 
             <label for="epost">E-post:</label>
             <input type="email" name="epost" required>
@@ -160,6 +201,46 @@
 </div>
         </form>
     </div>
+	
+	<script>
+const password = document.getElementById("passord");
+const message = document.getElementById("message");
+const letter = document.getElementById("letter");
+const capital = document.getElementById("capital");
+const number = document.getElementById("number");
+const special = document.getElementById("special");
+const length = document.getElementById("length");
+
+password.onfocus = () => {
+  message.style.display = "block";
+}
+
+password.onblur = () => {
+  message.style.display = "none";
+}
+
+password.onkeyup = () => {
+  // Lowercase
+  const lowerCase = /[a-z]/;
+  letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
+
+  // Uppercase
+  const upperCase = /[A-Z]/;
+  capital.className = upperCase.test(password.value) ? "valid" : "invalid";
+
+  // Numbers
+  const numbers = /[0-9]/;
+  number.className = numbers.test(password.value) ? "valid" : "invalid";
+
+  // Special characters
+  const specialChar = /[\W_]/;
+  special.className = specialChar.test(password.value) ? "valid" : "invalid";
+
+  // Length
+  length.className = password.value.length >= 8 ? "valid" : "invalid";
+}
+</script>
+
 
 </body>
 
