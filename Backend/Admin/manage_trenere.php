@@ -34,7 +34,7 @@
                         <td><input type='text' name='telefon' value='{$row['telefon']}' required></td>
                         <td><input type='text' name='spesialitet' value='{$row['spesialitet']}'></td>
                         <td><input type='text' name='erfaring' value='{$row['erfaring']}'></td>
-						<td><input type='text' name='passord' value='{$row['passord']}' required></td>
+						<td><input type='password' name='passord' value='{$row['passord']}' required></td>
                         <td>
                             <input type='hidden' name='trener_id' value='{$row['trener_id']}'>
                             <button type='submit' name='action' value='update'>Oppdater</button>
