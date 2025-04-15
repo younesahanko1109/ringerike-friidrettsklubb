@@ -178,7 +178,7 @@
                     Legg til betaling
                 </button>
                 <button class="btn btn-primary me-2">
-                    <a href="manage_members.php"></a>
+                    <a href="manage_payments.php"></a>
                     Administrer betalinger
                 </button>
             </div>

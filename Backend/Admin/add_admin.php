@@ -149,11 +149,11 @@
 
             <div class="text-center mt-4">
                 <button type="submit" name="action" value="add" class="btn btn-primary me-2">
-                    Legg til resultater
+                    Legg til Admin
                 </button>
                 <button class="btn btn-primary me-2">
-                    <a href="manage_members.php"></a>
-                    Administrer resultater
+                    <a href="manage_admin.php"></a>
+                    Administrer Admin
                 </button>
             </div>
         </form>

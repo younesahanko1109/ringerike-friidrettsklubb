@@ -156,7 +156,7 @@
                     Legg til trener
                 </button>
                 <button class="btn btn-primary me-2">
-                    <a href="manage_members.php"></a>
+                    <a href="manage_trenere.php"></a>
                     Administrer Trenere
                 </button>
             </div>

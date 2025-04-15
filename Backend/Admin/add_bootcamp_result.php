@@ -183,7 +183,7 @@
                     Legg til resultater
                 </button>
                 <button class="btn btn-primary me-2">
-                    <a href="manage_members.php"></a>
+                    <a href="manage_bootcamp_result.php"></a>
                     Administrer resultater
                 </button>
             </div>
