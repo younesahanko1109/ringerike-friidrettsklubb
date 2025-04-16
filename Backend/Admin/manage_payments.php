@@ -13,11 +13,11 @@
             <th>Medlem ID</th>
             <th>Medlemskapstype</th>
             <th>Beløp</th>
-            <th>Dato</th>
+            <th>Betalingsfrist</th>
             <th>Status</th>
 			<th>Kontonummer</th>
             <th>KID nr</th>
-			<th>Fakturadato</th>
+			<th>Fakturabetalingsfrist</th>
             <th>Handling</th>
         </tr>
 
@@ -33,7 +33,7 @@
                     <td><input type='number' name='medlem_id' value='{$row['medlem_id']}' readonly></td>
                     <td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' readonly></td>
                     <td><input type='number' step='0.01' name='belop' value='{$row['belop']}' required></td>
-                    <td><input type='date' name='dato' value='{$row['dato']}' required></td>                       
+                    <td><input type='date' name='betalingsfrist' value='{$row['betalingsfrist']}' required></td>                       
                     <td>
                         <select name='status'>
                             <option value='ventende' " . ($row['status'] == 'ventende' ? 'selected' : '') . ">Ventende</option>
@@ -53,7 +53,7 @@
            title='KID-nummer kan kun inneholde tall og punktum.'
            required></td>
 
-<td>{$row['fakturadato']}</td>
+<td>{$row['fakturabetalingsfrist']}</td>
                     <td>
                         <input type='hidden' name='betaling_id' value='{$row['betaling_id']}'>
                         <button type='submit' name='action' value='update'>Oppdater</button>

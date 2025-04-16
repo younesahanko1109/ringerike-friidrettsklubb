@@ -158,9 +158,9 @@
 
             <label for="belop">Beløp:</label>
             <input type="number" step="0.01" name="belop" required>
+<label for="betalingsfrist">Betalingsfrist:</label>
+<input type="date" name="betalingsfrist" id="betalingsfrist" required>
 
-            <label for="dato">Dato:</label>
-            <input type="date" name="dato" required>
 
             <label for="status">Status:</label>
             <select name="status">
