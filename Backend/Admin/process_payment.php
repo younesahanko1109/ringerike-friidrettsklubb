@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         if ($action === "add") {
             $sql = "INSERT INTO betalinger (medlem_id, medlemskapstype, belop, dato, status, referansenummer, kontonummer)
-                    VALUES (:medlem_id, :medlemskapstype, :belop, :dato, :status, :referansenummerm :kontonummer)";
+                    VALUES (:medlem_id, :medlemskapstype, :belop, :dato, :status, :referansenummerm, :kontonummer)";
         } elseif ($action === "update" && $betaling_id) {
             $sql = "UPDATE betalinger 
                     SET medlem_id = :medlem_id, medlemskapstype = :medlemskapstype, belop = :belop, dato = :dato, 
