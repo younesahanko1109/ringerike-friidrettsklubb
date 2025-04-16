@@ -2,7 +2,10 @@
 session_start();
 require 'supabase_connect.php';
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+$resetMessage = $_SESSION['reset_message'] ?? '';
+unset($_SESSION['reset_message']);
+
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['brukernavn'])) {
     $brukernavn = $_POST['brukernavn'] ?? '';
     $passord = $_POST['passord'] ?? '';
 
@@ -18,8 +21,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: Admin/start_side.php");
         exit();
     }
-	
-	    // Sjekk om brukeren er en trener
+
+    // Sjekk om brukeren er trener
     $sql_trener = "SELECT * FROM Trenere WHERE epost = :brukernavn";
     $stmt_trener = $pdo->prepare($sql_trener);
     $stmt_trener->execute([':brukernavn' => $brukernavn]);
@@ -32,8 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
-
-    // Sjekk om brukeren er et medlem
+    // Sjekk om brukeren er medlem
     $sql_member = "SELECT * FROM Medlemmer WHERE epost = :brukernavn";
     $stmt_member = $pdo->prepare($sql_member);
     $stmt_member->execute([':brukernavn' => $brukernavn]);
@@ -45,175 +47,186 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: Medlem/member_info.php");
         exit();
     }
-	
-	
 
-    echo "Feil brukernavn eller passord.";
+    $resetMessage = "❌ Feil brukernavn eller passord.";
+}
+
+// Håndter tilbakestillingslenke direkte i login.php
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
+    $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
+
+    if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
+        $supabaseKey = getenv('SUPABASE_ANON_KEY');
+
+        $data = ["email" => $email];
+        $headers = [
+            "Content-Type: application/json",
+            "apikey: $supabaseKey",
+            "Authorization: Bearer $supabaseKey"
+        ];
+
+        $ch = curl_init("$supabaseUrl/auth/v1/recover");
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+
+        $result = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($httpCode === 200) {
+            $_SESSION['reset_message'] = "✅ En e-post med tilbakestillingslenke har blitt sendt til <b>$email</b>.";
+        } else {
+            $_SESSION['reset_message'] = "❌ Kunne ikke sende tilbakestillingslenke. Vennligst prøv igjen.";
+        }
+
+        header("Location: login.php");
+        exit();
+    } else {
+        $resetMessage = "❌ Ugyldig e-postadresse.";
+    }
 }
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="no">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Ringerike Friidrettsklubb - Login</title>
+    <style>
+        body {
+            background: url("../Frontend/Bilder/membership-image.jpg") no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Arial", sans-serif;
+            margin: 0;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .login_card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 350px;
+            backdrop-filter: blur(8px);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: #222;
+        }
+
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #0056b3, #003d80);
+            border: none;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(90deg, #004494, #002d66);
+        }
+
+        .register-link {
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        .register-link a {
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            margin-top: 10px;
+            font-size: 0.95em;
+            color: #000;
+            background-color: #f3f3f3;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+    </style>
 </head>
-<style>
-/* Bakgrunnsbilde styling */
-body {
-    background: url("../Frontend/Bilder/membership-image.jpg") no-repeat center center/cover;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: "Arial", sans-serif;
-    margin: 0;
-    padding: 0;
-    position: relative;
-}
-
-/* Overlegg for mer stilrent utseende */
-body::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.4);
-    /* Gjennomsiktig mørk overlay */
-    z-index: -1;
-}
-
-/* Sentral container */
-.container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100vh;
-}
-
-/* Stilrent login-kort */
-.login_card {
-    background: rgba(255,
-            255,
-            255,
-            0.9);
-    /* Semi-gjennomsiktig hvit bakgrunn */
-    padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    text-align: center;
-    width: 350px;
-    backdrop-filter: blur(8px);
-    /* Gir en "frostet glass"-effekt */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    /* Sentrerer innholdet */
-}
-
-/* Tittel */
-.login_card h2 {
-    margin-bottom: 20px;
-    font-size: 1.8rem;
-    color: #222;
-}
-
-/* Input-bokser */
-form {
-    width: 100%;
-    /* Sørger for at alle elementene har samme bredde */
-    display: flex;
-    flex-direction: column;
-    /* Plasserer input-feltene og knappen i en vertikal linje */
-    align-items: center;
-    /* Sentrerer innholdet */
-}
-
-/* Justering av inputfeltene */
-.input-box {
-    width: 100%;
-    /* Gjør input-boksene like brede */
-    padding: 12px;
-    margin: 10px 0;
-    /* Gir jevn spacing mellom feltene */
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: 0.3s;
-    text-align: left;
-    box-sizing: border-box;
-    /* Hindrer padding i å endre bredden */
-}
-
-/* Justering av knappen */
-.login-btn {
-    width: 100%;
-    /* Matcher input-boksenes bredde */
-    padding: 12px;
-    background: linear-gradient(90deg, #0056b3, #003d80);
-    border: none;
-    color: white;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 8px;
-    margin-top: 10px;
-    /* Litt avstand mellom passordfeltet og knappen */
-    transition: 0.3s ease;
-    box-sizing: border-box;
-    /* Hindrer padding i å endre bredden */
-}
-
-/* Effekt når man holder over knappen */
-.login-btn:hover {
-    background: linear-gradient(90deg, #004494, #002d66);
-}
-
-/* Registreringslink */
-.register-link {
-    margin-top: 15px;
-    font-size: 0.9em;
-}
-
-.register-link a {
-    color: #0056b3;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.register-link a:hover {
-    text-decoration: underline;
-}
-</style>
-
 <body>
-    <div class="container">
-        <div class="login_card">
-            <h2>Logg Inn</h2>
-            <form action="login.php" method="POST">
-                <label for="brukernavn">E-post / Brukernavn:</label>
-                <input type="text" name="brukernavn" class="input-box" placeholder="Brukernavn / E-post" required />
-                <label for="passord">Passord:</label>
-                <input type="password" name="passord" class="input-box" placeholder="Passord" required />
-                <button type="submit" class="login-btn">Logg inn</button>
-            </form>
-            <h3>Glemt passord?</h3>
-            <form action="request_password_reset.php" method="POST">
-                <label for="email">E-postadresse:</label>
-                <input type="email" name="email" required>
-                <button type="submit">Send tilbakestillingslenke</button>
-            </form>
+<div class="container">
+    <div class="login_card">
+        <h2>Logg Inn</h2>
 
-            <p class="register-link">
-                Ikke medlem? <a href="Medlem/member_soknad.php">Registrer deg her!</a>
-            </p>
-        </div>
+        <?php if (!empty($resetMessage)) : ?>
+            <div class="message"><?= $resetMessage ?></div>
+        <?php endif; ?>
+
+        <form action="login.php" method="POST">
+            <label for="brukernavn">E-post / Brukernavn:</label>
+            <input type="text" name="brukernavn" class="input-box" placeholder="Brukernavn / E-post" required />
+            <label for="passord">Passord:</label>
+            <input type="password" name="passord" class="input-box" placeholder="Passord" required />
+            <button type="submit" class="login-btn">Logg inn</button>
+        </form>
+
+        <h3>Glemt passord?</h3>
+        <form action="login.php" method="POST">
+            <label for="email">E-postadresse:</label>
+            <input type="email" name="email" class="input-box" required>
+            <button type="submit">Send tilbakestillingslenke</button>
+        </form>
+
+        <p class="register-link">
+            Ikke medlem? <a href="Medlem/member_soknad.php">Registrer deg her!</a>
+        </p>
     </div>
+</div>
 </body>
-
 </html>
