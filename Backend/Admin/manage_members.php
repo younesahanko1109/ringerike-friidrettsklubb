@@ -42,9 +42,9 @@
                     <td>{$row['medlem_id']}</td>
                     <td>
     <select name='medlemskapstype' required>
-        <option value='friidrett' " . ($row['medlemskapstype'] == 'friidrett' ? 'selected' : '') . ">Friidrett</option>
-        <option value='bootcamp' " . ($row['medlemskapstype'] == 'bootcamp' ? 'selected' : '') . ">Bootcamp</option>
-        <option value='kombinasjon' " . ($row['medlemskapstype'] == 'kombinasjon' ? 'selected' : '') . ">Kombinasjon</option>
+        <option value='friidrett' " . ($row['medlemskapstype'] == 'Friidrett' ? 'selected' : '') . ">Friidrett</option>
+        <option value='bootcamp' " . ($row['medlemskapstype'] == 'Bootcamp' ? 'selected' : '') . ">Bootcamp</option>
+        <option value='kombinasjon' " . ($row['medlemskapstype'] == 'Kombinasjon' ? 'selected' : '') . ">Kombinasjon</option>
     </select>
 </td>
 
@@ -76,9 +76,9 @@
 
                     <td>
                         <select name='status'>
-                            <option value='ventende' " . ($row['status'] == 'ventende' ? 'selected' : '') . ">Ventende</option>
-                            <option value='aktiv' " . ($row['status'] == 'aktiv' ? 'selected' : '') . ">Aktiv</option>
-                            <option value='uaktiv' " . ($row['status'] == 'uaktiv' ? 'selected' : '') . ">Uaktiv</option>
+                            <option value='ventende' " . ($row['status'] == 'Ventende' ? 'selected' : '') . ">Ventende</option>
+                            <option value='aktiv' " . ($row['status'] == 'Aktiv' ? 'selected' : '') . ">Aktiv</option>
+                            <option value='uaktiv' " . ($row['status'] == 'Uaktiv' ? 'selected' : '') . ">Uaktiv</option>
                         </select>
                     </td>
 
