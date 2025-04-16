@@ -38,7 +38,12 @@ require __DIR__ . '/../supabase_connect.php';
             echo "<tr>
                 <form action='process_members.php' method='POST'>
                     <td>{$row['medlem_id']}</td>
-                    <td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' required></td>
+    <select name='medlemskapstype' required>
+        <option value='Friidrett' " . ($row['medlemskapstype'] == 'Friidrett' ? 'selected' : '') . ">Friidrett</option>
+        <option value='Bootcamp' " . ($row['medlemskapstype'] == 'Bootcamp' ? 'selected' : '') . ">Bootcamp</option>
+        <option value='Kombinasjon' " . ($row['medlemskapstype'] == 'Kombinasjon' ? 'selected' : '') . ">Kombinasjon</option>
+    </select>
+</td>
                     <td><input type='text' name='navn' value='{$row['navn']}' required></td>
                     <td><input type='email' name='epost' value='{$row['epost']}' required></td>
                     <td><input type='text' name='telefon' value='{$row['telefon']}' required></td>

@@ -29,9 +29,13 @@
             echo "<tr>
                     <form action='process_trener.php' method='POST'>
                         <td>{$row['trener_id']}</td>
-                        <td><input type='text' name='navn' value='{$row['navn']}' required></td>
-                        <td><input type='email' name='epost' value='{$row['epost']}' required></td>
-                        <td><input type='text' name='telefon' value='{$row['telefon']}' required></td>
+                    <td><input type='text' name='navn' value='{$row['navn']}'
+                               pattern='^[A-Za-zÆØÅæøå\s\-]+$'
+                               title='Navn kan ikke inneholde tall eller spesialtegn' required></td>
+                    <td><input type='email' name='epost' value='{$row['epost']}' required></td>
+                    <td><input type='tel' name='telefon' value='{$row['telefon']}'
+                               pattern='[49][0-9]{7}'
+                               title='8 sifre som starter med 4 eller 9' required></td>
                         <td><input type='text' name='spesialitet' value='{$row['spesialitet']}'></td>
                         <td><input type='text' name='erfaring' value='{$row['erfaring']}'></td>
 						<td><input type='password' name='passord' value='{$row['passord']}' required></td>
