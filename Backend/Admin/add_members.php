@@ -66,7 +66,35 @@
         border-radius: 10px;
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     }
+	#message {
+  display: none;
+  background: #f1f1f1;
+  color: #000;
+  padding: 15px;
+  margin-top: 10px;
+  border-radius: 5px;
+}
 
+#message p {
+  margin: 0;
+  font-size: 0.9em;
+}
+
+.valid {
+  color: green;
+}
+
+.valid:before {
+  content: "✔ ";
+}
+
+.invalid {
+  color: red;
+}
+
+.invalid:before {
+  content: "✖ ";
+}
     form label {
         font-weight: bold;
         margin-top: 10px;

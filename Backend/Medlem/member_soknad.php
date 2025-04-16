@@ -4,7 +4,146 @@
 <head>
     <meta charset="UTF-8">
     <title>Send inn søknad om medlemskap</title>
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        display: flex;
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+    }
+
+    .sidebar {
+        height: 100vh;
+        width: 250px;
+        position: fixed;
+        background-color: #2c3e50;
+        color: white;
+        padding: 20px;
+    }
+
+    .sidebar h4 {
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    .sidebar a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        padding: 10px 0;
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+        color: #1abc9c;
+        text-decoration: underline;
+    }
+
+    .content {
+        margin-left: 270px;
+        width: calc(100% - 270px);
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    form {
+        max-width: 600px;
+        min-width: 600px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+	#message {
+  display: none;
+  background: #f1f1f1;
+  color: #000;
+  padding: 15px;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+#message p {
+  margin: 0;
+  font-size: 0.9em;
+}
+
+.valid {
+  color: green;
+}
+
+.valid:before {
+  content: "✔ ";
+}
+
+.invalid {
+  color: red;
+}
+
+.invalid:before {
+  content: "✖ ";
+}
+
+    form label {
+        font-weight: bold;
+        margin-top: 10px;
+        display: block;
+        text-align: left;
+    }
+
+    form input,
+    form select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 15px;
+        border: none;
+        background-color: #1abc9c;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #17a589;
+    }
+
+    @media (max-width: 768px) {
+        .sidebar {
+            display: none;
+        }
+
+        .content {
+            margin-left: 0;
+            width: 100%;
+            padding: 10px;
+        }
+
+        form {
+            width: 100%;
+        }
+    }
+    </style>
 </head>
 <body>
     <h2>Søknad om medlemskap</h2> 
