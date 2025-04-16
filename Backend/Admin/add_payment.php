@@ -168,6 +168,13 @@
                 <option value="fullført">Fullført</option>
                 <option value="avbrutt">Avbrutt</option>
             </select>
+			
+<label for="kontonummer">Kontonummer:</label>
+<input type="text" name="kontonummer" id="kontonummer"
+       pattern="^\d{11}$"
+       title="Kontonummer må bestå av nøyaktig 11 sifre."
+       required>
+
 
 <label for="referansenummer">Referansenummer:</label>
 <input type="text" name="referansenummer"

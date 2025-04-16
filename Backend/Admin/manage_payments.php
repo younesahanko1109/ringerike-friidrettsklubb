@@ -15,40 +15,45 @@
             <th>Beløp</th>
             <th>Dato</th>
             <th>Status</th>
+			<th>Kontonummer</th>
             <th>Referansenummer</th>
             <th>Handling</th>
         </tr>
 
-        <?php
-        require __DIR__ . '/../supabase_connect.php';
+    <?php
+    require __DIR__ . '/../supabase_connect.php';
 
-        $sql = "SELECT * FROM betalinger ORDER BY betaling_id ASC";
-        $stmt = $pdo->query($sql);
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            echo "<tr>
-                    <form action='process_payment.php' method='POST'>
-                        <td>{$row['betaling_id']}</td>
-                        <td><input type='number' name='medlem_id' value='{$row['medlem_id']}' readonly></td>
-                        <td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' readonly></td>
-                        <td><input type='number' step='0.01' name='belop' value='{$row['belop']}' required></td>
-                        <td><input type='date' name='dato' value='{$row['dato']}' required></td>                       
-                        <td>
-                            <select name='status'>
-                                <option value='ventende' " . ($row['status'] == 'ventende' ? 'selected' : '') . ">Ventende</option>
-                                <option value='betalt' " . ($row['status'] == 'betalt' ? 'selected' : '') . ">Betalt</option>
-                                <option value='avbrutt' " . ($row['status'] == 'avbrutt' ? 'selected' : '') . ">Avbrutt</option>
-                            </select>
-                        </td>
-                        <td><input type='text' name='referansenummer' value='{$row['referansenummer']}'></td>
-                        <td>
-                            <input type='hidden' name='betaling_id' value='{$row['betaling_id']}'>
-                            <button type='submit' name='action' value='update'>Oppdater</button>
-                            <button type='submit' name='action' value='delete' onclick='return confirm(\"Er du sikker på at du vil slette denne betalingen?\")'>Slett</button>
-                        </td>
-                    </form>
-                </tr>";
-        }
-        ?>
+    $sql = "SELECT * FROM betalinger ORDER BY betaling_id ASC";
+    $stmt = $pdo->query($sql);
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        echo "<tr>
+                <form action='process_payment.php' method='POST'>
+                    <td>{$row['betaling_id']}</td>
+                    <td><input type='number' name='medlem_id' value='{$row['medlem_id']}' readonly></td>
+                    <td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' readonly></td>
+                    <td><input type='number' step='0.01' name='belop' value='{$row['belop']}' required></td>
+                    <td><input type='date' name='dato' value='{$row['dato']}' required></td>                       
+                    <td>
+                        <select name='status'>
+                            <option value='ventende' " . ($row['status'] == 'ventende' ? 'selected' : '') . ">Ventende</option>
+                            <option value='betalt' " . ($row['status'] == 'betalt' ? 'selected' : '') . ">Betalt</option>
+                            <option value='avbrutt' " . ($row['status'] == 'avbrutt' ? 'selected' : '') . ">Avbrutt</option>
+                        </select>
+                    </td>
+                    <td><input type='text' name='kontonummer' value='{$row['kontonummer']}'
+                               pattern='^\d{11}$'
+                               title='Kontonummer må bestå av nøyaktig 11 sifre.'
+                               required></td>
+                    <td><input type='text' name='referansenummer' value='{$row['referansenummer']}'></td>
+                    <td>
+                        <input type='hidden' name='betaling_id' value='{$row['betaling_id']}'>
+                        <button type='submit' name='action' value='update'>Oppdater</button>
+                        <button type='submit' name='action' value='delete' onclick='return confirm(\"Er du sikker på at du vil slette denne betalingen?\")'>Slett</button>
+                    </td>
+                </form>
+            </tr>";
+    }
+    ?>
     </table>
 
     <br>
