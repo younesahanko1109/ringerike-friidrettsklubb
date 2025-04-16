@@ -50,7 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':dato' => $dato,
                 ':status' => $status,
                 ':referansenummer' => $referansenummer,
-				':kontonummer => $kontonummer
+				':kontonummer' => $kontonummer
             ];
             if ($action === "update") {
                 $params[':betaling_id'] = $betaling_id;
