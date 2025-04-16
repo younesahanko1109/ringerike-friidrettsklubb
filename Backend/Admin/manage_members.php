@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="no">
 <head>
     <meta charset="UTF-8">
@@ -34,17 +34,22 @@
 
         $stmt = $pdo->query($sql);
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            // Sørg for at fødselsdato vises i formatet YYYY-MM-DD
             $fodselsdato = htmlspecialchars($row['fodselsdato']);
 
             echo "<tr>
                 <form action='process_members.php' method='POST'>
                     <td>{$row['medlem_id']}</td>
                     <td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' required></td>
-                    <td><input type='text' name='navn' value='{$row['navn']}' required></td>
+                    <td><input type='text' name='navn' value='{$row['navn']}'
+                               pattern='^[A-Za-zÆØÅæøå\s\-]+$'
+                               title='Navn kan ikke inneholde tall eller spesialtegn' required></td>
                     <td><input type='email' name='epost' value='{$row['epost']}' required></td>
-                    <td><input type='text' name='telefon' value='{$row['telefon']}' required></td>
-                    <td><input type='password' name='passord' value='{$row['passord']}' required></td>
+                    <td><input type='tel' name='telefon' value='{$row['telefon']}'
+                               pattern='[49][0-9]{7}'
+                               title='8 sifre som starter med 4 eller 9' required></td>
+                    <td><input type='password' name='passord' value='{$row['passord']}'
+                               pattern='(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}'
+                               title='Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn.' required></td>
                     <td><input type='date' name='fodselsdato' value='$fodselsdato' required></td>
                     
                     <td>
@@ -72,7 +77,7 @@
                     <td>
                         <input type='hidden' name='medlem_id' value='{$row['medlem_id']}'>
                         <button type='submit' name='action' value='update'>Oppdater</button>
-                        <button type='submit' name='action' value='delete' onclick='return confirm(\"Er du sikker på at du vil slette dette medlemmet?\")'>Slett</button>
+                        <button type='submit' name='action' value='delete' onclick='return confirm("Er du sikker på at du vil slette dette medlemmet?")'>Slett</button>
                     </td>
                 </form>
             </tr>";

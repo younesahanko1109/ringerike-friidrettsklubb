@@ -169,8 +169,11 @@
                 <option value="avbrutt">Avbrutt</option>
             </select>
 
-            <label for="referansenummer">Referansenummer:</label>
-            <input type="text" name="referansenummer">
+<label for="referansenummer">Referansenummer:</label>
+<input type="text" name="referansenummer"
+       pattern="^[A-Za-zÆØÅæøå0-9]+$"
+       title="Referansenummer kan kun inneholde bokstaver og tall.">
+
 
 
 			
