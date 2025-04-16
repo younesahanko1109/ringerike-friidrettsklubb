@@ -40,7 +40,14 @@
             echo "<tr>
                 <form action='process_members.php' method='POST'>
                     <td>{$row['medlem_id']}</td>
-                    <td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' required></td>
+                    <td>
+    <select name='medlemskapstype' required>
+        <option value='friidrett' " . ($row['medlemskapstype'] == 'friidrett' ? 'selected' : '') . ">Friidrett</option>
+        <option value='bootcamp' " . ($row['medlemskapstype'] == 'bootcamp' ? 'selected' : '') . ">Bootcamp</option>
+        <option value='kombinasjon' " . ($row['medlemskapstype'] == 'kombinasjon' ? 'selected' : '') . ">Kombinasjon</option>
+    </select>
+</td>
+
                     <td><input type='text' name='navn' value='{$row['navn']}'
                                pattern='^[A-Za-zÆØÅæøå\s\-]+$'
                                title='Navn kan ikke inneholde tall eller spesialtegn' required></td>
