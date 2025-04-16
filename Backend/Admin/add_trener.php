@@ -161,7 +161,8 @@
     <div class="content">
         <h2>Legg til ny trener</h2>
         <form action="process_trener.php" method="POST">
-		
+
+<label for="navn">Navn:</label>		
 <input type="text" name="navn"
        pattern="^[A-Za-zÆØÅæøå\s\-]+$"
        title="Navn kan ikke inneholde tall eller spesialtegn"

@@ -157,6 +157,7 @@
             <option value="Kombinasjon">Kombinasjon</option>
         </select>
 
+<label for="navn">Navn:</label>
 <input type="text" name="navn"
        pattern="^[A-Za-zÆØÅæøå\s\-]+$"
        title="Navn kan ikke inneholde tall eller spesialtegn"
