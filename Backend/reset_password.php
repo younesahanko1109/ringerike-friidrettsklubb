@@ -3,6 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <title>Tilbakestill Passord</title>
+	<style>
+		#message {
+  display: none;
+  background: #f1f1f1;
+  color: #000;
+  padding: 15px;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+#message p {
+  margin: 0;
+  font-size: 0.9em;
+}
+
+.valid {
+  color: green;
+}
+
+.valid:before {
+  content: "✔ ";
+}
+
+.invalid {
+  color: red;
+}
+
+.invalid:before {
+  content: "✖ ";
+}
+	</style>
     <script>
         // Hent token fra URL-hashen (#access_token=XYZ) og legg det i ?access_token=XYZ
         if (window.location.hash) {
@@ -119,15 +150,64 @@ echo "Fant ingen bruker med denne e-posten i systemet.";
 exit();
 }
 ?>
-    <h2>Tilbakestill Passord</h2>
-    <form action="reset_password.php?access_token=<?php echo htmlspecialchars($access_token); ?>" method="POST">
-        <label for="new_password">Nytt passord:</label>
-        <input type="password" name="new_password" required>
+<h2>Tilbakestill Passord</h2>
+<form action="reset_password.php?access_token=<?php echo htmlspecialchars($access_token); ?>" method="POST">
+    <label for="new_password">Nytt passord:</label>
+    <input type="password" name="new_password" id="passord"
+           pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
+           title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn."
+           required>
 
-        <label for="confirm_password">Bekreft nytt passord:</label>
-        <input type="password" name="confirm_password" required>
+    <label for="confirm_password">Bekreft nytt passord:</label>
+    <input type="password" name="confirm_password" required>
 
-        <button type="submit">Oppdater passord</button>
-    </form>
+    <div id="message">
+      <p id="letter" class="invalid">Minst én <b>liten bokstav</b></p>
+      <p id="capital" class="invalid">Minst én <b>stor bokstav</b></p>
+      <p id="number" class="invalid">Minst ett <b>tall</b></p>
+      <p id="special" class="invalid">Minst ett <b>spesialtegn</b></p>
+      <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
+    </div>
+
+    <button type="submit">Oppdater passord</button>
+</form>
+		<script>
+const password = document.getElementById("passord");
+const message = document.getElementById("message");
+const letter = document.getElementById("letter");
+const capital = document.getElementById("capital");
+const number = document.getElementById("number");
+const special = document.getElementById("special");
+const length = document.getElementById("length");
+
+password.onfocus = () => {
+  message.style.display = "block";
+}
+
+password.onblur = () => {
+  message.style.display = "none";
+}
+
+password.onkeyup = () => {
+  // Lowercase
+  const lowerCase = /[a-z]/;
+  letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
+
+  // Uppercase
+  const upperCase = /[A-Z]/;
+  capital.className = upperCase.test(password.value) ? "valid" : "invalid";
+
+  // Numbers
+  const numbers = /[0-9]/;
+  number.className = numbers.test(password.value) ? "valid" : "invalid";
+
+  // Special characters
+  const specialChar = /[\W_]/;
+  special.className = specialChar.test(password.value) ? "valid" : "invalid";
+
+  // Length
+  length.className = password.value.length >= 8 ? "valid" : "invalid";
+}
+</script>
 </body>
 </html>
