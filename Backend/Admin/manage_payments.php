@@ -17,6 +17,7 @@
             <th>Status</th>
 			<th>Kontonummer</th>
             <th>KID nr</th>
+			<th>Fakturadato</th>
             <th>Handling</th>
         </tr>
 
@@ -52,6 +53,7 @@
            title='KID-nummer kan kun inneholde tall og punktum.'
            required></td>
 
+<td>{$row['fakturadato']}</td>
                     <td>
                         <input type='hidden' name='betaling_id' value='{$row['betaling_id']}'>
                         <button type='submit' name='action' value='update'>Oppdater</button>
