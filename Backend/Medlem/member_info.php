@@ -9,16 +9,18 @@ if (!isset($_SESSION['medlem_id'])) {
 
 $medlem_id = $_SESSION['medlem_id'];
 
-// Hent medlemsstatus
+// Hent medlemsstatus og navn
 try {
-    $status_sql = "SELECT status FROM Medlemmer WHERE medlem_id = :medlem_id";
+    $status_sql = "SELECT navn, status FROM Medlemmer WHERE medlem_id = :medlem_id";
     $stmt_status = $pdo->prepare($status_sql);
     $stmt_status->execute([':medlem_id' => $medlem_id]);
     $medlemsdata = $stmt_status->fetch(PDO::FETCH_ASSOC);
     $status = $medlemsdata['status'] ?? null;
+    $navn = $medlemsdata['navn'] ?? 'ukjent medlem';
 } catch (Exception $e) {
     $status = null;
-    $feilmelding = "Kunne ikke hente medlemsstatus.";
+    $navn = 'ukjent medlem';
+    $feilmelding = "Kunne ikke hente medlemsstatus og navn.";
 }
 
 $melding = null;
@@ -138,7 +140,7 @@ try {
     </style>
 </head>
 <body>
-    <h2>Velkommen, <?php echo htmlspecialchars($_SESSION['brukernavn']); ?>!</h2>
+    <h2>Velkommen, <?php echo htmlspecialchars($navn); ?>!</h2>
 
     <?php if (!empty($melding)): ?>
         <p class="melding"><?php echo htmlspecialchars($melding); ?></p>
@@ -199,7 +201,7 @@ try {
                     <td class="<?php echo $status_klasse; ?>"><?php echo htmlspecialchars($betaling['status']); ?></td>
                     <td><?php echo htmlspecialchars($betaling['kontonummer']); ?></td>
                     <td><?php echo htmlspecialchars($betaling['kid_nr']); ?></td>
-                    <td><?php echo htmlspecialchars($betaling['fakturadato']); ?></td>
+                    <td><?php echo substr($betaling['fakturadato'], 0, 10); ?></td>
                 </tr>
             <?php endforeach; ?>
         </table>
