@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="no">
 <head>
     <meta charset="UTF-8">
@@ -34,6 +34,7 @@
 
         $stmt = $pdo->query($sql);
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            // Sørg for at fødselsdato vises i formatet YYYY-MM-DD
             $fodselsdato = htmlspecialchars($row['fodselsdato']);
 
             echo "<tr>
@@ -77,7 +78,7 @@
                     <td>
                         <input type='hidden' name='medlem_id' value='{$row['medlem_id']}'>
                         <button type='submit' name='action' value='update'>Oppdater</button>
-                        <button type='submit' name='action' value='delete' onclick='return confirm("Er du sikker på at du vil slette dette medlemmet?")'>Slett</button>
+                        <button type='submit' name='action' value='delete' onclick='return confirm(\"Er du sikker på at du vil slette dette medlemmet?\")'>Slett</button>
                     </td>
                 </form>
             </tr>";
