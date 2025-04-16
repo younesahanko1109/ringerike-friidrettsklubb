@@ -10,7 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $betalingsfrist = $_POST['betalingsfrist'] ?? null;
     $status = $_POST['status'] ?? null;
     $kid_nr = $_POST['kid_nr'] ?? null;
-	$kontonummer = $_POST['kontonummer'] ?? null;
+    $kontonummer = $_POST['kontonummer'] ?? null;
 
     try {
         // 🔍 Hent medlemskapstype fra Medlemmer-tabellen
@@ -50,20 +50,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':betalingsfrist' => $betalingsfrist,
                 ':status' => $status,
                 ':kid_nr' => $kid_nr,
-				':kontonummer' => $kontonummer
+                ':kontonummer' => $kontonummer
             ];
             if ($action === "update") {
                 $params[':betaling_id'] = $betaling_id;
             }
-            $stmt->execute($params);
+
+            // 🔁 Utfør spørringen
+            if (!$stmt->execute($params)) {
+                throw new Exception("Databaseforespørselen feilet.");
+            }
         }
 
-    } catch (Exception $e) {
-        error_log("Feil i betaling: " . $e->getMessage());
-    }
+        ob_end_clean();
+        header("Location: manage_payments.php");
+        exit();
 
-    ob_end_clean();
-    header("Location: manage_payments.php");
-    exit();
+    } catch (Exception $e) {
+        ob_end_clean(); // vis feilmelding i nettleser
+        echo "<h3 style='color:red;'>En feil oppstod:</h3>";
+        echo "<p>" . htmlspecialchars($e->getMessage()) . "</p>";
+        echo "<p><a href='manage_payments.php'>Gå tilbake</a></p>";
+        exit();
+    }
 }
 ?>
