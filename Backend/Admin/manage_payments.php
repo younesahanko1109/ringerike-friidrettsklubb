@@ -15,9 +15,9 @@
             <th>Beløp</th>
             <th>Betalingsfrist</th>
             <th>Status</th>
-			<th>Kontonummer</th>
+            <th>Kontonummer</th>
             <th>KID nr</th>
-			<th>Fakturabetalingsfrist</th>
+            <th>Fakturadato</th>
             <th>Handling</th>
         </tr>
 
@@ -41,19 +41,19 @@
                             <option value='avbrutt' " . ($row['status'] == 'avbrutt' ? 'selected' : '') . ">Avbrutt</option>
                         </select>
                     </td>
-<td><input type='text' name='kontonummer' value='{$row['kontonummer']}'
-           pattern='^[0-9.]+$'
-           inputmode='numeric'
-           title='Kontonummer kan kun inneholde tall og punktum.'
-           required></td>
+                    <td><input type='text' name='kontonummer' value='{$row['kontonummer']}'
+                               pattern='^[0-9.]+$'
+                               inputmode='numeric'
+                               title='Kontonummer kan kun inneholde tall og punktum.'
+                               required></td>
 
-<td><input type='text' name='kid_nr' value='{$row['kid_nr']}'
-           pattern='^[0-9.]+$'
-           inputmode='numeric'
-           title='KID-nummer kan kun inneholde tall og punktum.'
-           required></td>
+                    <td><input type='text' name='kid_nr' value='{$row['kid_nr']}'
+                               pattern='^[0-9.]+$'
+                               inputmode='numeric'
+                               title='KID-nummer kan kun inneholde tall og punktum.'
+                               required></td>
 
-<td>{$row['fakturabetalingsfrist']}</td>
+                    <td>{$row['fakturadato']}</td>
                     <td>
                         <input type='hidden' name='betaling_id' value='{$row['betaling_id']}'>
                         <button type='submit' name='action' value='update'>Oppdater</button>
@@ -69,11 +69,10 @@
     <a href="add_payment.php">
         <button>Legg til ny betaling</button>
     </a>
-	
+    
     <br>
     <a href="start_side.php">
         <button>Tilbake til forsiden</button>
-    </a>	
-	
+    </a>    
 </body>
 </html>
