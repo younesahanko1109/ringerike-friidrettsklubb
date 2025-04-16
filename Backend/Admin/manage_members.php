@@ -40,14 +40,7 @@
             echo "<tr>
                 <form action='process_members.php' method='POST'>
                     <td>{$row['medlem_id']}</td>
-                    <td>
-    <select name='medlemskapstype' required>
-        <option value='Friidrett' " . ($row['medlemskapstype'] == 'friidrett' ? 'selected' : '') . ">Friidrett</option>
-        <option value='Bootcamp' " . ($row['medlemskapstype'] == 'bootcamp' ? 'selected' : '') . ">Bootcamp</option>
-        <option value='Kombinasjon' " . ($row['medlemskapstype'] == 'kombinasjon' ? 'selected' : '') . ">Kombinasjon</option>
-    </select>
-</td>
-
+                    <td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' required></td>
                     <td><input type='text' name='navn' value='{$row['navn']}'
                                pattern='^[A-Za-zÆØÅæøå\s\-]+$'
                                title='Navn kan ikke inneholde tall eller spesialtegn' required></td>
@@ -76,9 +69,9 @@
 
                     <td>
                         <select name='status'>
-                            <option value='Ventende' " . ($row['status'] == 'ventende' ? 'selected' : '') . ">Ventende</option>
-                            <option value='Aktiv' " . ($row['status'] == 'aktiv' ? 'selected' : '') . ">Aktiv</option>
-                            <option value='Uaktiv' " . ($row['status'] == 'uaktiv' ? 'selected' : '') . ">Uaktiv</option>
+                            <option value='ventende' " . ($row['status'] == 'ventende' ? 'selected' : '') . ">Ventende</option>
+                            <option value='aktiv' " . ($row['status'] == 'aktiv' ? 'selected' : '') . ">Aktiv</option>
+                            <option value='uaktiv' " . ($row['status'] == 'uaktiv' ? 'selected' : '') . ">Uaktiv</option>
                         </select>
                     </td>
 
