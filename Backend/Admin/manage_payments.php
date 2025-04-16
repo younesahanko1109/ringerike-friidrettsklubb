@@ -16,7 +16,7 @@
             <th>Dato</th>
             <th>Status</th>
 			<th>Kontonummer</th>
-            <th>Referansenummer</th>
+            <th>KID nr</th>
             <th>Handling</th>
         </tr>
 
@@ -40,11 +40,18 @@
                             <option value='avbrutt' " . ($row['status'] == 'avbrutt' ? 'selected' : '') . ">Avbrutt</option>
                         </select>
                     </td>
-                    <td><input type='text' name='kontonummer' value='{$row['kontonummer']}'
-                               pattern='^\d{11}$'
-                               title='Kontonummer må bestå av nøyaktig 11 sifre.'
-                               required></td>
-                    <td><input type='text' name='referansenummer' value='{$row['referansenummer']}'></td>
+<td><input type='text' name='kontonummer' value='{$row['kontonummer']}'
+           pattern='^[0-9.]+$'
+           inputmode='numeric'
+           title='Kontonummer kan kun inneholde tall og punktum.'
+           required></td>
+
+<td><input type='text' name='kid_nr' value='{$row['kid_nr']}'
+           pattern='^[0-9.]+$'
+           inputmode='numeric'
+           title='KID-nummer kan kun inneholde tall og punktum.'
+           required></td>
+
                     <td>
                         <input type='hidden' name='betaling_id' value='{$row['betaling_id']}'>
                         <button type='submit' name='action' value='update'>Oppdater</button>

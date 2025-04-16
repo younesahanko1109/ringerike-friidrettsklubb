@@ -9,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $belop = $_POST['belop'] ?? null;
     $dato = $_POST['dato'] ?? null;
     $status = $_POST['status'] ?? null;
-    $referansenummer = $_POST['referansenummer'] ?? null;
+    $kid_nr = $_POST['kid_nr'] ?? null;
 	$kontonummer = $_POST['kontonummer'] ?? null;
 
     try {
@@ -25,12 +25,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $medlemskapstype = $result['medlemskapstype'];
 
         if ($action === "add") {
-            $sql = "INSERT INTO betalinger (medlem_id, medlemskapstype, belop, dato, status, referansenummer, kontonummer)
-                    VALUES (:medlem_id, :medlemskapstype, :belop, :dato, :status, :referansenummer, :kontonummer)";
+            $sql = "INSERT INTO betalinger (medlem_id, medlemskapstype, belop, dato, status, kid_nr, kontonummer)
+                    VALUES (:medlem_id, :medlemskapstype, :belop, :dato, :status, :kid_nr, :kontonummer)";
         } elseif ($action === "update" && $betaling_id) {
             $sql = "UPDATE betalinger 
                     SET medlem_id = :medlem_id, medlemskapstype = :medlemskapstype, belop = :belop, dato = :dato, 
-                        status = :status, referansenummer = :referansenummer, kontonummer = :kontonummer
+                        status = :status, kid_nr = :kid_nr, kontonummer = :kontonummer
                     WHERE betaling_id = :betaling_id";
         } elseif ($action === "delete" && $betaling_id) {
             $sql = "DELETE FROM betalinger WHERE betaling_id = :betaling_id";
@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':belop' => $belop,
                 ':dato' => $dato,
                 ':status' => $status,
-                ':referansenummer' => $referansenummer,
+                ':kid_nr' => $kid_nr,
 				':kontonummer' => $kontonummer
             ];
             if ($action === "update") {

@@ -176,11 +176,11 @@
        required>
 
 
-<label for="referansenummer">Referansenummer:</label>
-<input type="text" name="referansenummer"
-       pattern="^[A-Za-zÆØÅæøå0-9]+$"
-       title="Referansenummer kan kun inneholde bokstaver og tall.">
-
+<label for="kid_nr">KID:</label>
+<input type="text" name="kid_nr" id="kid_nr"
+       pattern="^\d{2,25}$"
+       title="KID-nummer må være mellom 2 og 25 sifre og kun inneholde tall."
+       required>
 
 
 			
