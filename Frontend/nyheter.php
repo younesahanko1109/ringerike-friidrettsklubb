@@ -271,9 +271,9 @@
         </div>
         <nav>
             <ul>
-                <li><a href="index.php">Hjem</a></li>
+                <li><a href="../index.php">Hjem</a></li>
                 <li><a href="../Backend/login.php">Logg inn</a></li>
-                <li><a href="Frontend/nyheter.php">Nyheter</a></li>
+                <li><a href="nyheter.php">Nyheter</a></li>
                 <li><a href="Trenere.html">Trenere</a></li>
                 <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
             </ul>
@@ -337,9 +337,9 @@
             <div class="footer-section">
                 <h3>Nyttige Lenker</h3>
                 <ul>
-                    <li><a href="index.php">Hjem</a></li>
-                    <li><a href="medlem.html">Bli Medlem</a></li>
-                    <li><a href="nyheter.html">Nyheter</a></li>
+                    <li><a href="../index.php">Hjem</a></li>
+                    <li><a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
+                    <li><a href="nyheter.php">Nyheter</a></li>
                     <li><a href="Trenere.html">Trenere</a></li>
                 </ul>
             </div>

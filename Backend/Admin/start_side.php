@@ -205,6 +205,8 @@ if (!isset($_SESSION['admin_id'])) {
                 </a>
             </div>
 
+            <!-- Skal vi fjerne denne? Treningsgruppe: -->
+
             <div class="col-md-4">
                 <a href="add_treningsgruppe.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
@@ -213,6 +215,16 @@ if (!isset($_SESSION['admin_id'])) {
                     </div>
                 </a>
             </div>
+
+            <div class="col-md-4">
+                <a href="edit_nyheter.php" class="text-decoration-none text-dark">
+                    <div class="card-tile">
+                        <i class="fas fa-user-shield"></i>
+                        <h5>Endre nyheter</h5>
+                    </div>
+                </a>
+            </div>
+
         </div>
     </div>
 
