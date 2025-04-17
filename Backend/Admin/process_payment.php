@@ -1,5 +1,5 @@
 <?php
-session_start();
+ob_start();
 require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -19,9 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$result) {
-            $_SESSION['error'] = "Fant ikke medlem med ID $medlem_id.";
-            header("Location: manage_payments.php");
-            exit();
+            throw new Exception("Fant ikke medlem med ID $medlem_id.");
         }
 
         $medlemskapstype = $result['medlemskapstype'];
@@ -38,6 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $sql = "DELETE FROM betalinger WHERE betaling_id = :betaling_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':betaling_id' => $betaling_id]);
+            ob_end_clean();
             header("Location: manage_payments.php");
             exit();
         }
@@ -57,20 +56,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $params[':betaling_id'] = $betaling_id;
             }
 
+            // 🔁 Utfør spørringen
             if (!$stmt->execute($params)) {
-                $_SESSION['error'] = "Databaseforespørselen feilet.";
-                header("Location: manage_payments.php");
-                exit();
+                throw new Exception("Databaseforespørselen feilet.");
             }
-
-            // Alt gikk bra – redirect uten feilmelding
-            header("Location: manage_payments.php");
-            exit();
         }
 
-    } catch (Exception $e) {
-        $_SESSION['error'] = "En feil oppstod: " . $e->getMessage();
+        ob_end_clean();
         header("Location: manage_payments.php");
+        exit();
+
+    } catch (Exception $e) {
+        ob_end_clean(); // vis feilmelding i nettleser
+        echo "<h3 style='color:red;'>En feil oppstod:</h3>";
+        echo "<p>" . htmlspecialchars($e->getMessage()) . "</p>";
+        echo "<p><a href='manage_payments.php'>Gå tilbake</a></p>";
         exit();
     }
 }
