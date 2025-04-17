@@ -1,5 +1,5 @@
 <?php
-ob_start(); // Start output buffering
+session_start(); //For å vise feilmeldinger ved feil
 require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -34,6 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':resultat' => $resultat,
                 ':plassering' => $plassering
             ]);
+
         } elseif ($action == "update" && $resultat_f_id) {
             // Oppdater resultat
             $sql = "UPDATE friidrettresultater 
@@ -55,17 +56,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':plassering' => $plassering,
                 ':resultat_f_id' => $resultat_f_id
             ]);
+
         } elseif ($action == "delete" && $resultat_f_id) {
-            // Slett resultat
+            // 🗑️ Slett resultat
             $sql = "DELETE FROM friidrettresultater WHERE resultat_f_id = :resultat_f_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':resultat_f_id' => $resultat_f_id]);
+
+        } else {
+            $_SESSION['error'] = "Ugyldig forespørsel. Mangler nødvendig resultat-ID.";
+            header("Location: manage_friidrett_result.php");
+            exit();
         }
+
     } catch (Exception $e) {
-        error_log("Database error: " . $e->getMessage());
+        error_log(" Feil i process_friidrett_result.php: " . $e->getMessage());
+        $_SESSION['error'] = "En feil oppstod: " . $e->getMessage();
+        header("Location: manage_friidrett_result.php");
+        exit();
     }
 
-    ob_end_clean(); // Tøm output buffer før omdirigering
+    // Alt gikk fint
     header("Location: manage_friidrett_result.php");
     exit();
 }

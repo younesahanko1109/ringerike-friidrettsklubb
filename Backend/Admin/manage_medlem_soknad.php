@@ -10,6 +10,12 @@ require __DIR__ . '/../supabase_connect.php';
 </head>
 <body>
     <h2>Medlemsforespørsler (Ventende og Uaktive)</h2>
+	    <?php
+    if (isset($_SESSION['error'])) {
+        echo "<p style='color:red; font-weight:bold;'>" . (htmlspecialchars($_SESSION['error'])) . "</p>";
+        unset($_SESSION['error']);
+    }
+    ?>
     <table border="1">
         <tr>
             <th>ID</th>

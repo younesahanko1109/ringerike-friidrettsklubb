@@ -1,8 +1,9 @@
 <?php
-ob_start(); // Start output buffering
+session_start(); // For feilhåndtering med $_SESSION
 require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Hent data fra skjema
     $action = $_POST['action'];
     $resultat_b_id = $_POST['resultat_b_id'] ?? null;
     $medlem_id = $_POST['medlem_id'] ?? null;
@@ -30,8 +31,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':ovelse' => $ovelse,
                 ':prestasjon' => $prestasjon
             ]);
+
         } elseif ($action == "update" && $resultat_b_id) {
-            // Oppdater resultat
+            // Oppdater eksisterende resultat
             $sql = "UPDATE bootcampresultater 
                     SET medlem_id = :medlem_id, medlemskapstype = :medlemskapstype, navn = :navn, dato = :dato, sted = :sted, 
                         intensitet = :intensitet, ovelse = :ovelse, prestasjon = :prestasjon
@@ -48,17 +50,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':prestasjon' => $prestasjon,
                 ':resultat_b_id' => $resultat_b_id
             ]);
+
         } elseif ($action == "delete" && $resultat_b_id) {
-            // Slett resultat
+            // 🗑️ Slett resultat
             $sql = "DELETE FROM bootcampresultater WHERE resultat_b_id = :resultat_b_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':resultat_b_id' => $resultat_b_id]);
+
+        } else {
+            $_SESSION['error'] = "Ugyldig forespørsel: Mangler resultat-ID.";
+            header("Location: manage_bootcamp_result.php");
+            exit();
         }
+
     } catch (Exception $e) {
-        error_log("Database error: " . $e->getMessage());
+        error_log("Databasefeil (bootcampresultater): " . $e->getMessage());
+        $_SESSION['error'] = "En feil oppstod: " . $e->getMessage();
+        header("Location: manage_bootcamp_result.php");
+        exit();
     }
 
-    ob_end_clean(); // Tøm output buffer før omdirigering
+    // Alt gikk bra – redirect tilbake
     header("Location: manage_bootcamp_result.php");
     exit();
 }

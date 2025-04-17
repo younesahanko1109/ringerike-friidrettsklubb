@@ -13,7 +13,7 @@ session_start();
 
     <?php
     if (isset($_SESSION['error'])) {
-        echo "<p style='color:red; font-weight:bold;'>" . nl2br(htmlspecialchars($_SESSION['error'])) . "</p>";
+        echo "<p style='color:red; font-weight:bold;'>" . (htmlspecialchars($_SESSION['error'])) . "</p>";
         unset($_SESSION['error']);
     }
     ?>
