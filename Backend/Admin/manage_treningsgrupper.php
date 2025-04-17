@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="no">
 <head>
@@ -7,6 +10,15 @@
 </head>
 <body>
     <h2>Administrer Treningsgrupper</h2>
+
+    <?php
+    // Vis feilmelding hvis den er satt i session
+    if (isset($_SESSION['error'])) {
+        echo "<p style='color:red; font-weight:bold;'>" . htmlspecialchars($_SESSION['error']) . "</p>";
+        unset($_SESSION['error']); // Fjern meldingen etter at den er vist
+    }
+    ?>
+	
     <table border="1">
         <tr>
             <th>ID</th>

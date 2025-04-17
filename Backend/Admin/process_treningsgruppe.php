@@ -1,8 +1,9 @@
 <?php
-ob_start();
+session_start(); // For feilmeldingshåndtering
 require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    //Hent data fra skjema
     $action = $_POST['action'];
     $gruppe_id = $_POST['gruppe_id'] ?? null;
     $kull = $_POST['kull'] ?? null;
@@ -12,6 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     try {
         if ($action == "add") {
+            // Legg til ny treningsgruppe
             $sql = "INSERT INTO Treningsgrupper (kull, treningsdager, beskrivelse)
                     VALUES (:kull, :treningsdager, :beskrivelse)";
             $stmt = $pdo->prepare($sql);
@@ -21,6 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':beskrivelse' => $beskrivelse
             ]);
 
+            // Hent ID til ny gruppe og koble trenere
             $ny_gruppe_id = $pdo->lastInsertId();
 
             foreach ($valgte_trenere as $trener_id) {
@@ -32,7 +35,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ':gruppe_id' => $ny_gruppe_id
                 ]);
             }
+
         } elseif ($action == "update" && $gruppe_id) {
+            //  Oppdater treningsgruppe
             $sql = "UPDATE Treningsgrupper 
                     SET kull = :kull, treningsdager = :treningsdager, beskrivelse = :beskrivelse
                     WHERE gruppe_id = :gruppe_id";
@@ -44,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':gruppe_id' => $gruppe_id
             ]);
 
-            // Oppdater trenere i Trener_Gruppe-tabellen
+            // 🔄 Oppdater trenerkoblinger
             $stmt = $pdo->prepare("DELETE FROM Trener_Gruppe WHERE gruppe_id = :gruppe_id");
             $stmt->execute([':gruppe_id' => $gruppe_id]);
 
@@ -57,21 +62,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ]);
                 }
             }
+
         } elseif ($action == "delete" && $gruppe_id) {
+            // 🗑️ Slett gruppe og tilhørende koblinger
             $stmt = $pdo->prepare("DELETE FROM Trener_Gruppe WHERE gruppe_id = :gruppe_id");
             $stmt->execute([':gruppe_id' => $gruppe_id]);
 
             $stmt = $pdo->prepare("DELETE FROM Treningsgrupper WHERE gruppe_id = :gruppe_id");
             $stmt->execute([':gruppe_id' => $gruppe_id]);
+        } else {
+            $_SESSION['error'] = "Ugyldig eller manglende gruppe-ID.";
+            header("Location: manage_treningsgrupper.php");
+            exit();
         }
+
     } catch (Exception $e) {
-        error_log("Database error: " . $e->getMessage());
-        echo "Feil: " . $e->getMessage();
-        ob_end_flush();
+        error_log("Databasefeil (treningsgrupper): " . $e->getMessage());
+        $_SESSION['error'] = "En feil oppstod: " . $e->getMessage();
+        header("Location: manage_treningsgrupper.php");
         exit();
     }
 
-    ob_end_clean();
+    // Alt gikk bra
     header("Location: manage_treningsgrupper.php");
     exit();
 }

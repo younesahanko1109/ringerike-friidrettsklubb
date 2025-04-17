@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="no">
 
@@ -9,6 +12,13 @@
 
 <body>
     <h2>Administrer Administratorer</h2>
+	
+	    <?php
+    if (isset($_SESSION['error'])) {
+        echo "<p style='color:red; font-weight:bold;'>" . (htmlspecialchars($_SESSION['error'])) . "</p>";
+        unset($_SESSION['error']);
+    }
+    ?>
     <table border="1">
         <tr>
             <th>ID</th>
