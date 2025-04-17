@@ -1,5 +1,5 @@
 <?php
-ob_start();
+session_start();
 require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -46,15 +46,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             curl_close($ch);
 
             if ($curlError) {
-                echo "❌ cURL-feil: $curlError";
-                ob_end_flush(); exit();
+                $_SESSION['error'] = "cURL-feil: $curlError";
+                header("Location: manage_members.php");
+                exit();
             }
 
             $responseData = json_decode($response, true);
             if ($httpCode !== 200 || !isset($responseData['id'])) {
-                echo "❌ Feil ved opprettelse i Supabase (HTTP $httpCode):<br>";
-                echo "<pre>"; print_r($responseData); echo "</pre>";
-                ob_end_flush(); exit();
+                $_SESSION['error'] = "Feil ved opprettelse i Supabase (HTTP $httpCode): " . print_r($responseData, true);
+                header("Location: manage_members.php");
+                exit();
             }
 
             $auth_user_id = $responseData['id'];
@@ -76,10 +77,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             ]);
 
             if (!$success) {
-                echo "❌ Feil ved innsetting i Medlemmer-tabellen.";
                 $errorInfo = $stmt->errorInfo();
-                echo "<pre>"; print_r($errorInfo); echo "</pre>";
-                ob_end_flush(); exit();
+                $_SESSION['error'] = "Feil ved innsetting i Medlemmer-tabellen: " . print_r($errorInfo, true);
+                header("Location: manage_members.php");
+                exit();
             }
 
         } elseif ($action == "update" && $medlem_id) {
@@ -132,12 +133,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
     } catch (Exception $e) {
-        error_log("Feil i databaseoperasjon: " . $e->getMessage());
-        echo "En feil oppstod: " . $e->getMessage();
-        ob_end_flush(); exit();
+        $_SESSION['error'] = "En feil oppstod: " . $e->getMessage();
+        header("Location: manage_members.php");
+        exit();
     }
 
-    ob_end_clean();
+
     header("Location: manage_members.php");
     exit();
 }

@@ -1,5 +1,5 @@
 <?php
-ob_start();
+session_start();
 require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -19,7 +19,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$result) {
-            throw new Exception("Fant ikke medlem med ID $medlem_id.");
+            $_SESSION['error'] = "Fant ikke medlem med ID $medlem_id.";
+            header("Location: manage_payments.php");
+            exit();
         }
 
         $medlemskapstype = $result['medlemskapstype'];
@@ -36,7 +38,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $sql = "DELETE FROM betalinger WHERE betaling_id = :betaling_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':betaling_id' => $betaling_id]);
-            ob_end_clean();
             header("Location: manage_payments.php");
             exit();
         }
@@ -56,21 +57,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $params[':betaling_id'] = $betaling_id;
             }
 
-            // 🔁 Utfør spørringen
             if (!$stmt->execute($params)) {
-                throw new Exception("Databaseforespørselen feilet.");
+                $_SESSION['error'] = "Databaseforespørselen feilet.";
+                header("Location: manage_payments.php");
+                exit();
             }
+
+            // Alt gikk bra – redirect uten feilmelding
+            header("Location: manage_payments.php");
+            exit();
         }
 
-        ob_end_clean();
-        header("Location: manage_payments.php");
-        exit();
-
     } catch (Exception $e) {
-        ob_end_clean(); // vis feilmelding i nettleser
-        echo "<h3 style='color:red;'>En feil oppstod:</h3>";
-        echo "<p>" . htmlspecialchars($e->getMessage()) . "</p>";
-        echo "<p><a href='manage_payments.php'>Gå tilbake</a></p>";
+        $_SESSION['error'] = "En feil oppstod: " . $e->getMessage();
+        header("Location: manage_payments.php");
         exit();
     }
 }

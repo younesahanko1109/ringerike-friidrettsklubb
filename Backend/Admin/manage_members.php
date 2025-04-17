@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="no">
 <head>
@@ -6,7 +9,15 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h2>Aktive Medlemmer</h2>
+    <h2>Administrer Medlemmer</h2>
+
+    <?php
+    if (isset($_SESSION['error'])) {
+        echo "<p style='color:red; font-weight:bold;'>" . nl2br(htmlspecialchars($_SESSION['error'])) . "</p>";
+        unset($_SESSION['error']);
+    }
+    ?>
+
     <table border="1">
         <tr>
             <th>ID</th>
