@@ -92,7 +92,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':telefon' => $telefon,
                 ':spesialitet' => $spesialitet,
                 ':erfaring' => $erfaring,
-                ':passord' => passord,
+                ':passord' => $passord,
                 ':trener_id' => $trener_id
             ]);
 
