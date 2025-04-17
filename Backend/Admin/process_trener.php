@@ -128,10 +128,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
                 curl_close($ch);
 
-                // OBS: Vi fortsetter uansett, men logger dersom sletting mislykkes
-                if ($httpCode !== 204) {
-                    $_SESSION['error'] = "Supabase AUTH-bruker ble ikke slettet (HTTP $httpCode)";
-                }
+if ($httpCode !== 204 && $httpCode !== 200) {
+    $_SESSION['error'] = "Supabase AUTH-bruker ble ikke slettet (HTTP $httpCode)";
+}
+
             }
 
             // 🗑️ 2. Slett trener fra lokal database
