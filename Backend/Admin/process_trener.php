@@ -1,8 +1,9 @@
 <?php
-ob_start(); // Start output buffering
+session_start(); // Start session for å kunne sende feilmeldinger via $_SESSION
 require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    //Hent innsendte verdier
     $action = $_POST['action'];
     $trener_id = $_POST['trener_id'] ?? null;
     $navn = $_POST['navn'] ?? null;
@@ -14,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     try {
         if ($action == "add") {
-            // 1. Opprett bruker i Supabase Auth
+            // Opprett bruker i Supabase Auth
             $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
             $supabaseKey = getenv('SUPABASE_ANON_KEY');
 
@@ -43,29 +44,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $responseData = json_decode($response, true);
 
             if ($curlError) {
-                echo "❌ cURL-feil ved Supabase-kall: $curlError";
-                ob_end_flush(); exit();
+                $_SESSION['error'] = "cURL-feil ved Supabase-kall: $curlError";
+                header("Location: manage_trenere.php");
+                exit();
             }
 
             if (!$responseData) {
-                echo "❌ Kunne ikke tolke JSON-respons fra Supabase: $response";
-                ob_end_flush(); exit();
+                $_SESSION['error'] = "Kunne ikke tolke JSON-respons fra Supabase: $response";
+                header("Location: manage_trenere.php");
+                exit();
             }
 
-            if ($httpCode !== 200) {
-                echo "❌ Feil ved oppretting av Supabase-bruker. HTTP-kode: $httpCode<br>";
-                echo "Respons fra Supabase: <pre>" . print_r($responseData, true) . "</pre>";
-                ob_end_flush(); exit();
-            }
-
-            if (!isset($responseData['id'])) {
-                echo "❌ auth_user_id ikke funnet i responsen: <pre>" . print_r($responseData, true) . "</pre>";
-                ob_end_flush(); exit();
+            if ($httpCode !== 200 || !isset($responseData['id'])) {
+                $_SESSION['error'] = "Feil ved oppretting av Supabase-bruker. HTTP-kode: $httpCode\n" .
+                                     "Respons: " . print_r($responseData, true);
+                header("Location: manage_trenere.php");
+                exit();
             }
 
             $auth_user_id = $responseData['id'];
 
-            // 2. Legg til trener i databasen
+            // Legg til trener i databasen
             $sql = "INSERT INTO Trenere (navn, epost, telefon, spesialitet, erfaring, passord, auth_user_id) 
                     VALUES (:navn, :epost, :telefon, :spesialitet, :erfaring, :passord, :auth_user_id)";
 
@@ -81,6 +80,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             ]);
 
         } elseif ($action == "update" && $trener_id) {
+            // Oppdater eksisterende trener
             $sql = "UPDATE Trenere 
                     SET navn = :navn, epost = :epost, telefon = :telefon, spesialitet = :spesialitet, erfaring = :erfaring, passord = :passord 
                     WHERE trener_id = :trener_id";
@@ -97,7 +97,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             ]);
 
         } elseif ($action == "delete" && $trener_id) {
-            // 1. Hent auth_user_id før sletting
+            // Hent auth_user_id for å slette fra Supabase Auth
             $get_sql = "SELECT auth_user_id FROM Trenere WHERE trener_id = :trener_id";
             $get_stmt = $pdo->prepare($get_sql);
             $get_stmt->execute([':trener_id' => $trener_id]);
@@ -109,43 +109,45 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $supabaseServiceKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
 
                 if (!$supabaseServiceKey) {
-                    echo "❌ SUPABASE_SERVICE_ROLE_KEY mangler!";
-                } else {
-                    $headers = [
-                        "Content-Type: application/json",
-                        "apikey: $supabaseServiceKey",
-                        "Authorization: Bearer $supabaseServiceKey"
-                    ];
+                    $_SESSION['error'] = "SUPABASE_SERVICE_ROLE_KEY mangler!";
+                    header("Location: manage_trenere.php");
+                    exit();
+                }
 
-                    $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
-                    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-                    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-                    $response = curl_exec($ch);
-                    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-                    curl_close($ch);
+                $headers = [
+                    "Content-Type: application/json",
+                    "apikey: $supabaseServiceKey",
+                    "Authorization: Bearer $supabaseServiceKey"
+                ];
 
-                    if ($httpCode !== 204) {
-                        echo "❌ Supabase AUTH-bruker ble IKKE slettet. HTTP-kode: $httpCode<br>";
-                        echo "Respons: <pre>$response</pre>";
-                        // Ikke exit – fortsett å slette trener fra lokal DB
-                    }
+                $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
+                $response = curl_exec($ch);
+                $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+                curl_close($ch);
+
+                // OBS: Vi fortsetter uansett, men logger dersom sletting mislykkes
+                if ($httpCode !== 204) {
+                    $_SESSION['error'] = "Supabase AUTH-bruker ble ikke slettet (HTTP $httpCode)";
                 }
             }
 
-            // 2. Slett trener fra databasen uansett
+            // 🗑️ 2. Slett trener fra lokal database
             $sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':trener_id' => $trener_id]);
         }
 
     } catch (Exception $e) {
-        error_log("🛑 Database error (trener): " . $e->getMessage());
-        echo "En feil oppstod: " . $e->getMessage();
-        ob_end_flush(); exit();
+        // Ved feil – send feilmelding til frontend
+        $_SESSION['error'] = "En feil oppstod: " . $e->getMessage();
+        header("Location: manage_trenere.php");
+        exit();
     }
 
-    ob_end_clean(); // Tøm output buffer før omdirigering
+    //Alt gikk bra – send bruker tilbake
     header("Location: manage_trenere.php");
     exit();
 }
