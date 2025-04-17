@@ -5,270 +5,263 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ringerike Friidrettsklubb</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        header {
+            background-color: #0056b3;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #ffcc00;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            background: white;
+            height: 3px;
+            width: 25px;
+            margin: 4px 0;
+            border-radius: 2px;
+        }
+
+        nav.active ul {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background-color: #0056b3;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(to bottom right, #d9eaff, #ffffff);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: #0056b3;
+        }
+
+        .hero p {
+            color: #0056b3;
+            margin: 20px 0;
+            font-size: 1.2rem;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .buttons a {
+            padding: 15px 25px;
+            background-color: #0056b3;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .tilbud_hos_oss {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .trainer-section {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 0 20px 50px;
+        }
+
+        .trainer-card {
+            text-align: center;
+        }
+
+        .trainer-card img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            animation: popUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px) scale(0.8);
+        }
+
+        .trainer-card:nth-child(1) img {
+            animation-delay: 0.5s;
+        }
+
+        .trainer-card:nth-child(2) img {
+            animation-delay: 1s;
+        }
+
+        .trainer-card:nth-child(3) img {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes popUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        footer {
+            background-color: #0056b3;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px;
+        }
+
+        .footer-section h3 {
+            border-bottom: 2px solid white;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin: 8px 0;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-section input,
+        .footer-section button {
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .footer-section button {
+            background-color: #ffcc00;
+            color: #0056b3;
+            border: none;
+            cursor: pointer;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .footer-bottom {
+            margin-top: 20px;
+        }
+    </style>
 </head>
-
-<style>
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f8f9fa;
-    color: #333;
-}
-
-header {
-    background-color: #0056b3;
-    color: white;
-    padding: 15px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-header .logo {
-    display: flex;
-    align-items: center;
-}
-
-header .logo img {
-    height: 50px;
-    margin-right: 10px;
-}
-
-header .logo span {
-    font-size: 1.5rem;
-    font-weight: bold;
-}
-
-nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 20px;
-}
-
-nav ul li {
-    padding: 10px 15px;
-    border: 2px solid transparent;
-    transition: all 0.3s;
-}
-
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-nav ul li a:hover {
-    color: #ffcc00;
-}
-
-.hero {
-    text-align: center;
-    padding: 50px 20px;
-    background: linear-gradient(to bottom right, #d9eaff, #ffffff);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    color: white;
-}
-
-/* Sørg for at tekstene i hero er hvite */
-.hero h1 {
-    margin: 0;
-    font-size: 3rem;
-    color: #0056b3;
-}
-
-.hero p {
-    color: #0056b3;
-    margin: 20px 0;
-    font-size: 1.2rem;
-}
-
-p.tilbud_hos_oss {
-    margin-top: 80px;
-    font-size: 2rem;
-}
-
-/* Knappene i hero */
-.buttons a {
-    padding: 15px 25px;
-    background-color: #0056b3;
-    color: white;
-    text-decoration: none;
-    border-radius: 30px;
-    transition: transform 0.3s, background-color 0.3s;
-    font-weight: bold;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-}
-
-.buttons a:hover {
-    background-color: #003d80;
-    transform: scale(1.05);
-}
-
-/* Trenerseksjonen */
-.trainer-section {
-    max-width: 1200px;
-    margin: 40px auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 50px;
-    padding-top: 30px;
-}
-
-/* Kortene */
-/* Starttilstand: Skjult med opacity 0 og litt nede */
-.trainer-card img {
-    width: 250px;
-    height: 250px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 10px;
-    opacity: 0;
-    transform: translateY(30px) scale(0.8);
-    /* Starter litt nede og mindre */
-    animation: popUp 1s ease-out forwards;
-}
-
-/* Forskjellig delay for hvert bilde slik at de popper opp én etter én */
-.trainer-card:nth-child(1) img {
-    animation-delay: 0.5s;
-}
-
-.trainer-card:nth-child(2) img {
-    animation-delay: 1s;
-}
-
-.trainer-card:nth-child(3) img {
-    animation-delay: 1.5s;
-}
-
-/* Pop-up animasjon */
-@keyframes popUp {
-    0% {
-        opacity: 0;
-        transform: translateY(30px) scale(0.8);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* Profilbildene i trenerkortene */
-.trainer-card img {
-    width: 250px;
-    height: 250px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 10px;
-}
-
-footer {
-    background-color: #0056b3;
-    color: white;
-    padding: 30px 20px;
-    text-align: center;
-}
-
-.footer-container {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    max-width: 1000px;
-    margin: auto;
-    padding-bottom: 20px;
-}
-
-.footer-section {
-    flex: 1;
-    min-width: 250px;
-    padding: 10px;
-}
-
-.footer-section h3 {
-    font-size: 1.2rem;
-    border-bottom: 2px solid white;
-    display: inline-block;
-    padding-bottom: 5px;
-}
-
-.footer-section ul {
-    list-style: none;
-    padding: 0;
-}
-
-.footer-section ul li {
-    margin: 8px 0;
-}
-
-.footer-section ul li a {
-    color: white;
-    text-decoration: none;
-    transition: color 0.3s;
-}
-
-.footer-section ul li a:hover {
-    color: #ffcc00;
-}
-
-.footer-section form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 10px;
-}
-
-.footer-section input {
-    padding: 10px;
-    border-radius: 5px;
-    border: none;
-    outline: none;
-}
-
-.footer-section button {
-    padding: 10px;
-    background-color: #ffcc00;
-    border: none;
-    color: #0056b3;
-    font-weight: bold;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.3s, transform 0.3s;
-}
-
-.footer-section button:hover {
-    background-color: #ffaa00;
-    transform: scale(1.05);
-}
-
-.footer-bottom {
-    margin-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.3);
-    padding-top: 15px;
-}
-
-.social-icons {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 10px;
-}
-
-.social-icons a {
-    color: white;
-    font-size: 1.2rem;
-    text-decoration: none;
-    transition: transform 0.3s, color 0.3s;
-}
-
-.social-icons a:hover {
-    transform: scale(1.2);
-    color: #ffcc00;
-}
-</style>
 
 <body>
     <header>
@@ -276,7 +269,12 @@ footer {
             <img src="Frontend/Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
             <span>Ringerike Friidrettsklubb</span>
         </div>
-        <nav>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="navbar">
             <ul>
                 <li><a href="index.php">Hjem</a></li>
                 <li><a href="Backend/login.php">Logg inn</a></li>
@@ -298,22 +296,17 @@ footer {
 
         <p class="tilbud_hos_oss">Tilbud hos oss</p>
 
-        <!-- Trenerseksjon flyttet inn i hero -->
         <section class="trainer-section">
             <div class="trainer-card" onclick="window.location.href='ola.html'">
-                <img src="Frontend/Bilder/running.png" alt="Trener 1" />
+                <img src="Frontend/Bilder/running.png" alt="Løping" />
                 <p>Løping</p>
             </div>
-
             <div class="trainer-card" onclick="window.location.href='oliver.html'">
-                <img src="Frontend/Bilder/kule.jpg" alt="Trener 2" />
-
+                <img src="Frontend/Bilder/kule.jpg" alt="Kulestøt" />
                 <p>Kulestøt</p>
             </div>
-
             <div class="trainer-card" onclick="window.location.href='valentin.html'">
-                <img src="Frontend/Bilder/Stille_lengde.jpg" alt="Trener 3" />
-
+                <img src="Frontend/Bilder/Stille_lengde.jpg" alt="Hopp" />
                 <p>Hopp</p>
             </div>
         </section>
@@ -326,7 +319,6 @@ footer {
                 <p>Epost: oliverkjos@gmail.com</p>
                 <p>Tlf: +47XXXXXXXX</p>
             </div>
-
             <div class="footer-section">
                 <h3>Nyttige Lenker</h3>
                 <ul>
@@ -336,7 +328,6 @@ footer {
                     <li><a href="Trenere.html">Trenere</a></li>
                 </ul>
             </div>
-
             <div class="footer-section">
                 <h3>Meld deg på Nyhetsbrev</h3>
                 <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
@@ -346,18 +337,22 @@ footer {
                 </form>
             </div>
         </div>
-
         <div class="footer-bottom">
             <div class="social-icons">
-                <a href="#" class="facebook">Facebook</a>
-                <a href="#" class="instagram">Instagram</a>
-                <a href="#" class="twitter">Twitter</a>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
             </div>
-            <p>
-                &copy; 2024 Ringerike Friidrettsklubb. Alle rettigheter reservert.
-            </p>
+            <p>&copy; 2024 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
         </div>
     </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById("navbar");
+            nav.classList.toggle("active");
+        }
+    </script>
 </body>
 
 </html>
