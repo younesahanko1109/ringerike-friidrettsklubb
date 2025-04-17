@@ -7,6 +7,15 @@
 </head>
 <body>
     <h2>Administrer Betalinger</h2>
+	<?php
+session_start();
+
+if (isset($_SESSION['error'])) {
+    echo "<p style='color:red; font-weight:bold;'>" . htmlspecialchars($_SESSION['error']) . "</p>";
+    unset($_SESSION['error']);
+}
+?>
+
     <table border="1">
         <tr>
             <th>ID</th>
