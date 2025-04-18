@@ -16,13 +16,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $prestasjon = $_POST['prestasjon'] ?? null;
 
     try {
+        // Hvis medlem_id er oppgitt, sjekk at det finnes i medlemmer-tabellen
+        if (!empty($medlem_id)) {
+            $stmtCheck = $pdo->prepare("SELECT COUNT(*) FROM medlemmer WHERE medlem_id = :medlem_id");
+            $stmtCheck->execute([':medlem_id' => $medlem_id]);
+            if ($stmtCheck->fetchColumn() == 0) {
+                $_SESSION['error'] = "Medlem-ID $medlem_id finnes ikke.";
+                header("Location: manage_bootcamp_result.php");
+                exit();
+            }
+        }
+
         if ($action == "add") {
             // Legg til nytt resultat
             $sql = "INSERT INTO bootcampresultater (medlem_id, medlemskapstype, navn, dato, sted, intensitet, ovelse, prestasjon)
                     VALUES (:medlem_id, :medlemskapstype, :navn, :dato, :sted, :intensitet, :ovelse, :prestasjon)";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
-                ':medlem_id' => $medlem_id,
+                ':medlem_id' => !empty($medlem_id) ? $medlem_id : null,
                 ':medlemskapstype' => $medlemskapstype,
                 ':navn' => $navn,
                 ':dato' => $dato,
@@ -40,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     WHERE resultat_b_id = :resultat_b_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
-                ':medlem_id' => $medlem_id,
+                ':medlem_id' => !empty($medlem_id) ? $medlem_id : null,
                 ':medlemskapstype' => $medlemskapstype,
                 ':navn' => $navn,
                 ':dato' => $dato,
@@ -58,7 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt->execute([':resultat_b_id' => $resultat_b_id]);
 
         } else {
-            $_SESSION['error'] = "Ugyldig forespørsel: Mangler resultat-ID.";
+            $_SESSION['error'] = "Ugyldig forespørsel: Mangler eller ugyldig handling.";
             header("Location: manage_bootcamp_result.php");
             exit();
         }
@@ -71,6 +82,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Alt gikk bra – redirect tilbake
+    $_SESSION['success'] = "Operasjonen ble fullført.";
     header("Location: manage_bootcamp_result.php");
     exit();
 }

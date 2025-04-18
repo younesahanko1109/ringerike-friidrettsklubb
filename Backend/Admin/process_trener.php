@@ -16,9 +16,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     try {
         if ($action == "add") {
             // Opprett bruker i Supabase Auth
+			//definer Supabase-URL og hent API-nøkkelen
             $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
             $supabaseKey = getenv('SUPABASE_ANON_KEY');
 
+	        //Array med brukerens e-post og passord
             $authData = [
                 "email" => $epost,
                 "password" => $passord
@@ -29,11 +31,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 "apikey: $supabaseKey",
                 "Authorization: Bearer $supabaseKey"
             ];
-
+			
+			// Start en cURL-forespørsel mot supabase sitt signup endepunkt
             $ch = curl_init("$supabaseUrl/auth/v1/signup");
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+			
+			// Vi bruker POST
             curl_setopt($ch, CURLOPT_POST, true);
+			// Gjør dataen om til JSON og send
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($authData));
 
             $response = curl_exec($ch);
@@ -41,6 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $curlError = curl_error($ch);
             curl_close($ch);
 
+			// Gjør om JSON responsen til php
             $responseData = json_decode($response, true);
 
             if ($curlError) {
@@ -62,6 +69,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 exit();
             }
 
+
+			// Alt gikk bra – hent Supabase sin bruker-ID som skal lagres i databasen
             $auth_user_id = $responseData['id'];
 
             // Legg til trener i databasen
@@ -128,20 +137,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
                 curl_close($ch);
 
-if ($httpCode !== 204 && $httpCode !== 200) {
-    $_SESSION['error'] = "Supabase AUTH-bruker ble ikke slettet (HTTP $httpCode)";
-}
+				if ($httpCode !== 204 && $httpCode !== 200) {
+					$_SESSION['error'] = "Supabase AUTH-bruker ble ikke slettet (HTTP $httpCode)";
+				}
 
             }
 
-            // 🗑️ 2. Slett trener fra lokal database
+            // Sltt trener fra lokal database
             $sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':trener_id' => $trener_id]);
         }
 
     } catch (Exception $e) {
-        // Ved feil – send feilmelding til frontend
+        // Ved feil ved å sendet feilmelding til frontend
         $_SESSION['error'] = "En feil oppstod: " . $e->getMessage();
         header("Location: manage_trenere.php");
         exit();

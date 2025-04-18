@@ -125,6 +125,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
                 curl_exec($ch);
                 curl_close($ch);
+				
+				if ($httpCode !== 204 && $httpCode !== 200) {
+				$_SESSION['error'] = "Supabase AUTH-bruker ble ikke slettet (HTTP $httpCode)";
+}
             }
 
             $sql = "DELETE FROM Medlemmer WHERE medlem_id = :medlem_id";
