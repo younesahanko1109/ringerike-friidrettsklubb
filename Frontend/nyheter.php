@@ -3,7 +3,7 @@
 
 <script>
 async function hentNyheter() {
-    const response = await fetch('Frontend/nyheter.json');
+    const response = await fetch('nyheter.json');
     const nyheter = await response.json();
 
     let output = "";
