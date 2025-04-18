@@ -5,12 +5,20 @@ let nyheter = [];
 async function hentNyheter() {
     try {
         const response = await fetch('../../Frontend/nyheter.json');
+
+        if (!response.ok) {
+            throw new Error('Fant ikke nyheter.json');
+        }
+
         nyheter = await response.json();
         visNyheter();
     } catch (error) {
         console.error('Feil ved henting av nyheter:', error);
+        nyheter = []; // Hvis feil, sett nyheter til tom liste
+        visNyheter(); // Vis tom liste
     }
 }
+
 
 // Vis nyhetene
 function visNyheter() {
