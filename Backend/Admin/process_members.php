@@ -123,7 +123,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
                 curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
                 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-                curl_exec($ch);
+$response = curl_exec($ch);
+$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
                 curl_close($ch);
 				
 				if ($httpCode !== 204 && $httpCode !== 200) {
