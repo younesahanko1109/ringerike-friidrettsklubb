@@ -1,24 +1,15 @@
-<h1>Administrer Nyheter</h1>
-
-<form id="nyhetForm">
-    <input type="text" id="title" placeholder="Tittel" required><br><br>
-    <textarea id="content" placeholder="Innhold" required></textarea><br><br>
-    <input type="text" id="image_url" placeholder="Bilde-URL"><br><br>
-    <button type="submit">Legg til nyhet</button>
-</form>
-
-<h2>Eksisterende nyheter</h2>
-<div id="nyheter"></div>
-
 <script>
 let nyheter = [];
 
 // Hent eksisterende nyheter
 async function hentNyheter() {
-    const response = await fetch('../../Frontend/nyheter.json');
-
-    nyheter = await response.json();
-    visNyheter();
+    try {
+        const response = await fetch('../../Frontend/nyheter.json');
+        nyheter = await response.json();
+        visNyheter();
+    } catch (error) {
+        console.error('Feil ved henting av nyheter:', error);
+    }
 }
 
 // Vis nyhetene
@@ -40,44 +31,50 @@ function visNyheter() {
 }
 
 // Legg til nyhet
-document.getElementById('nyhetForm').addEventListener('submit', async (e) => {
+document.getElementById('nyhetForm').addEventListener('submit', leggTilNyhet);
+
+// Funksjon for å legge til nyhet
+async function leggTilNyhet(e) {
     e.preventDefault();
 
-    const title = document.getElementById('title').value;
-    const content = document.getElementById('content').value;
-    const image_url = document.getElementById('image_url').value;
+    const title = document.getElementById('title').value.trim();
+    const content = document.getElementById('content').value.trim();
+    const image_url = document.getElementById('image_url').value.trim();
 
     const nyhet = {
-        title: title,
-        content: content,
-        image_url: image_url,
+        title,
+        content,
+        image_url,
         created_at: new Date().toISOString()
     };
 
-    nyheter.unshift(nyhet); // Legg til først i lista
+    nyheter.unshift(nyhet);
     await lagreNyheter();
-    hentNyheter(); // Oppdater visning
+    await hentNyheter(); // 🛑 VENT på hentNyheter etter lagring
     document.getElementById('nyhetForm').reset();
-});
+}
 
 // Lagrer nyheter til server
 async function lagreNyheter() {
-    await fetch('../../Frontend/lagre_nyheter.php', {
-
-        method: 'POST',
-        body: JSON.stringify(nyheter),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    });
+    try {
+        await fetch('../../Frontend/lagre_nyheter.php', {
+            method: 'POST',
+            body: JSON.stringify(nyheter),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+    } catch (error) {
+        console.error('Feil ved lagring av nyheter:', error);
+    }
 }
 
 // Slett nyhet
 async function slettNyhet(index) {
     if (confirm('Er du sikker på at du vil slette denne nyheten?')) {
-        nyheter.splice(index, 1); // Fjern valgt nyhet
+        nyheter.splice(index, 1);
         await lagreNyheter();
-        hentNyheter();
+        await hentNyheter(); // 🛑 Husk await her også!
     }
 }
 
@@ -89,46 +86,25 @@ function redigerNyhet(index) {
     document.getElementById('content').value = nyhet.content;
     document.getElementById('image_url').value = nyhet.image_url;
 
-    // Når admin klikker "Lagre", oppdater nyheten i listen
     document.getElementById('nyhetForm').onsubmit = async (e) => {
         e.preventDefault();
 
         nyheter[index] = {
-            title: document.getElementById('title').value,
-            content: document.getElementById('content').value,
-            image_url: document.getElementById('image_url').value,
-            created_at: nyhet.created_at // Beholder samme dato
+            title: document.getElementById('title').value.trim(),
+            content: document.getElementById('content').value.trim(),
+            image_url: document.getElementById('image_url').value.trim(),
+            created_at: nyhet.created_at // Beholder gammel dato
         };
 
         await lagreNyheter();
-        hentNyheter();
+        await hentNyheter();
         document.getElementById('nyhetForm').reset();
 
-        // Tilbakestill form event etter redigering
+        // Tilbakestill til vanlig legg til nyhet igjen!
         document.getElementById('nyhetForm').onsubmit = leggTilNyhet;
-    }
-}
-
-// Funksjon for å legge til nyhet (brukes etter redigering)
-async function leggTilNyhet(e) {
-    e.preventDefault();
-
-    const title = document.getElementById('title').value;
-    const content = document.getElementById('content').value;
-    const image_url = document.getElementById('image_url').value;
-
-    const nyhet = {
-        title: title,
-        content: content,
-        image_url: image_url,
-        created_at: new Date().toISOString()
     };
-
-    nyheter.unshift(nyhet);
-    await lagreNyheter();
-    hentNyheter();
-    document.getElementById('nyhetForm').reset();
 }
 
-hentNyheter(); // Start
+// Start
+hentNyheter();
 </script>
