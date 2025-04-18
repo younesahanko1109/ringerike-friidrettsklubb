@@ -62,7 +62,8 @@ document.getElementById('nyhetForm').addEventListener('submit', async (e) => {
 
 // Lagrer nyheter til server
 async function lagreNyheter() {
-    await fetch('lagre_nyheter.php', {
+    await fetch('../../Frontend/lagre_nyheter.php', {
+
         method: 'POST',
         body: JSON.stringify(nyheter),
         headers: {
