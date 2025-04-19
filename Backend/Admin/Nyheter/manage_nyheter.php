@@ -34,7 +34,7 @@ session_start();
 
         <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
             <tr>
-                <form action="process_nyhet.php" method="POST">
+                <form action="process_nyheter.php" method="POST">
                     <td><?= $row['nyhet_id'] ?></td>
                     <td><input type="text" name="tittel" value="<?= htmlspecialchars($row['tittel']) ?>" required></td>
                     <td><textarea name="innhold" rows="3" required><?= htmlspecialchars($row['innhold']) ?></textarea></td>
@@ -50,7 +50,7 @@ session_start();
     </table>
 
     <br>
-    <a href="add_nyhet.php"><button>Legg til ny nyhet</button></a>
+    <a href="add_nyheter.php"><button>Legg til ny nyhet</button></a>
     <br><br>
     <a href="../start_side.php"><button>Tilbake til forsiden</button></a>
 </body>

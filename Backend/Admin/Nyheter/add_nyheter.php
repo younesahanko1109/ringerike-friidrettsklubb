@@ -9,7 +9,7 @@
 <body>
 <div class="container mt-5">
     <h2>Legg til Nyhet</h2>
-    <form action="process_nyhet.php" method="POST">
+    <form action="process_nyheter.php" method="POST">
         <input type="hidden" name="action" value="add">
 
         <div class="mb-3">
