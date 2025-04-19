@@ -61,6 +61,47 @@ require __DIR__ . '/../supabase_connect.php';
         text-align: center;
     }
 
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 20px;
+    }
+
+    th {
+        background-color: #1abc9c;
+        color: white;
+        text-align: left;
+        padding: 12px 15px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    td {
+        padding: 10px 15px;
+        border-bottom: 1px solid #ddd;
+        font-size: 14px;
+    }
+
+    tr:hover {
+        background-color: #f5f5f5;
+    }
+
+    input,
+    select {
+        width: 100%;
+        padding: 6px;
+        margin-top: 4px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+
+
     form {
         max-width: 600px;
         min-width: 600px;

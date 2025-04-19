@@ -1,6 +1,7 @@
 <!-- Fil: Backend/Medlem/member_soknad.php -->
 <!DOCTYPE html>
 <html lang="no">
+
 <head>
     <meta charset="UTF-8">
     <title>Send inn søknad om medlemskap</title>
@@ -47,55 +48,54 @@
     }
 
     .content {
-        margin-left: 270px;
-        width: calc(100% - 270px);
-        padding: 20px;
+        width: 100%;
+        height: 100vh;
         display: flex;
         justify-content: center;
         align-items: center;
-        min-height: 100vh;
         flex-direction: column;
-        text-align: center;
+        padding: 20px;
     }
+
 
     form {
+        width: 100%;
         max-width: 600px;
-        min-width: 600px;
         background: white;
-        padding: 20px;
+        padding: 30px;
         border-radius: 10px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     }
 
-	#message {
-  display: none;
-  background: #f1f1f1;
-  color: #000;
-  padding: 15px;
-  margin-top: 10px;
-  border-radius: 5px;
-}
+    #message {
+        display: none;
+        background: #f1f1f1;
+        color: #000;
+        padding: 15px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
 
-#message p {
-  margin: 0;
-  font-size: 0.9em;
-}
+    #message p {
+        margin: 0;
+        font-size: 0.9em;
+    }
 
-.valid {
-  color: green;
-}
+    .valid {
+        color: green;
+    }
 
-.valid:before {
-  content: "✔ ";
-}
+    .valid:before {
+        content: "✔ ";
+    }
 
-.invalid {
-  color: red;
-}
+    .invalid {
+        color: red;
+    }
 
-.invalid:before {
-  content: "✖ ";
-}
+    .invalid:before {
+        content: "✖ ";
+    }
 
     form label {
         font-weight: bold;
@@ -145,94 +145,95 @@
     }
     </style>
 </head>
+
 <body>
-    <h2>Søknad om medlemskap</h2> 
-    <form id="medlemForm" action="process_soknad.php" method="POST">
+    <div class="content">
+        <h2>Søknad om medlemskap</h2>
+        <form id="medlemForm" action="process_soknad.php" method="POST">
 
-        <label for="medlemskapstype">Medlemskapstype:</label>
-        <select name="medlemskapstype" required>
-            <option value="">Velg medlemskapstype</option>
-            <option value="Friidrett">Friidrett</option>
-            <option value="Bootcamp">Bootcamp</option>
-            <option value="Kombinasjon">Kombinasjon</option>
-        </select>
+            <label for="medlemskapstype">Medlemskapstype:</label>
+            <select name="medlemskapstype" required>
+                <option value="">Velg medlemskapstype</option>
+                <option value="Friidrett">Friidrett</option>
+                <option value="Bootcamp">Bootcamp</option>
+                <option value="Kombinasjon">Kombinasjon</option>
+            </select>
 
-<label for="navn">Navn:</label>
-<input type="text" name="navn"
-       pattern="^[A-Za-zÆØÅæøå\s\-]+$"
-       title="Navn kan ikke inneholde tall eller spesialtegn"
-       required>
-
-
-        <label for="epost">E-post:</label>
-        <input type="email" name="epost" required>
-
-<label for="telefon">Telefon:</label>
-<input type="tel" name="telefon" pattern="[49][0-9]{7}" title="8 sifre som starter med 4 eller 9" required>
+            <label for="navn">Navn:</label>
+            <input type="text" name="navn" pattern="^[A-Za-zÆØÅæøå\s\-]+$"
+                title="Navn kan ikke inneholde tall eller spesialtegn" required>
 
 
-<label for="passord">Passord:</label>
-<input type="password" name="passord" id="passord" 
-       pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}" 
-       title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn." 
-       required>
-<div id="message">
-  <p id="letter" class="invalid">Minst én <b>liten bokstav</b></p>
-  <p id="capital" class="invalid">Minst én <b>stor bokstav</b></p>
-  <p id="number" class="invalid">Minst ett <b>tall</b></p>
-  <p id="special" class="invalid">Minst ett <b>spesialtegn</b></p>
-  <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
-</div>
+            <label for="epost">E-post:</label>
+            <input type="email" name="epost" required>
 
-        <label for="fodselsdato">Fødselsdato:</label>
-        <input type="date" name="fodselsdato" id="fodselsdato" required>
-        <div id="fodselsdatoError" class="error"></div>
+            <label for="telefon">Telefon:</label>
+            <input type="tel" name="telefon" pattern="[49][0-9]{7}" title="8 sifre som starter med 4 eller 9" required>
 
-        <br><br>
-        <button type="submit" name="action" value="add">Send søknad</button>
-    </form>
 
-    <br>
-    <a href="bekreftelse.php"><button>Tilbake</button></a>
-	
-		<script>
-const password = document.getElementById("passord");
-const message = document.getElementById("message");
-const letter = document.getElementById("letter");
-const capital = document.getElementById("capital");
-const number = document.getElementById("number");
-const special = document.getElementById("special");
-const length = document.getElementById("length");
+            <label for="passord">Passord:</label>
+            <input type="password" name="passord" id="passord" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
+                title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn."
+                required>
+            <div id="message">
+                <p id="letter" class="invalid">Minst én <b>liten bokstav</b></p>
+                <p id="capital" class="invalid">Minst én <b>stor bokstav</b></p>
+                <p id="number" class="invalid">Minst ett <b>tall</b></p>
+                <p id="special" class="invalid">Minst ett <b>spesialtegn</b></p>
+                <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
+            </div>
 
-password.onfocus = () => {
-  message.style.display = "block";
-}
+            <label for="fodselsdato">Fødselsdato:</label>
+            <input type="date" name="fodselsdato" id="fodselsdato" required>
+            <div id="fodselsdatoError" class="error"></div>
 
-password.onblur = () => {
-  message.style.display = "none";
-}
+            <br><br>
+            <button type="submit" name="action" value="add">Send søknad</button>
+        </form>
 
-password.onkeyup = () => {
-  // Lowercase
-  const lowerCase = /[a-z]/;
-  letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
+        <br>
+        <a href="bekreftelse.php"><button>Tilbake</button></a>
 
-  // Uppercase
-  const upperCase = /[A-Z]/;
-  capital.className = upperCase.test(password.value) ? "valid" : "invalid";
+        <script>
+        const password = document.getElementById("passord");
+        const message = document.getElementById("message");
+        const letter = document.getElementById("letter");
+        const capital = document.getElementById("capital");
+        const number = document.getElementById("number");
+        const special = document.getElementById("special");
+        const length = document.getElementById("length");
 
-  // Numbers
-  const numbers = /[0-9]/;
-  number.className = numbers.test(password.value) ? "valid" : "invalid";
+        password.onfocus = () => {
+            message.style.display = "block";
+        }
 
-  // Special characters
-  const specialChar = /[\W_]/;
-  special.className = specialChar.test(password.value) ? "valid" : "invalid";
+        password.onblur = () => {
+            message.style.display = "none";
+        }
 
-  // Length
-  length.className = password.value.length >= 8 ? "valid" : "invalid";
-}
-</script>
+        password.onkeyup = () => {
+            // Lowercase
+            const lowerCase = /[a-z]/;
+            letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
+
+            // Uppercase
+            const upperCase = /[A-Z]/;
+            capital.className = upperCase.test(password.value) ? "valid" : "invalid";
+
+            // Numbers
+            const numbers = /[0-9]/;
+            number.className = numbers.test(password.value) ? "valid" : "invalid";
+
+            // Special characters
+            const specialChar = /[\W_]/;
+            special.className = specialChar.test(password.value) ? "valid" : "invalid";
+
+            // Length
+            length.className = password.value.length >= 8 ? "valid" : "invalid";
+        }
+        </script>
+    </div>
 
 </body>
+
 </html>
