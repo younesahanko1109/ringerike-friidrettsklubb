@@ -129,7 +129,7 @@ if (!isset($_SESSION['admin_id'])) {
         <a href="add_bootcamp_result.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
         <a href="add_payment.php"><i class="fas fa-credit-card me-2"></i>Legg til Betaling</a>
         <a href="add_trener.php"><i class="fas fa-user-tie me-2"></i>Legg til Trener</a>
-		<a href="Nyheter/add_nyhet.php"><i class="fas fa-newspaper me-2"></i>Legg til Nyhet</a>
+		<a href="Nyheter/add_nyheter.php"><i class="fas fa-newspaper me-2"></i>Legg til Nyhet</a>
         <a href="add_admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
         <a href="manage_nyheter.php" class="fas fa-newspaper me-2">📰 Administrer Nyheter</a>
 
@@ -218,7 +218,7 @@ if (!isset($_SESSION['admin_id'])) {
             </div>
 
 <div class="col-md-4">
-    <a href="Nyheter/add_nyhet.php" class="text-decoration-none text-dark">
+    <a href="Nyheter/add_nyheter.php" class="text-decoration-none text-dark">
         <div class="card-tile">
             <i class="fas fa-newspaper"></i>
             <h5>Legg til Nyhet</h5>
