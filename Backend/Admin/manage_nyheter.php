@@ -1,3 +1,16 @@
+<h1>Administrer Nyheter</h1>
+
+<form id="nyhetForm">
+    <input type="text" id="title" placeholder="Tittel" required><br><br>
+    <textarea id="content" placeholder="Innhold" required></textarea><br><br>
+    <input type="text" id="image_url" placeholder="Bilde-URL"><br><br>
+    <button type="submit">Legg til nyhet</button>
+</form>
+
+<h2>Eksisterende nyheter</h2>
+<div id="nyheter"></div> <!-- 🛑 Denne er viktig!! -->
+
+
 <script>
 let nyheter = [];
 
