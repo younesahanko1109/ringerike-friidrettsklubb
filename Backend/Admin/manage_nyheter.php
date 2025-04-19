@@ -4,7 +4,7 @@ let nyheter = [];
 // Hent eksisterende nyheter
 async function hentNyheter() {
     try {
-        const response = await fetch('../../Frontend/hent_nyheter.php');
+        const response = await fetch('hent_nyheter.php');
 
 
         if (!response.ok) {
@@ -66,7 +66,7 @@ async function leggTilNyhet(e) {
 // Lagrer nyheter til server
 async function lagreNyheter() {
     try {
-        await fetch('../../Frontend/lagre_nyheter.php', {
+        await fetch('lagre_nyheter.php', {
             method: 'POST',
             body: JSON.stringify(nyheter),
             headers: {
