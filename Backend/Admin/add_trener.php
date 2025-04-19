@@ -198,10 +198,6 @@
   <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
 </div>
 
-<label for="bilde">Bilde:</label>
-<input type="file" name="bilde" accept="image/*">
-
-
 			
 						<div class="text-center mt-4 d-flex justify-content-center gap-3">
     <button type="submit" name="action" value="add" class="btn btn-primary">
