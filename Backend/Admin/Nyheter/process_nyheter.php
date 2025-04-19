@@ -2,6 +2,11 @@
 session_start();
 require __DIR__ . '/../../supabase_connect.php';
 
+if (!isset($_SESSION['admin_id'])) {
+    $_SESSION['error'] = "Du må være logget inn som administrator for å bruke denne funksjonen.";
+    header("Location: ../../Admin/login.php");
+    exit();
+}
 
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
