@@ -1,5 +1,5 @@
 <?php
-session_start();
+session_start(); // Start session for å kunne sende feilmeldinger via $_SESSION
 require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -16,7 +16,39 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
     $supabaseKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
 
-    // Last opp bilde om det er sendt med
+    // Hent eksisterende bilde
+    $eksisterende_bilde = null;
+    if ($trener_id) {
+        $stmt = $pdo->prepare("SELECT bildet_trener FROM Trenere WHERE trener_id = :trener_id");
+        $stmt->execute([':trener_id' => $trener_id]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        $eksisterende_bilde = $result['bildet_trener'] ?? null;
+    }
+
+    // Hvis handlingen er å slette kun bildet
+    if ($action === "delete_image" && $trener_id && $eksisterende_bilde) {
+        $path = parse_url($eksisterende_bilde, PHP_URL_PATH);
+        $object_key = ltrim(str_replace("/storage/v1/object/public/", "", $path), "/");
+
+        $ch = curl_init("$supabaseUrl/storage/v1/object/$object_key");
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            "Authorization: Bearer $supabaseKey",
+            "apikey: $supabaseKey"
+        ]);
+        curl_exec($ch);
+        curl_close($ch);
+
+        // Nullstill bildet i databasen
+        $stmt = $pdo->prepare("UPDATE Trenere SET bildet_trener = NULL WHERE trener_id = :trener_id");
+        $stmt->execute([':trener_id' => $trener_id]);
+
+        header("Location: manage_trenere.php");
+        exit();
+    }
+
+    // Last opp nytt bilde hvis finnes
     if (isset($_FILES['bilde']) && $_FILES['bilde']['error'] === UPLOAD_ERR_OK) {
         $tmp_name = $_FILES['bilde']['tmp_name'];
         $original_name = basename($_FILES['bilde']['name']);
@@ -44,7 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         curl_close($ch);
 
         if ($response === false || $status === 0) {
-            $_SESSION['error'] = "cURL-feil ved bildeopplasting: $error (status: $status)";
+            $_SESSION['error'] = "cURL-feil: $error (status: $status)";
             header("Location: manage_trenere.php");
             exit();
         }
@@ -52,7 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($status === 200 || $status === 201) {
             $bildet_trener = "$supabaseUrl/storage/v1/object/public/trenerbilder/$new_name";
         } else {
-            $_SESSION['error'] = "Bildeopplasting feilet. Statuskode $status. Respons: $response";
+            $_SESSION['error'] = "Opplasting feilet. Supabase svarte med statuskode $status og følgende: $response";
             header("Location: manage_trenere.php");
             exit();
         }
@@ -60,6 +92,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     try {
         if ($action == "add") {
+            // Opprett Supabase Auth-bruker
             $authData = [
                 "email" => $epost,
                 "password" => $passord
@@ -67,8 +100,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $headers = [
                 "Content-Type: application/json",
-                "apikey: $supabaseKey",
-                "Authorization: Bearer $supabaseKey"
+                "apikey: " . getenv('SUPABASE_ANON_KEY'),
+                "Authorization: Bearer " . getenv('SUPABASE_ANON_KEY')
             ];
 
             $ch = curl_init("$supabaseUrl/auth/v1/signup");
@@ -76,15 +109,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($authData));
-
             $response = curl_exec($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            $curlError = curl_error($ch);
+            $responseData = json_decode($response, true);
             curl_close($ch);
 
-            $responseData = json_decode($response, true);
-
-            if ($curlError || !$responseData || $httpCode !== 200 || !isset($responseData['id'])) {
+            if ($httpCode !== 200 || !isset($responseData['id'])) {
                 $_SESSION['error'] = "Feil ved oppretting av Supabase-bruker. HTTP-kode: $httpCode\nRespons: " . print_r($responseData, true);
                 header("Location: manage_trenere.php");
                 exit();
@@ -107,36 +137,45 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             ]);
 
         } elseif ($action == "update" && $trener_id) {
+            $sql = "UPDATE Trenere SET navn = :navn, epost = :epost, telefon = :telefon, spesialitet = :spesialitet, erfaring = :erfaring, passord = :passord";
+            $params = [
+                ':navn' => $navn,
+                ':epost' => $epost,
+                ':telefon' => $telefon,
+                ':spesialitet' => $spesialitet,
+                ':erfaring' => $erfaring,
+                ':passord' => $passord,
+                ':trener_id' => $trener_id
+            ];
+
             if ($bildet_trener) {
-                $sql = "UPDATE Trenere SET navn = :navn, epost = :epost, telefon = :telefon, spesialitet = :spesialitet, erfaring = :erfaring, passord = :passord, bildet_trener = :bildet_trener WHERE trener_id = :trener_id";
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute([
-                    ':navn' => $navn,
-                    ':epost' => $epost,
-                    ':telefon' => $telefon,
-                    ':spesialitet' => $spesialitet,
-                    ':erfaring' => $erfaring,
-                    ':passord' => $passord,
-                    ':bildet_trener' => $bildet_trener,
-                    ':trener_id' => $trener_id
-                ]);
-            } else {
-                $sql = "UPDATE Trenere SET navn = :navn, epost = :epost, telefon = :telefon, spesialitet = :spesialitet, erfaring = :erfaring, passord = :passord WHERE trener_id = :trener_id";
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute([
-                    ':navn' => $navn,
-                    ':epost' => $epost,
-                    ':telefon' => $telefon,
-                    ':spesialitet' => $spesialitet,
-                    ':erfaring' => $erfaring,
-                    ':passord' => $passord,
-                    ':trener_id' => $trener_id
-                ]);
+                $sql .= ", bildet_trener = :bildet_trener";
+                $params[':bildet_trener'] = $bildet_trener;
             }
 
+            $sql .= " WHERE trener_id = :trener_id";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute($params);
+
         } elseif ($action == "delete" && $trener_id) {
-            $get_sql = "SELECT auth_user_id FROM Trenere WHERE trener_id = :trener_id";
-            $get_stmt = $pdo->prepare($get_sql);
+            // Slett bilde først hvis det finnes
+            if ($eksisterende_bilde) {
+                $path = parse_url($eksisterende_bilde, PHP_URL_PATH);
+                $object_key = ltrim(str_replace("/storage/v1/object/public/", "", $path), "/");
+
+                $ch = curl_init("$supabaseUrl/storage/v1/object/$object_key");
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
+                curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                    "Authorization: Bearer $supabaseKey",
+                    "apikey: $supabaseKey"
+                ]);
+                curl_exec($ch);
+                curl_close($ch);
+            }
+
+            $get_stmt = $pdo->prepare("SELECT auth_user_id FROM Trenere WHERE trener_id = :trener_id");
             $get_stmt->execute([':trener_id' => $trener_id]);
             $auth_user = $get_stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -147,7 +186,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     "apikey: $supabaseKey",
                     "Authorization: Bearer $supabaseKey"
                 ];
-
                 $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
                 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
                 curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
@@ -156,14 +194,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 curl_close($ch);
             }
 
-            $sql = "DELETE FROM Trenere WHERE trener_id = :trener_id";
-            $stmt = $pdo->prepare($sql);
+            $stmt = $pdo->prepare("DELETE FROM Trenere WHERE trener_id = :trener_id");
             $stmt->execute([':trener_id' => $trener_id]);
         }
 
         header("Location: manage_trenere.php");
         exit();
-
     } catch (Exception $e) {
         $_SESSION['error'] = "En feil oppstod: " . $e->getMessage();
         header("Location: manage_trenere.php");
