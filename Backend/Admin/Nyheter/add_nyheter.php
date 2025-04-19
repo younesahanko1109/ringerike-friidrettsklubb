@@ -13,7 +13,8 @@ if (!isset($_SESSION['admin_id'])) {
 </head>
 <body>
     <h2>Nyhetsopprettelse</h2>
-    <form action="../Backend_process/process_nyheter.php" method="POST" enctype="multipart/form-data">
+    <form action="process_nyheter.php" method="POST" enctype="multipart/form-data">
+
         <label for="tittel">Tittel:</label><br>
         <input type="text" name="tittel" required><br><br>
 
