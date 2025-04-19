@@ -7,8 +7,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nyhet_id = $_POST['nyhet_id'] ?? null;
     $tittel = $_POST['tittel'] ?? null;
     $innhold = $_POST['innhold'] ?? null;
-    $admin_id = $_SESSION['admin_id'] ?? null; // Brukes hvis det er satt
+    $admin_id = $_SESSION['admin_id'] ?? null;
     $bilde_url = null;
+
     $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
     $supabaseKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
 
@@ -23,7 +24,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
-            "Authorization: Bearer " . $supabaseKey,
+            "Authorization: Bearer $supabaseKey",
+            "apikey: $supabaseKey",
             "Content-Type: application/octet-stream"
         ]);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $file_data);
@@ -34,6 +36,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         if ($status === 200 || $status === 201) {
             $bilde_url = "$supabaseUrl/storage/v1/object/public/nyheterbilder/$new_name";
+        } else {
+            $_SESSION['error'] = "Kunne ikke laste opp bilde. Statuskode: $status";
+            header("Location: manage_nyheter.php");
+            exit();
         }
     }
 
