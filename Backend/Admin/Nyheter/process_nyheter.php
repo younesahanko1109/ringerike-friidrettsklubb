@@ -30,17 +30,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ]);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $file_data);
 
-        $response = curl_exec($ch);
-        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
+$response = curl_exec($ch);
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$error = curl_error($ch);
+curl_close($ch);
 
-        if ($status === 200 || $status === 201) {
-            $bilde_url = "$supabaseUrl/storage/v1/object/public/nyheterbilder/$new_name";
-        } else {
-            $_SESSION['error'] = "Kunne ikke laste opp bilde. Statuskode: $status";
-            header("Location: manage_nyheter.php");
-            exit();
-        }
+if ($response === false || $status === 0) {
+    $_SESSION['error'] = "cURL-feil: $error (status: $status)";
+    header("Location: manage_nyheter.php");
+    exit();
+}
+
+if ($status === 200 || $status === 201) {
+    $bilde_url = "$supabaseUrl/storage/v1/object/public/nyheterbilder/$new_name";
+} else {
+    $_SESSION['error'] = "Opplasting feilet. Supabase svarte med statuskode $status og følgende: $response";
+    header("Location: manage_nyheter.php");
+    exit();
+}
+
     }
 
     try {
