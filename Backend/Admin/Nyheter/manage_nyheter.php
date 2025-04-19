@@ -1,64 +1,57 @@
 <?php
 session_start();
-require '../../supabase_connect.php';
-
-if (!isset($_SESSION['admin_id'])) {
-    header("Location: ../login.php");
-    exit();
-}
-
-// Hent alle nyheter
-$response = $supabase->from('Nyheter')->select('*')->order('opprettet_dato', 'desc')->execute();
-
-if ($response->error) {
-    die("Feil ved henting av nyheter: " . $response->error->message);
-}
-
-$nyheter = $response->data;
 ?>
-
 <!DOCTYPE html>
-<html>
+<html lang="no">
 <head>
+    <meta charset="UTF-8">
     <title>Administrer Nyheter</title>
-    <link rel="stylesheet" href="../../Frontend/style.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <h2>Administrer Nyheter</h2>
-        <a href="add_nyhet.php" class="btn btn-success">+ Legg til nyhet</a><br><br>
+    <h2>Administrer Nyheter</h2>
 
-        <table border="1" cellpadding="10">
-            <thead>
-                <tr>
-                    <th>Tittel</th>
-                    <th>Innhold</th>
-                    <th>Bilde</th>
-                    <th>Dato</th>
-                    <th>Handlinger</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($nyheter as $nyhet): ?>
-                    <tr>
-                        <td><?= htmlspecialchars($nyhet['tittel']) ?></td>
-                        <td><?= substr(htmlspecialchars($nyhet['innhold']), 0, 100) . '...' ?></td>
-                        <td>
-                            <?php if ($nyhet['bilde_url']): ?>
-                                <img src="../../<?= htmlspecialchars($nyhet['bilde_url']) ?>" width="100">
-                            <?php else: ?>
-                                Ingen
-                            <?php endif; ?>
-                        </td>
-                        <td><?= date('d.m.Y H:i', strtotime($nyhet['opprettet_dato'])) ?></td>
-                        <td>
-                            <a href="edit_nyhet.php?nyhet_id=<?= $nyhet['nyhet_id'] ?>" class="btn btn-primary">Endre</a>
-                            <a href="delete_nyhet.php?nyhet_id=<?= $nyhet['nyhet_id'] ?>" class="btn btn-danger" onclick="return confirm('Er du sikker på at du vil slette denne nyheten?')">Slett</a>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
+    <?php
+    if (isset($_SESSION['error'])) {
+        echo "<p style='color:red; font-weight:bold;'>" . htmlspecialchars($_SESSION['error']) . "</p>";
+        unset($_SESSION['error']);
+    }
+
+    require __DIR__ . '/../../supabase_connect.php';
+
+    $sql = "SELECT * FROM Nyheter ORDER BY opprettet_dato DESC";
+    $stmt = $pdo->query($sql);
+    ?>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Tittel</th>
+            <th>Innhold</th>
+            <th>Opprettet dato</th>
+            <th>Handling</th>
+        </tr>
+
+        <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
+            <tr>
+                <form action="process_nyhet.php" method="POST">
+                    <td><?= $row['nyhet_id'] ?></td>
+                    <td><input type="text" name="tittel" value="<?= htmlspecialchars($row['tittel']) ?>" required></td>
+                    <td><textarea name="innhold" rows="3" required><?= htmlspecialchars($row['innhold']) ?></textarea></td>
+                    <td><?= date('d.m.Y H:i', strtotime($row['opprettet_dato'])) ?></td>
+                    <td>
+                        <input type="hidden" name="nyhet_id" value="<?= $row['nyhet_id'] ?>">
+                        <button type="submit" name="action" value="update">Oppdater</button>
+                        <button type="submit" name="action" value="delete" onclick="return confirm('Er du sikker på at du vil slette denne nyheten?')">Slett</button>
+                    </td>
+                </form>
+            </tr>
+        <?php endwhile; ?>
+    </table>
+
+    <br>
+    <a href="add_nyhet.php"><button>Legg til ny nyhet</button></a>
+    <br><br>
+    <a href="../start_side.php"><button>Tilbake til forsiden</button></a>
 </body>
 </html>

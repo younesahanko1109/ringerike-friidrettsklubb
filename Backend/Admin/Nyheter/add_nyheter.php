@@ -1,30 +1,30 @@
-<?php
-session_start();
-if (!isset($_SESSION['admin_id'])) {
-    header("Location: ../login.php");
-    exit();
-}
-?>
 
 <!DOCTYPE html>
-<html>
+<html lang="no">
 <head>
-    <title>Legg til nyhet</title>
+    <meta charset="UTF-8">
+    <title>Legg til Nyhet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
 </head>
 <body>
-    <h2>Nyhetsopprettelse</h2>
-    <form action="process_nyheter.php" method="POST" enctype="multipart/form-data">
+<div class="container mt-5">
+    <h2>Legg til Nyhet</h2>
+    <form action="process_nyhet.php" method="POST">
+        <input type="hidden" name="action" value="add">
 
-        <label for="tittel">Tittel:</label><br>
-        <input type="text" name="tittel" required><br><br>
+        <div class="mb-3">
+            <label for="tittel" class="form-label">Tittel:</label>
+            <input type="text" name="tittel" id="tittel" class="form-control" required>
+        </div>
 
-        <label for="innhold">Innhold:</label><br>
-        <textarea name="innhold" rows="6" cols="40" required></textarea><br><br>
+        <div class="mb-3">
+            <label for="innhold" class="form-label">Innhold:</label>
+            <textarea name="innhold" id="innhold" rows="6" class="form-control" required></textarea>
+        </div>
 
-        <label for="bilde">Bilde (valgfritt):</label><br>
-        <input type="file" name="bilde"><br><br>
-
-        <input type="submit" value="Publiser nyhet">
+        <button type="submit" class="btn btn-success">Publiser Nyhet</button>
+        <a href="manage_nyheter.php" class="btn btn-secondary">Administrer Nyheter</a>
     </form>
+</div>
 </body>
 </html>
