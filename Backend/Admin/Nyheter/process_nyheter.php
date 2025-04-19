@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $bilde_url = null;
 
     $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-    $supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV6YWVxanViYnJneWVueHBqc2l0Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTczNjk0MDYwNiwiZXhwIjoyMDUyNTE2NjA2fQ.5qImtEmcsL6PLX4R6yYmvcsP-Me1A2tqBHe2un0saYk";
+$supabaseKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
 
     // Hent eksisterende bilde_url
     $eksisterende_bilde_url = null;
