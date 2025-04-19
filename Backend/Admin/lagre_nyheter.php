@@ -1,4 +1,7 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 // Tar inn JSON-data via POST
 $data = file_get_contents('php://input');
 

@@ -79,17 +79,21 @@ async function leggTilNyhet(e) {
 // Lagrer nyheter til server
 async function lagreNyheter() {
     try {
-        await fetch('lagre_nyheter.php', {
+        const response = await fetch('lagre_nyheter.php', {
             method: 'POST',
             body: JSON.stringify(nyheter),
             headers: {
                 'Content-Type': 'application/json'
             }
         });
+
+        const result = await response.json(); // 👈 les JSON-svaret fra serveren
+        console.log('Svar fra server:', result); // 👈 vis svaret i Console
     } catch (error) {
         console.error('Feil ved lagring av nyheter:', error);
     }
 }
+
 
 // Slett nyhet
 async function slettNyhet(index) {
