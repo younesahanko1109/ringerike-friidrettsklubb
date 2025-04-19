@@ -2,18 +2,12 @@
 session_start();
 require __DIR__ . '/../../supabase_connect.php';
 
-if (!isset($_SESSION['admin_id'])) {
-    $_SESSION['error'] = "Du må være logget inn som administrator for å bruke denne funksjonen.";
-    header("Location: ../../Admin/login.php");
-    exit();
-}
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $action = $_POST['action'];
     $nyhet_id = $_POST['nyhet_id'] ?? null;
     $tittel = $_POST['tittel'] ?? null;
     $innhold = $_POST['innhold'] ?? null;
-    $admin_id = $_SESSION['admin_id'];
+    $admin_id = $_SESSION['admin_id'] ?? null;
     $bilde_url = null;
     $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
     $supabaseKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
@@ -25,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $new_name = uniqid() . '_' . $original_name;
         $file_data = file_get_contents($tmp_name);
 
-        $ch = curl_init("https://uzaeqjubbrgyenxpjsit.supabase.co.supabase.co/storage/v1/object/nyheterbilder/$new_name");
+        $ch = curl_init("$supabaseUrl/storage/v1/object/nyheterbilder/$new_name");
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
@@ -39,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         curl_close($ch);
 
         if ($status === 200 || $status === 201) {
-            $bilde_url = "https://uzaeqjubbrgyenxpjsit.supabase.co.supabase.co/storage/v1/object/public/nyheterbilder/$new_name";
+            $bilde_url = "$supabaseUrl/storage/v1/object/public/nyheterbilder/$new_name";
         }
     }
 
