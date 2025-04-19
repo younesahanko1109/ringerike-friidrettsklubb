@@ -4,7 +4,8 @@ let nyheter = [];
 // Hent eksisterende nyheter
 async function hentNyheter() {
     try {
-        const response = await fetch('../../Frontend/nyheter.json');
+        const response = await fetch('../../Frontend/hent_nyheter.php');
+
 
         if (!response.ok) {
             throw new Error('Fant ikke nyheter.json');
