@@ -279,7 +279,7 @@
                 <li><a href="index.php">Hjem</a></li>
                 <li><a href="Backend/login.php">Logg inn</a></li>
                 <li><a href="Frontend/nyheter.php">Nyheter</a></li>
-                <li><a href="Trenere.html">Trenere</a></li>
+<li><a href="Frontend/trenere.php">Trenere</a></li>
                 <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
             </ul>
         </nav>
