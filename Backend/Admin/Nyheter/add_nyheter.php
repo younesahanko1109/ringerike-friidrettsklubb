@@ -9,7 +9,7 @@
 <body>
 <div class="container mt-5">
     <h2>Legg til Nyhet</h2>
-    <form action="process_nyheter.php" method="POST">
+    <form action="process_nyheter.php" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="action" value="add">
 
         <div class="mb-3">
@@ -20,6 +20,11 @@
         <div class="mb-3">
             <label for="innhold" class="form-label">Innhold:</label>
             <textarea name="innhold" id="innhold" rows="6" class="form-control" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="bilde" class="form-label">Velg bilde:</label>
+            <input type="file" name="bilde" accept="image/*" class="form-control">
         </div>
 
         <button type="submit" class="btn btn-success">Publiser Nyhet</button>

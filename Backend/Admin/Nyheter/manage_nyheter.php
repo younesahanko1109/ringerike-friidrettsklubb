@@ -28,6 +28,7 @@ session_start();
             <th>ID</th>
             <th>Tittel</th>
             <th>Innhold</th>
+            <th>Bilde</th>
             <th>Opprettet dato</th>
             <th>Handling</th>
         </tr>
@@ -38,6 +39,13 @@ session_start();
                     <td><?= $row['nyhet_id'] ?></td>
                     <td><input type="text" name="tittel" value="<?= htmlspecialchars($row['tittel']) ?>" required></td>
                     <td><textarea name="innhold" rows="3" required><?= htmlspecialchars($row['innhold']) ?></textarea></td>
+                    <td>
+                        <?php if (!empty($row['bilde_url'])): ?>
+                            <img src="<?= htmlspecialchars($row['bilde_url']) ?>" width="100">
+                        <?php else: ?>
+                            Ingen bilde
+                        <?php endif; ?>
+                    </td>
                     <td><?= date('d.m.Y H:i', strtotime($row['opprettet_dato'])) ?></td>
                     <td>
                         <input type="hidden" name="nyhet_id" value="<?= $row['nyhet_id'] ?>">
