@@ -132,30 +132,30 @@ require __DIR__ . '/../supabase_connect.php';
         <a href="start_side.php"><i class="fas fa-user-shield me-2"></i>Tilbake til Panel</a>
         <a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
     </div>
-
-    <h2>Medlemsforespørsler (Ventende og Uaktive)</h2>
-    <?php
+    <div class="content">
+        <h2>Medlemsforespørsler (Ventende og Uaktive)</h2>
+        <?php
     if (isset($_SESSION['error'])) {
         echo "<p style='color:red; font-weight:bold;'>" . (htmlspecialchars($_SESSION['error'])) . "</p>";
         unset($_SESSION['error']);
     }
     ?>
-    <table border="1">
-        <tr>
-            <th>ID</th>
-            <th>Medlemskapstype</th>
-            <th>Navn</th>
-            <th>E-post</th>
-            <th>Telefon</th>
-            <th>Passord</th>
-            <th>Fødselsdato</th>
-            <th>Treningsgruppe</th>
-            <th>Registreringsdato</th>
-            <th>Status</th>
-            <th>Handling</th>
-        </tr>
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Medlemskapstype</th>
+                <th>Navn</th>
+                <th>E-post</th>
+                <th>Telefon</th>
+                <th>Passord</th>
+                <th>Fødselsdato</th>
+                <th>Treningsgruppe</th>
+                <th>Registreringsdato</th>
+                <th>Status</th>
+                <th>Handling</th>
+            </tr>
 
-        <?php
+            <?php
         // Hent kun medlemmer med status 'ventende' eller 'uaktiv'
         $sql = "SELECT Medlemmer.*, Treningsgrupper.kull 
                 FROM Medlemmer 
@@ -213,10 +213,11 @@ require __DIR__ . '/../supabase_connect.php';
             </tr>";
         }
         ?>
-    </table>
+        </table>
 
-    <br>
-    <a href="start_side.php"><button>Tilbake til forsiden</button></a>
+        <br>
+        <a href="start_side.php"><button>Tilbake til forsiden</button></a>
+    </div>
 </body>
 
 </html>
