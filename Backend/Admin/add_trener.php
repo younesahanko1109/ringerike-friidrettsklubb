@@ -160,58 +160,56 @@
     </div>
     <div class="content">
         <h2>Legg til ny trener</h2>
-        <form action="process_trener.php" method="POST">
+ <form action="process_trener.php" method="POST" enctype="multipart/form-data">
 
-<label for="navn">Navn:</label>		
-<input type="text" name="navn"
-       pattern="^[A-Za-zÆØÅæøå\s\-]+$"
-       title="Navn kan ikke inneholde tall eller spesialtegn"
-       required>
+    <label for="navn">Navn:</label>		
+    <input type="text" name="navn"
+        pattern="^[A-Za-zÆØÅæøå\s\-]+$"
+        title="Navn kan ikke inneholde tall eller spesialtegn"
+        required>
 
+    <label for="epost">E-post:</label>
+    <input type="email" name="epost" required>
 
-            <label for="epost">E-post:</label>
-            <input type="email" name="epost" required>
+    <label for="telefon">Telefon:</label>
+    <input type="tel" name="telefon" pattern="[49][0-9]{7}" title="8 sifre som starter med 4 eller 9" required>
 
-<label for="telefon">Telefon:</label>
-<input type="tel" name="telefon" pattern="[49][0-9]{7}" title="8 sifre som starter med 4 eller 9" required>
+    <label for="spesialitet">Spesialitet:</label>
+    <input type="text" name="spesialitet"
+        pattern="^[A-Za-zÆØÅæøå\s\-]+$"
+        title="Spesialitet kan kun inneholde bokstaver, mellomrom og bindestrek.">
 
+    <label for="erfaring">Erfaring:</label>
+    <textarea name="erfaring"></textarea>
 
-<label for="spesialitet">Spesialitet:</label>
-<input type="text" name="spesialitet"
-       pattern="^[A-Za-zÆØÅæøå\s\-]+$"
-       title="Spesialitet kan kun inneholde bokstaver, mellomrom og bindestrek.">
+    <label for="passord">Passord:</label>
+    <input type="password" name="passord" id="passord" 
+        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}" 
+        title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn." 
+        required>
 
+    <div id="message">
+        <p id="letter" class="invalid">Minst én <b>liten bokstav</b></p>
+        <p id="capital" class="invalid">Minst én <b>stor bokstav</b></p>
+        <p id="number" class="invalid">Minst ett <b>tall</b></p>
+        <p id="special" class="invalid">Minst ett <b>spesialtegn</b></p>
+        <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
+    </div>
 
-            <label for="erfaring">Erfaring:</label>
-            <textarea name="erfaring"></textarea>
+    <label for="bilde">Bilde:</label>
+    <input type="file" name="bilde" accept="image/*">
 
-<label for="passord">Passord:</label>
-<input type="password" name="passord" id="passord" 
-       pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}" 
-       title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn." 
-       required>
-<div id="message">
-  <p id="letter" class="invalid">Minst én <b>liten bokstav</b></p>
-  <p id="capital" class="invalid">Minst én <b>stor bokstav</b></p>
-  <p id="number" class="invalid">Minst ett <b>tall</b></p>
-  <p id="special" class="invalid">Minst ett <b>spesialtegn</b></p>
-  <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
-</div>
+    <div class="text-center mt-4 d-flex justify-content-center gap-3">
+        <button type="submit" name="action" value="add" class="btn btn-primary">
+            Legg til Trener
+        </button>
+        <button type="button" class="btn btn-primary" onclick="window.location.href='manage_trenere.php'">
+            Administrer Trenere
+        </button>
+    </div>
 
-<label for="bilde">Bilde:</label>
-<input type="file" name="bilde" accept="image/*">
+</form>
 
-
-			
-						<div class="text-center mt-4 d-flex justify-content-center gap-3">
-    <button type="submit" name="action" value="add" class="btn btn-primary">
-        Legg til Trener
-    </button>
-    <button type="button" class="btn btn-primary" onclick="window.location.href='manage_trenere.php'">
-        Administrer Trenere
-    </button>
-</div>
-        </form>
 		
 
     </div>

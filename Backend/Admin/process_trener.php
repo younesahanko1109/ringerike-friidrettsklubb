@@ -15,6 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
     $supabaseKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
+	
 
     // Hent eksisterende bilde
     $eksisterende_bilde = null;
