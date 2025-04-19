@@ -48,24 +48,23 @@
     }
 
     .content {
-        margin-left: 270px;
-        width: calc(100% - 270px);
-        padding: 20px;
+        width: 100%;
+        height: 100vh;
         display: flex;
         justify-content: center;
         align-items: center;
-        min-height: 100vh;
         flex-direction: column;
-        text-align: center;
+        padding: 20px;
     }
 
+
     form {
+        width: 100%;
         max-width: 600px;
-        min-width: 600px;
         background: white;
-        padding: 20px;
+        padding: 30px;
         border-radius: 10px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     }
 
     #message {
