@@ -125,6 +125,7 @@ if (!isset($_SESSION['admin_id'])) {
         <h4>Adminpanel</h4>
         <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til Medlem</a>
         <a href="manage_medlem_soknad.php"><i class="fas fa-user-shield me-2"></i>Se forespørsler for medlemskap</a>
+		<a href="add_arrangement.php"><i class="fas fa-user-shield me-2"></i>Legg til arrangementer</a>
 		<a href="add_member_arrangement.php" class="fas fa-newspaper me-2">Administrer medlemmer i arrangementer</a>
         <a href="add_friidrett_result.php"><i class="fas fa-running me-2"></i>Legg til friidrett Resultat</a>
         <a href="add_bootcamp_result.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
@@ -160,6 +161,14 @@ if (!isset($_SESSION['admin_id'])) {
                     </div>
                 </a>
             </div>
+            <div class="col-md-4">
+                <a href="add_arrangement.php" class="text-decoration-none text-dark">
+                    <div class="card-tile">
+                        <i class="fas fa-running"></i>
+                        <h5>Administrer arrangementer</h5>
+                    </div>
+                </a>
+            </div>	
             <div class="col-md-4">
                 <a href="add_member_arrangement.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
