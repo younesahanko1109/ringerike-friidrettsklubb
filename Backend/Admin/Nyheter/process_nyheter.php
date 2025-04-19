@@ -7,7 +7,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nyhet_id = $_POST['nyhet_id'] ?? null;
     $tittel = $_POST['tittel'] ?? null;
     $innhold = $_POST['innhold'] ?? null;
-    $admin_id = $_SESSION['admin_id'] ?? null;
+    $admin_id = $_SESSION['admin_id'] ?? null; // Brukes hvis det er satt
     $bilde_url = null;
     $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
     $supabaseKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
