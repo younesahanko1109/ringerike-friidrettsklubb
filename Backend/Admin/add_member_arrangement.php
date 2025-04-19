@@ -61,7 +61,9 @@
 
     <!-- Submit -->
     <button type="submit" class="btn btn-primary mt-4">Legg til i Arrangement</button>
-    <a href="manage_arrangement.php" class="btn btn-secondary mt-4">Tilbake</a>
+	    <button type="button" class="btn btn-primary" onclick="window.location.href='manage_member_arrangement.php'">
+        Administrer Resultater
+    </button>
 </form>
 
 <script>

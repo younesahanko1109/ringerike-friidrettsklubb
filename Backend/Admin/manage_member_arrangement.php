@@ -45,7 +45,7 @@ require __DIR__ . '/../supabase_connect.php';
 
         <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
             <tr>
-                <form action="process_medlem_arrangement.php" method="POST">
+                <form action="process_member_arrangement.php" method="POST">
                     <td><?= $row['id'] ?></td>
                     <td>
                         <select name="medlem_id">

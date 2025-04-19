@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             exit();
         }
 
-        // Hvis medlem_id er satt, valider at det finnes
+        // Valider at medlem_id finnes
         if (!empty($medlem_id)) {
             $stmt = $pdo->prepare("SELECT medlem_id FROM medlemmer WHERE medlem_id = :medlem_id");
             $stmt->execute([':medlem_id' => $medlem_id]);
@@ -32,28 +32,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($action === "add") {
             $sql = "INSERT INTO medlem_arrangement (medlem_id, arrangement_id)
                     VALUES (:medlem_id, :arrangement_id)";
+            $params = [
+                ':medlem_id' => $medlem_id,
+                ':arrangement_id' => $arrangement_id
+            ];
         } elseif ($action === "update" && $id) {
             $sql = "UPDATE medlem_arrangement 
                     SET medlem_id = :medlem_id, arrangement_id = :arrangement_id 
                     WHERE id = :id";
+            $params = [
+                ':medlem_id' => $medlem_id,
+                ':arrangement_id' => $arrangement_id,
+                ':id' => $id
+            ];
         } elseif ($action === "delete" && $id) {
-            $stmt = $pdo->prepare("DELETE FROM medlem_arrangement WHERE id = :id");
-            $stmt->execute([':id' => $id]);
-            header("Location: manage_member_arrangement.php");
-            exit();
+            $sql = "DELETE FROM medlem_arrangement WHERE id = :id";
+            $params = [':id' => $id];
         }
 
-        // Kjør insert/update
         if (isset($sql)) {
             $stmt = $pdo->prepare($sql);
-            $params = [
-                ':medlem_id' => !empty($medlem_id) ? $medlem_id : null,
-                ':arrangement_id' => $arrangement_id
-            ];
-            if ($action === "update") {
-                $params[':id'] = $id;
-            }
-
             $stmt->execute($params);
             header("Location: manage_member_arrangement.php");
             exit();
