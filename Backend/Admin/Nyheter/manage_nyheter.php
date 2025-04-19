@@ -35,22 +35,24 @@ session_start();
 
         <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
             <tr>
-                <form action="process_nyheter.php" method="POST">
+                <form action="process_nyheter.php" method="POST" enctype="multipart/form-data">
                     <td><?= $row['nyhet_id'] ?></td>
                     <td><input type="text" name="tittel" value="<?= htmlspecialchars($row['tittel']) ?>" required></td>
                     <td><textarea name="innhold" rows="3" required><?= htmlspecialchars($row['innhold']) ?></textarea></td>
                     <td>
                         <?php if (!empty($row['bilde_url'])): ?>
-                            <img src="<?= htmlspecialchars($row['bilde_url']) ?>" width="100">
+                            <img src="<?= htmlspecialchars($row['bilde_url']) ?>" width="100"><br>
+                            <button type="submit" name="action" value="delete_image" onclick="return confirm('Slette bildet?')">Slett bilde</button><br>
                         <?php else: ?>
-                            Ingen bilde
+                            Ingen bilde<br>
                         <?php endif; ?>
+                        <input type="file" name="bilde">
                     </td>
                     <td><?= date('d.m.Y H:i', strtotime($row['opprettet_dato'])) ?></td>
                     <td>
                         <input type="hidden" name="nyhet_id" value="<?= $row['nyhet_id'] ?>">
                         <button type="submit" name="action" value="update">Oppdater</button>
-                        <button type="submit" name="action" value="delete" onclick="return confirm('Er du sikker på at du vil slette denne nyheten?')">Slett</button>
+                        <button type="submit" name="action" value="delete" onclick="return confirm('Slette denne nyheten?')">Slett</button>
                     </td>
                 </form>
             </tr>
