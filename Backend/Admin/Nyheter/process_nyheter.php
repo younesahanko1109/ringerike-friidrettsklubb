@@ -1,6 +1,7 @@
 <?php
 session_start();
-require '../supabase_connect.php';
+require '../../supabase_connect.php';
+
 
 if (!isset($_SESSION['admin_id'])) {
     die("Du må være logget inn som admin.");
