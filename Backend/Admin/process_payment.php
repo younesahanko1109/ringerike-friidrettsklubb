@@ -13,18 +13,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $kontonummer = $_POST['kontonummer'] ?? null;
 
     try {
-        // 🔍 Hent medlemskapstype fra Medlemmer-tabellen
-        $stmt = $pdo->prepare("SELECT medlemskapstype FROM Medlemmer WHERE medlem_id = :medlem_id");
-        $stmt->execute([':medlem_id' => $medlem_id]);
-        $result = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if (!$result) {
-            $_SESSION['error'] = "Fant ikke medlem med ID $medlem_id.";
-            header("Location: manage_payments.php");
-            exit();
+        // Finn medlemskapstype hvis medlem_id er angitt
+        $medlemskapstype = null;
+        if (!empty($medlem_id)) {
+            $stmt = $pdo->prepare("SELECT medlemskapstype FROM medlemmer WHERE medlem_id = :medlem_id");
+            $stmt->execute([':medlem_id' => $medlem_id]);
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!$result) {
+                $_SESSION['error'] = "Medlem-ID $medlem_id finnes ikke.";
+                header("Location: manage_payments.php");
+                exit();
+            }
+            $medlemskapstype = $result['medlemskapstype'];
         }
-
-        $medlemskapstype = $result['medlemskapstype'];
 
         if ($action === "add") {
             $sql = "INSERT INTO betalinger (medlem_id, medlemskapstype, belop, betalingsfrist, status, kid_nr, kontonummer)
@@ -45,7 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (isset($sql)) {
             $stmt = $pdo->prepare($sql);
             $params = [
-                ':medlem_id' => $medlem_id,
+                ':medlem_id' => !empty($medlem_id) ? $medlem_id : null,
                 ':medlemskapstype' => $medlemskapstype,
                 ':belop' => $belop,
                 ':betalingsfrist' => $betalingsfrist,
@@ -57,13 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $params[':betaling_id'] = $betaling_id;
             }
 
-            if (!$stmt->execute($params)) {
-                $_SESSION['error'] = "Databaseforespørselen feilet.";
-                header("Location: manage_payments.php");
-                exit();
-            }
-
-            // Alt gikk bra – redirect uten feilmelding
+            $stmt->execute($params);
             header("Location: manage_payments.php");
             exit();
         }
