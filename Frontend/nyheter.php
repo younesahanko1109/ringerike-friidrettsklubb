@@ -1,25 +1,94 @@
-<h1>Nyheter</h1>
-<div id="nyheter"></div>
+<?php
+require __DIR__ . '/supabase_connect.php';
 
-<script>
-async function hentNyheter() {
-    const response = await fetch('nyheter.json');
-    const nyheter = await response.json();
+$stmt = $pdo->query("SELECT * FROM nyheter ORDER BY opprettet_dato DESC");
+$nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Nyheter - Ringerike FIK</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 20px;
+        }
 
-    let output = "";
-    nyheter.forEach(nyhet => {
-        output += `
-            <div style="border:1px solid #ccc; padding:10px; margin-bottom:15px;">
-                <h2>${nyhet.title}</h2>
-                <p><small>Publisert: ${new Date(nyhet.created_at).toLocaleDateString()}</small></p>
-                ${nyhet.image_url ? `<img src="${nyhet.image_url}" alt="Nyhetsbilde" style="max-width:100%; height:auto;"><br><br>` : ""}
-                <p>${nyhet.content.replace(/\n/g, '<br>')}</p>
-            </div>
-        `;
-    });
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
 
-    document.getElementById("nyheter").innerHTML = output;
-}
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
 
-hentNyheter();
-</script>
+        .nyheter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .nyhet-kort {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nyhet-bilde {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .nyhet-innhold {
+            padding: 20px;
+        }
+
+        .nyhet-innhold h2 {
+            margin-top: 0;
+        }
+
+        .nyhet-innhold .dato {
+            color: gray;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .nyhet-kort {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Nyheter</h1>
+        <div class="nyheter-grid">
+            <?php foreach ($nyheter as $nyhet): ?>
+                <div class="nyhet-kort">
+                    <?php if (!empty($nyhet['bilde_url'])): ?>
+                        <img class="nyhet-bilde" src="<?= htmlspecialchars($nyhet['bilde_url']) ?>" alt="Nyhetsbilde">
+                    <?php endif; ?>
+                    <div class="nyhet-innhold">
+                        <h2><?= htmlspecialchars($nyhet['tittel']) ?></h2>
+                        <div class="dato">Publisert: <?= date('d.m.Y H:i', strtotime($nyhet['opprettet_dato'])) ?></div>
+                        <p><?= nl2br(htmlspecialchars($nyhet['innhold'])) ?></p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</body>
+</html>

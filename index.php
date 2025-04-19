@@ -291,7 +291,7 @@
         <div class="buttons">
             <a href="Backend/Medlem/member_soknad.php">Bli medlem</a>
             <a href="Backend/login.php">Logg inn</a>
-            <a href="#">Arrangement</a>
+            <a href="Frontend/arrangement.php">Arrangementer</a></li>
         </div>
 
         <p class="tilbud_hos_oss">Tilbud hos oss</p>

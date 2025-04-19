@@ -15,7 +15,7 @@ try {
     // Sett PDO-attributter for feilhåndtering
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    echo "Tilkobling vellykket!";
+
 } catch (PDOException $e) {
     echo "Tilkobling feilet: " . $e->getMessage();
 }
