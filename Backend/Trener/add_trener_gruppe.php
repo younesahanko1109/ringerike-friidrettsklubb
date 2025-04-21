@@ -8,7 +8,7 @@
 <body>
     <h2>Legg til trener i treningsgruppe</h2> 
 
-    <form action="../Admin/process_trener_gruppe.php" method="POST">
+    <form action="process_trener_gruppe.php" method="POST">
         <label for="trener_id">Velg trener:</label>
         <select name="trener_id" required>
             <option value="">Velg trener</option>

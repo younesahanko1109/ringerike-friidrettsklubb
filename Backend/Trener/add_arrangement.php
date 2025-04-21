@@ -128,7 +128,7 @@
     <div class="content">
         <h2>Legg til nytt arrangement</h2>
 
-        <form action="../Admin/process_arrangement.php" method="POST">
+        <form action="process_arrangement.php" method="POST">
             <input type="hidden" name="action" value="add">
 <label for="trener_id">Trener:</label>
 <select name="trener_id" id="trener_id" required>

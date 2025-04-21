@@ -127,7 +127,7 @@
     <div class="content">
         <h2>Legg til nytt friidrettsresultat</h2>
 
-        <form action="../Admin/process_friidrett_result.php" method="POST">
+        <form action="process_friidrett_result.php" method="POST">
             <input type="hidden" name="action" value="add">
 
             <label for="medlem_id">Bruker ID:</label>
