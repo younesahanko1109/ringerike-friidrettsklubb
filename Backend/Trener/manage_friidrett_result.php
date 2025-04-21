@@ -40,7 +40,7 @@ session_start();
         $stmt = $pdo->query($sql);
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             echo "<tr>
-                    <form action='../Admin/process_friidrett_result.php' method='POST'>
+                    <form action='process_friidrett_result.php' method='POST'>
                         <td>{$row['resultat_f_id']}</td>
                         <td><input type='number' name='medlem_id' value='{$row['medlem_id']}' readonly></td>
                         <td><input type='text' name='medlemskapstype' value='{$row['medlemskapstype']}' readonly></td>

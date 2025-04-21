@@ -37,7 +37,7 @@ session_start();
 
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             echo "<tr>
-                <form action='../Admin/process_treningsgruppe.php' method='POST'>
+                <form action='process_treningsgruppe.php' method='POST'>
                     <td>{$row['gruppe_id']}</td>
                     <td><input type='text' name='kull' value='{$row['kull']}' required></td>
                     <td><input type='text' name='treningsdager' value='{$row['treningsdager']}' required></td>

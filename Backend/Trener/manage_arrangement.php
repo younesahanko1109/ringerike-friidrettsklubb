@@ -39,7 +39,7 @@ session_start();
 
         <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
             <tr>
-                <form action="../Admin/process_arrangement.php" method="POST">
+                <form action="process_arrangement.php" method="POST">
                     <td><?= $row['arrangement_id'] ?></td>
                     <td><input type="number" name="trener_id" value="<?= $row['trener_id'] ?>" required></td>
                     <td><input type="text" name="navn" value="<?= htmlspecialchars($row['navn']) ?>" required></td>
