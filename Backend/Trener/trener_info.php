@@ -81,8 +81,6 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
 
 <ul>
     <li><a href="add_trener_gruppe.php">Legg til deg selv i en gruppe</a></li>
-    <li><a href="manage_trener_gruppe.php">Se/Fjern deg fra grupper</a></li>
-    <li><a href="add_treningsgruppe.php">Opprett ny treningsgruppe</a></li>
     <li><a href="manage_treningsgrupper.php">Administrer dine treningsgrupper</a></li>
     <li><a href="add_arrangement.php">Opprett nytt arrangement</a></li>
     <li><a href="manage_arrangement.php">Administrer dine arrangementer</a></li>

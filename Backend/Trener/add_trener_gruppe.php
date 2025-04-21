@@ -38,8 +38,8 @@
     </form>
 
     <br>
-    <a href="manage_trener_gruppe.php">
-        <button>Administrer Trener-Gruppe</button>
+    <a href="manage_treningsgrupper.php">
+        <button>Administrer treningsgrupper</button>
     </a>
 </body>
 </html>
