@@ -265,7 +265,24 @@
 
 <body>
     <header>
-        <!-- ... (samme header som før) ... -->
+        <div class="logo">
+            <img src="Frontend/Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
+            <span>Ringerike Friidrettsklubb</span>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="navbar">
+            <ul>
+                <li><a href="index.php">Hjem</a></li>
+                <li><a href="Backend/login.php">Logg inn</a></li>
+                <li><a href="Frontend/nyheter.php">Nyheter</a></li>
+<li><a href="Frontend/trenere.php">Trenere</a></li>
+                <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
+            </ul>
+        </nav>
     </header>
 
     <div class="hero">
