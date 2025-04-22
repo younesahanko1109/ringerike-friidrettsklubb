@@ -1,3 +1,4 @@
+
 <!-- Fil: Backend/Medlem/member_soknad.php -->
 <!DOCTYPE html>
 <html lang="no">
@@ -56,7 +57,6 @@
         flex-direction: column;
         padding: 20px;
     }
-
 
     form {
         width: 100%;
@@ -163,13 +163,11 @@
             <input type="text" name="navn" pattern="^[A-Za-zÆØÅæøå\s\-]+$"
                 title="Navn kan ikke inneholde tall eller spesialtegn" required>
 
-
             <label for="epost">E-post:</label>
             <input type="email" name="epost" required>
 
             <label for="telefon">Telefon:</label>
             <input type="tel" name="telefon" pattern="[49][0-9]{7}" title="8 sifre som starter med 4 eller 9" required>
-
 
             <label for="passord">Passord:</label>
             <input type="password" name="passord" id="passord" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
@@ -186,6 +184,12 @@
             <label for="fodselsdato">Fødselsdato:</label>
             <input type="date" name="fodselsdato" id="fodselsdato" required>
             <div id="fodselsdatoError" class="error"></div>
+
+            <div style="margin-top: 15px;">
+                <input type="checkbox" id="gdprCheckbox">
+                <label for="gdprCheckbox">Jeg godtar at mine personopplysninger lagres og behandles i henhold til personvernerklæringen</a>.</label>
+                <div id="checkboxError" style="color: red; display: none;">Du må godta personvernerklæringen for å sende inn søknaden.</div>
+            </div>
 
             <br><br>
             <button type="submit" name="action" value="add">Send søknad</button>
@@ -212,28 +216,26 @@
         }
 
         password.onkeyup = () => {
-            // Lowercase
-            const lowerCase = /[a-z]/;
-            letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
-
-            // Uppercase
-            const upperCase = /[A-Z]/;
-            capital.className = upperCase.test(password.value) ? "valid" : "invalid";
-
-            // Numbers
-            const numbers = /[0-9]/;
-            number.className = numbers.test(password.value) ? "valid" : "invalid";
-
-            // Special characters
-            const specialChar = /[\W_]/;
-            special.className = specialChar.test(password.value) ? "valid" : "invalid";
-
-            // Length
+            letter.className = /[a-z]/.test(password.value) ? "valid" : "invalid";
+            capital.className = /[A-Z]/.test(password.value) ? "valid" : "invalid";
+            number.className = /[0-9]/.test(password.value) ? "valid" : "invalid";
+            special.className = /[\W_]/.test(password.value) ? "valid" : "invalid";
             length.className = password.value.length >= 8 ? "valid" : "invalid";
         }
+
+        document.getElementById("medlemForm").addEventListener("submit", function(event) {
+            const checkbox = document.getElementById("gdprCheckbox");
+            const errorMsg = document.getElementById("checkboxError");
+
+            if (!checkbox.checked) {
+                event.preventDefault();
+                errorMsg.style.display = "block";
+                checkbox.focus();
+            } else {
+                errorMsg.style.display = "none";
+            }
+        });
         </script>
     </div>
-
 </body>
-
 </html>
