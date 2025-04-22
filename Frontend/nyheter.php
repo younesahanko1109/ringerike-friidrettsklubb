@@ -10,7 +10,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <title>Nyheter - Ringerike FIK</title>
-    <link rel="stylesheet" href="styles.css">
+
     <style>
     * {
         box-sizing: border-box;
