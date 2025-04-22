@@ -9,7 +9,6 @@ if (!isset($_SESSION['medlem_id'])) {
 
 $medlem_id = $_SESSION['medlem_id'];
 
-// Hent medlemsstatus og navn
 try {
     $status_sql = "SELECT navn, status FROM Medlemmer WHERE medlem_id = :medlem_id";
     $stmt_status = $pdo->prepare($status_sql);
@@ -25,7 +24,6 @@ try {
 
 $melding = null;
 
-// Håndter avslutning
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['avslutt_medlemskap'])) {
     try {
         if ($status === 'uaktiv') {
@@ -42,7 +40,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['avslutt_medlemskap'])
     }
 }
 
-// Hent resultater og treningsgruppe
 try {
     $sql_friidrett = "SELECT dato, sted, ovelse, distanse, startnummer, resultat, plassering FROM FriidrettResultater WHERE medlem_id = :medlem_id";
     $stmt_friidrett = $pdo->prepare($sql_friidrett);
@@ -61,14 +58,24 @@ try {
     $stmt_treningsgruppe = $pdo->prepare($sql_treningsgruppe);
     $stmt_treningsgruppe->execute([':medlem_id' => $medlem_id]);
     $treningsgruppe = $stmt_treningsgruppe->fetch(PDO::FETCH_ASSOC);
+
+    $sql_arrangement = "SELECT a.navn, a.dato, a.tid, a.sted, a.type, a.beskrivelse
+                        FROM arrangement a
+                        JOIN medlem_arrangement ma ON a.arrangement_id = ma.arrangement_id
+                        WHERE ma.medlem_id = :medlem_id
+                        ORDER BY a.dato ASC";
+    $stmt_arrangement = $pdo->prepare($sql_arrangement);
+    $stmt_arrangement->execute([':medlem_id' => $medlem_id]);
+    $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
+
 } catch (Exception $e) {
     $friidrett_resultater = [];
     $bootcamp_resultater = [];
     $treningsgruppe = null;
+    $arrangementer = [];
     $feilmelding = "Feil under henting av resultater.";
 }
 
-// Hent betalinger
 try {
     $sql_betalinger = "SELECT * FROM betalinger WHERE medlem_id = :medlem_id ORDER BY betalingsfrist DESC";
     $stmt_betalinger = $pdo->prepare($sql_betalinger);
@@ -79,141 +86,92 @@ try {
     $feilmelding = "Kunne ikke hente betalingsinformasjon.";
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="no">
 <head>
     <meta charset="UTF-8">
     <title>Medlemsinformasjon</title>
     <style>
-        .avslutt-btn {
-            background-color: #c0392b;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-            margin-top: 15px;
-        }
-
-        .avslutt-btn:hover {
-            background-color: #e74c3c;
-        }
-
-        .melding {
-            margin-top: 15px;
-            color: #b22222;
-            font-weight: bold;
-        }
-
-        .status-ventende {
-            color: orange;
-            font-weight: bold;
-        }
-
-        .status-betalt, .status-fullført {
-            color: green;
-            font-weight: bold;
-        }
-
-        .status-avbrutt, .status-uaktiv {
-            color: red;
-            font-weight: bold;
-        }
-
-        table {
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        table, th, td {
-            border: 1px solid #999;
-            padding: 8px;
-        }
-
-        .logout-link {
-            margin-top: 30px;
-            display: inline-block;
-        }
+        .avslutt-btn { background-color: #c0392b; color: white; padding: 10px 20px; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; transition: background-color 0.3s ease; margin-top: 15px; }
+        .avslutt-btn:hover { background-color: #e74c3c; }
+        .melding { margin-top: 15px; color: #b22222; font-weight: bold; }
+        .status-ventende { color: orange; font-weight: bold; }
+        .status-betalt, .status-fullført { color: green; font-weight: bold; }
+        .status-avbrutt, .status-uaktiv { color: red; font-weight: bold; }
+        table { border-collapse: collapse; margin-top: 15px; }
+        table, th, td { border: 1px solid #999; padding: 8px; }
+        .logout-link { margin-top: 30px; display: inline-block; }
     </style>
 </head>
 <body>
-    <h2>Velkommen, <?php echo htmlspecialchars($navn); ?>!</h2>
+<h2>Velkommen, <?php echo htmlspecialchars($navn); ?>!</h2>
 
-    <?php if (!empty($melding)): ?>
-        <p class="melding"><?php echo htmlspecialchars($melding); ?></p>
-    <?php endif; ?>
+<?php if (!empty($melding)): ?><p class="melding"><?php echo htmlspecialchars($melding); ?></p><?php endif; ?>
+<?php if (!empty($feilmelding)): ?><p class="melding"><?php echo htmlspecialchars($feilmelding); ?></p><?php endif; ?>
 
-    <?php if (!empty($feilmelding)): ?>
-        <p class="melding"><?php echo htmlspecialchars($feilmelding); ?></p>
-    <?php endif; ?>
+<h3>Din Treningsgruppe</h3>
+<?php if ($treningsgruppe): ?>
+    <p><strong>Gruppenavn:</strong> <?php echo $treningsgruppe['kull']; ?></p>
+    <p><strong>Treningstider:</strong> <?php echo $treningsgruppe['treningsdager']; ?></p>
+    <p><strong>Beskrivelse:</strong> <?php echo $treningsgruppe['beskrivelse']; ?></p>
+<?php else: ?>
+    <p>Du er ikke registrert i en treningsgruppe.</p>
+<?php endif; ?>
 
-    <h3>Dine Friidrettsresultater</h3>
-    <ul>
-        <?php foreach ($friidrett_resultater as $resultat): ?>
-            <li><?php echo "{$resultat['dato']} - {$resultat['ovelse']} - Sted: {$resultat['sted']} - Distanse: {$resultat['distanse']}m - Startnummer: {$resultat['startnummer']} - Resultat: {$resultat['resultat']} sek - Plassering: {$resultat['plassering']}"; ?></li>
-        <?php endforeach; ?>
-    </ul>
+<h3>Dine Kommende Arrangementer</h3>
+<ul>
+    <?php foreach ($arrangementer as $arr): ?>
+        <li><?php echo "{$arr['dato']} {$arr['tid']} - {$arr['navn']} - Sted: {$arr['sted']} - Type: {$arr['type']} - Beskrivelse: {$arr['beskrivelse']}"; ?></li>
+    <?php endforeach; ?>
+</ul>
 
-    <h3>Dine Bootcamp-resultater</h3>
-    <ul>
-        <?php foreach ($bootcamp_resultater as $resultat): ?>
-            <li><?php echo "{$resultat['dato']} - {$resultat['ovelse']} - Sted: {$resultat['sted']} - Intensitet: {$resultat['intensitet']} - Prestasjon: {$resultat['prestasjon']}"; ?></li>
-        <?php endforeach; ?>
-    </ul>
+<h3>Dine Friidrettsresultater</h3>
+<ul>
+    <?php foreach ($friidrett_resultater as $resultat): ?>
+        <li><?php echo "{$resultat['dato']} - {$resultat['ovelse']} - Sted: {$resultat['sted']} - Distanse: {$resultat['distanse']}m - Startnummer: {$resultat['startnummer']} - Resultat: {$resultat['resultat']} sek - Plassering: {$resultat['plassering']}"; ?></li>
+    <?php endforeach; ?>
+</ul>
 
-    <h3>Din Treningsgruppe</h3>
-    <?php if ($treningsgruppe): ?>
-        <p><strong>Gruppenavn:</strong> <?php echo $treningsgruppe['kull']; ?></p>
-        <p><strong>Treningstider:</strong> <?php echo $treningsgruppe['treningsdager']; ?></p>
-        <p><strong>Beskrivelse:</strong> <?php echo $treningsgruppe['beskrivelse']; ?></p>
-    <?php else: ?>
-        <p>Du er ikke registrert i en treningsgruppe.</p>
-    <?php endif; ?>
+<h3>Dine Bootcamp-resultater</h3>
+<ul>
+    <?php foreach ($bootcamp_resultater as $resultat): ?>
+        <li><?php echo "{$resultat['dato']} - {$resultat['ovelse']} - Sted: {$resultat['sted']} - Intensitet: {$resultat['intensitet']} - Prestasjon: {$resultat['prestasjon']}"; ?></li>
+    <?php endforeach; ?>
+</ul>
 
-    <h3>Dine Betalinger</h3>
-    <?php if (!empty($betalinger)): ?>
-        <table>
-            <tr>
-                <th>ID</th>
-                <th>Beløp</th>
-                <th>Betalingsfrist</th>
-                <th>Status</th>
-                <th>Kontonummer</th>
-                <th>KID-nr</th>
-                <th>Fakturadato</th>
-            </tr>
-            <?php foreach ($betalinger as $betaling): ?>
-                <?php
-                    $status_klasse = match ($betaling['status']) {
-                        'ventende' => 'status-ventende',
-                        'fullført', 'betalt' => 'status-betalt',
-                        'avbrutt', 'uaktiv' => 'status-avbrutt',
-                        default => '',
-                    };
-                ?>
-                <tr>
-                    <td><?php echo htmlspecialchars($betaling['betaling_id']); ?></td>
-                    <td><?php echo htmlspecialchars($betaling['belop']); ?> kr</td>
-                    <td><?php echo htmlspecialchars($betaling['betalingsfrist']); ?></td>
-                    <td class="<?php echo $status_klasse; ?>"><?php echo htmlspecialchars($betaling['status']); ?></td>
-                    <td><?php echo htmlspecialchars($betaling['kontonummer']); ?></td>
-                    <td><?php echo htmlspecialchars($betaling['kid_nr']); ?></td>
-                    <td><?php echo substr($betaling['fakturadato'], 0, 10); ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </table>
-    <?php else: ?>
-        <p>Du har ingen registrerte betalinger.</p>
-    <?php endif; ?>
+<h3>Dine Betalinger</h3>
+<?php if (!empty($betalinger)): ?>
+<table>
+    <tr>
+        <th>ID</th><th>Beløp</th><th>Betalingsfrist</th><th>Status</th><th>Kontonummer</th><th>KID-nr</th><th>Fakturadato</th>
+    </tr>
+    <?php foreach ($betalinger as $betaling): ?>
+        <?php $status_klasse = match ($betaling['status']) {
+            'ventende' => 'status-ventende',
+            'fullført', 'betalt' => 'status-betalt',
+            'avbrutt', 'uaktiv' => 'status-avbrutt',
+            default => '',
+        }; ?>
+        <tr>
+            <td><?php echo htmlspecialchars($betaling['betaling_id']); ?></td>
+            <td><?php echo htmlspecialchars($betaling['belop']); ?> kr</td>
+            <td><?php echo htmlspecialchars($betaling['betalingsfrist']); ?></td>
+            <td class="<?php echo $status_klasse; ?>"><?php echo htmlspecialchars($betaling['status']); ?></td>
+            <td><?php echo htmlspecialchars($betaling['kontonummer']); ?></td>
+            <td><?php echo htmlspecialchars($betaling['kid_nr']); ?></td>
+            <td><?php echo substr($betaling['fakturadato'], 0, 10); ?></td>
+        </tr>
+    <?php endforeach; ?>
+</table>
+<?php else: ?>
+    <p>Du har ingen registrerte betalinger.</p>
+<?php endif; ?>
 
-    <form method="POST" onsubmit="return confirm('Er du sikker på at du vil avslutte medlemskapet ditt?');">
-        <input type="hidden" name="avslutt_medlemskap" value="1">
-        <button type="submit" class="avslutt-btn">Avslutt medlemskap</button>
-    </form>
+<form method="POST" onsubmit="return confirm('Er du sikker på at du vil avslutte medlemskapet ditt?');">
+    <input type="hidden" name="avslutt_medlemskap" value="1">
+    <button type="submit" class="avslutt-btn">Avslutt medlemskap</button>
+</form>
 
-    <p class="logout-link"><a href="../logout.php">Logg ut</a></p>
+<p class="logout-link"><a href="../logout.php">Logg ut</a></p>
 </body>
 </html>
