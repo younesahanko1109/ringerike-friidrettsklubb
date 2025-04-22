@@ -354,6 +354,7 @@
                     <li><a href="medlem.html">Bli Medlem</a></li>
                     <li><a href="Frontend/nyheter.php">Nyheter</a></li>
                     <li><a href="Trenere.php">Trenere</a></li>
+					<li><a href="Frontend/personvernerklæring.php">Personvern</a></li>
                 </ul>
             </div>
             <div class="footer-section">
