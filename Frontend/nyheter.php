@@ -6,89 +6,164 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="no">
+
 <head>
     <meta charset="UTF-8">
     <title>Nyheter - Ringerike FIK</title>
     <link rel="stylesheet" href="styles.css">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            padding: 20px;
-        }
+    * {
+        box-sizing: border-box;
+    }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        color: #333;
+    }
 
-        h1 {
-            text-align: center;
-            margin-bottom: 40px;
-        }
+    header {
+        background-color: #0056b3;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
 
-        .nyheter-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-        }
+    .logo {
+        display: flex;
+        align-items: center;
+    }
 
+    .logo img {
+        height: 50px;
+        margin-right: 10px;
+    }
+
+    .logo span {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    nav ul li a:hover {
+        color: #ffcc00;
+    }
+
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .nyheter-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .nyhet-kort {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 500px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nyhet-bilde {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .nyhet-innhold {
+        padding: 20px;
+    }
+
+    .nyhet-innhold h2 {
+        margin-top: 0;
+    }
+
+    .nyhet-innhold .dato {
+        color: gray;
+        font-size: 0.9em;
+        margin-bottom: 10px;
+    }
+
+    @media (max-width: 600px) {
         .nyhet-kort {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             width: 100%;
-            max-width: 500px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
         }
-
-        .nyhet-bilde {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-        }
-
-        .nyhet-innhold {
-            padding: 20px;
-        }
-
-        .nyhet-innhold h2 {
-            margin-top: 0;
-        }
-
-        .nyhet-innhold .dato {
-            color: gray;
-            font-size: 0.9em;
-            margin-bottom: 10px;
-        }
-
-        @media (max-width: 600px) {
-            .nyhet-kort {
-                width: 100%;
-            }
-        }
+    }
     </style>
 </head>
+
 <body>
+
+    <header>
+        <div class="logo">
+            <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
+            <span>Ringerike Friidrettsklubb</span>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="navbar">
+            <ul>
+                <li><a href="../index.php">Hjem</a></li>
+                <li><a href="../Backend/login.php">Logg inn</a></li>
+                <li><a href="nyheter.php">Nyheter</a></li>
+                <li><a href="trenere.php">Trenere</a></li>
+                <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
+            </ul>
+        </nav>
+    </header>
+
     <div class="container">
         <h1>Nyheter</h1>
         <div class="nyheter-grid">
             <?php foreach ($nyheter as $nyhet): ?>
-                <div class="nyhet-kort">
-                    <?php if (!empty($nyhet['bilde_url'])): ?>
-                        <img class="nyhet-bilde" src="<?= htmlspecialchars($nyhet['bilde_url']) ?>" alt="Nyhetsbilde">
-                    <?php endif; ?>
-                    <div class="nyhet-innhold">
-                        <h2><?= htmlspecialchars($nyhet['tittel']) ?></h2>
-                        <div class="dato">Publisert: <?= date('d.m.Y H:i', strtotime($nyhet['opprettet_dato'])) ?></div>
-                        <p><?= nl2br(htmlspecialchars($nyhet['innhold'])) ?></p>
-                    </div>
+            <div class="nyhet-kort">
+                <?php if (!empty($nyhet['bilde_url'])): ?>
+                <img class="nyhet-bilde" src="<?= htmlspecialchars($nyhet['bilde_url']) ?>" alt="Nyhetsbilde">
+                <?php endif; ?>
+                <div class="nyhet-innhold">
+                    <h2><?= htmlspecialchars($nyhet['tittel']) ?></h2>
+                    <div class="dato">Publisert: <?= date('d.m.Y H:i', strtotime($nyhet['opprettet_dato'])) ?></div>
+                    <p><?= nl2br(htmlspecialchars($nyhet['innhold'])) ?></p>
                 </div>
+            </div>
             <?php endforeach; ?>
         </div>
     </div>
 </body>
+
 </html>
