@@ -128,7 +128,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <header>
         <div class="logo">
-            <img src="Frontend/Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
+            <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
             <span>Ringerike Friidrettsklubb</span>
         </div>
         <div class="menu-toggle" onclick="toggleMenu()">
@@ -138,10 +138,10 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
         <nav id="navbar">
             <ul>
-                <li><a href="index.php">Hjem</a></li>
-                <li><a href="Backend/login.php">Logg inn</a></li>
-                <li><a href="Frontend/nyheter.php">Nyheter</a></li>
-                <li><a href="Frontend/trenere.php">Trenere</a></li>
+                <li><a href="../index.php">Hjem</a></li>
+                <li><a href="../Backend/login.php">Logg inn</a></li>
+                <li><a href="nyheter.php">Nyheter</a></li>
+                <li><a href="trenere.php">Trenere</a></li>
                 <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
             </ul>
         </nav>
