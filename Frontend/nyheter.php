@@ -121,6 +121,84 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
             width: 100%;
         }
     }
+
+
+    footer {
+        background-color: #0056b3;
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .footer-container {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .footer-section {
+        flex: 1;
+        min-width: 250px;
+        padding: 10px;
+    }
+
+    .footer-section h3 {
+        border-bottom: 2px solid white;
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-section ul li {
+        margin: 8px 0;
+    }
+
+    .footer-section ul li a {
+        color: white;
+        text-decoration: none;
+    }
+
+    .footer-section form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-section input,
+    .footer-section button {
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .footer-section button {
+        background-color: #ffcc00;
+        color: #0056b3;
+        border: none;
+        cursor: pointer;
+    }
+
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .social-icons a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.2rem;
+    }
+
+    .footer-bottom {
+        margin-top: 20px;
+    }
     </style>
 </head>
 
@@ -164,6 +242,43 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <?php endforeach; ?>
         </div>
     </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Kontakt Oss</h3>
+                <p>Epost: oliverkjos@gmail.com</p>
+                <p>Tlf: +47XXXXXXXX</p>
+            </div>
+            <div class="footer-section">
+                <h3>Nyttige Lenker</h3>
+                <ul>
+                    <li><a href="../index.php">Hjem</a></li>
+                    <li><a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
+                    <li><a href="nyheter.php">Nyheter</a></li>
+                    <li><a href="trenere.php">Trenere</a></li>
+                    <li><a href="personvernerklæring.php">Personvern</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Meld deg på Nyhetsbrev</h3>
+                <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
+                <form action="#" method="post">
+                    <input type="email" placeholder="Skriv inn e-post" required />
+                    <button type="submit">Abonner</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
+        </div>
+    </footer>
+
 </body>
 
 </html>

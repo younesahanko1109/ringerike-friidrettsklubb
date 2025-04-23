@@ -279,7 +279,7 @@
                 <li><a href="index.php">Hjem</a></li>
                 <li><a href="Backend/login.php">Logg inn</a></li>
                 <li><a href="Frontend/nyheter.php">Nyheter</a></li>
-<li><a href="Frontend/trenere.php">Trenere</a></li>
+                <li><a href="Frontend/trenere.php">Trenere</a></li>
                 <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
             </ul>
         </nav>
@@ -329,10 +329,13 @@
             <div style="max-width: 800px; margin: auto;">
                 <h3><?= htmlspecialchars($siste_nyhet['tittel']) ?></h3>
                 <?php if (!empty($siste_nyhet['bilde_url'])): ?>
-                    <img src="<?= htmlspecialchars($siste_nyhet['bilde_url']) ?>" alt="Nyhetsbilde" style="max-width: 100%; height: auto; border-radius: 10px; margin: 20px 0;">
+                <img src="<?= htmlspecialchars($siste_nyhet['bilde_url']) ?>" alt="Nyhetsbilde"
+                    style="max-width: 100%; height: auto; border-radius: 10px; margin: 20px 0;">
                 <?php endif; ?>
                 <p><?= nl2br(htmlspecialchars($siste_nyhet['innhold'])) ?></p>
-                <a href="Frontend/nyheter.php" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #0056b3; color: white; text-decoration: none; border-radius: 5px;">Les flere nyheter</a>
+                <a href="Frontend/nyheter.php"
+                    style="display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #0056b3; color: white; text-decoration: none; border-radius: 5px;">Les
+                    flere nyheter</a>
             </div>
         </section>
         <?php endif; ?>
@@ -354,7 +357,7 @@
                     <li><a href="medlem.html">Bli Medlem</a></li>
                     <li><a href="Frontend/nyheter.php">Nyheter</a></li>
                     <li><a href="Trenere.php">Trenere</a></li>
-					<li><a href="Frontend/personvernerklæring.php">Personvern</a></li>
+                    <li><a href="Frontend/personvernerklæring.php">Personvern</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -372,7 +375,7 @@
                 <a href="#">Instagram</a>
                 <a href="#">Twitter</a>
             </div>
-            <p>&copy; 2024 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
+            <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
         </div>
     </footer>
 
