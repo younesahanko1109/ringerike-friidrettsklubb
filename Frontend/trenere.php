@@ -1,53 +1,261 @@
-
 <?php
 require __DIR__ . '/supabase_connect.php';
 ?>
 <!DOCTYPE html>
 <html lang="no">
+
 <head>
     <meta charset="UTF-8">
     <title>Våre Trenere</title>
     <link rel="stylesheet" href="styles.css">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f8f8f8;
-            padding: 20px;
-        }
-        h2 {
-            text-align: center;
-            color: #2c3e50;
-        }
-        .trenere-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-        }
-        .trener-card {
-            background: white;
-            padding: 15px;
-            border-radius: 10px;
-            width: 300px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        .trener-card img {
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        color: #333;
+    }
+
+    header {
+        background-color: #0056b3;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+    }
+
+    .logo img {
+        height: 50px;
+        margin-right: 10px;
+    }
+
+    .logo span {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    nav ul li a:hover {
+        color: #ffcc00;
+    }
+
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .nyheter-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .nyhet-kort {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 500px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nyhet-bilde {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .nyhet-innhold {
+        padding: 20px;
+    }
+
+    .nyhet-innhold h2 {
+        margin-top: 0;
+    }
+
+    .nyhet-innhold .dato {
+        color: gray;
+        font-size: 0.9em;
+        margin-bottom: 10px;
+    }
+
+    @media (max-width: 600px) {
+        .nyhet-kort {
             width: 100%;
-            height: auto;
-            border-radius: 8px;
-            object-fit: cover;
         }
-        .trener-card h4 {
-            margin-top: 10px;
-            color: #333;
-        }
-        .trener-card p {
-            margin: 5px 0;
-            color: #555;
-        }
+    }
+
+
+    .trenere-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .trener-card {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        width: 300px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .trener-card img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .trener-card h4 {
+        margin-top: 10px;
+        color: #333;
+    }
+
+    .trener-card p {
+        margin: 5px 0;
+        color: #555;
+    }
+
+
+    footer {
+        background-color: #0056b3;
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .footer-container {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .footer-section {
+        flex: 1;
+        min-width: 250px;
+        padding: 10px;
+    }
+
+    .footer-section h3 {
+        border-bottom: 2px solid white;
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-section ul li {
+        margin: 8px 0;
+    }
+
+    .footer-section ul li a {
+        color: white;
+        text-decoration: none;
+    }
+
+    .footer-section form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-section input,
+    .footer-section button {
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .footer-section button {
+        background-color: #ffcc00;
+        color: #0056b3;
+        border: none;
+        cursor: pointer;
+    }
+
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .social-icons a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.2rem;
+    }
+
+    .footer-bottom {
+        margin-top: 20px;
+    }
     </style>
 </head>
+
 <body>
+
+    <header>
+        <div class="logo">
+            <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
+            <span>Ringerike Friidrettsklubb</span>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="navbar">
+            <ul>
+                <li><a href="../index.php">Hjem</a></li>
+                <li><a href="../Backend/login.php">Logg inn</a></li>
+                <li><a href="nyheter.php">Nyheter</a></li>
+                <li><a href="trenere.php">Trenere</a></li>
+                <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
     <h2>Våre Trenere</h2>
     <div class="trenere-container">
         <?php
@@ -56,7 +264,7 @@ require __DIR__ . '/supabase_connect.php';
         ?>
         <div class="trener-card">
             <?php if (!empty($row['bildet_trener'])): ?>
-                <img src="<?= htmlspecialchars($row['bildet_trener']) ?>" alt="Bilde av trener">
+            <img src="<?= htmlspecialchars($row['bildet_trener']) ?>" alt="Bilde av trener">
             <?php endif; ?>
             <h4><?= htmlspecialchars($row['navn']) ?></h4>
             <p><strong>E-post:</strong> <?= htmlspecialchars($row['epost']) ?></p>
@@ -66,5 +274,42 @@ require __DIR__ . '/supabase_connect.php';
         </div>
         <?php endwhile; ?>
     </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Kontakt Oss</h3>
+                <p>Epost: oliverkjos@gmail.com</p>
+                <p>Tlf: +47XXXXXXXX</p>
+            </div>
+            <div class="footer-section">
+                <h3>Nyttige Lenker</h3>
+                <ul>
+                    <li><a href="../index.php">Hjem</a></li>
+                    <li><a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
+                    <li><a href="nyheter.php">Nyheter</a></li>
+                    <li><a href="trenere.php">Trenere</a></li>
+                    <li><a href="personvernerklæring.php">Personvern</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Meld deg på Nyhetsbrev</h3>
+                <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
+                <form action="#" method="post">
+                    <input type="email" placeholder="Skriv inn e-post" required />
+                    <button type="submit">Abonner</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
+        </div>
+    </footer>
 </body>
+
 </html>
