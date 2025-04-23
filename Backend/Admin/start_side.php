@@ -125,13 +125,13 @@ if (!isset($_SESSION['admin_id'])) {
         <h4>Adminpanel</h4>
         <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til Medlem</a>
         <a href="manage_medlem_soknad.php"><i class="fas fa-user-shield me-2"></i>Se forespørsler for medlemskap</a>
-		<a href="add_arrangement.php"><i class="fas fa-user-shield me-2"></i>Legg til arrangementer</a>
-		<a href="add_member_arrangement.php" class="fas fa-newspaper me-2">Administrer medlemmer i arrangementer</a>
+        <a href="add_arrangement.php"><i class="fas fa-user-shield me-2"></i>Legg til arrangementer</a>
+        <a href="add_member_arrangement.php" class="fas fa-newspaper me-2">Administrer medlemmer i arrangementer</a>
         <a href="add_friidrett_result.php"><i class="fas fa-running me-2"></i>Legg til friidrett Resultat</a>
         <a href="add_bootcamp_result.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
         <a href="add_payment.php"><i class="fas fa-credit-card me-2"></i>Legg til Betaling</a>
         <a href="add_trener.php"><i class="fas fa-user-tie me-2"></i>Legg til Trener</a>
-		<a href="Nyheter/add_nyheter.php"><i class="fas fa-newspaper me-2"></i>Legg til Nyhet</a>
+        <a href="Nyheter/add_nyheter.php"><i class="fas fa-newspaper me-2"></i>Legg til Nyhet</a>
         <a href="add_admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
         <a href="manage_nyheter.php" class="fas fa-newspaper me-2">Administrer Nyheter</a>
 
@@ -146,10 +146,10 @@ if (!isset($_SESSION['admin_id'])) {
 
         <div class="row g-4">
             <div class="col-md-4">
-                <a href="add_members.php" class="text-decoration-none text-dark">
+                <a href="manage_members.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
                         <i class="fas fa-user-plus"></i>
-                        <h5>Legg til Medlem</h5>
+                        <h5>Administrer Medlem</h5>
                     </div>
                 </a>
             </div>
@@ -162,50 +162,50 @@ if (!isset($_SESSION['admin_id'])) {
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="add_arrangement.php" class="text-decoration-none text-dark">
+                <a href="manage_arrangement.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
                         <i class="fas fa-running"></i>
                         <h5>Administrer arrangementer</h5>
                     </div>
                 </a>
-            </div>	
+            </div>
             <div class="col-md-4">
-                <a href="add_member_arrangement.php" class="text-decoration-none text-dark">
+                <a href="manage_member_arrangement.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
                         <i class="fas fa-running"></i>
                         <h5>Administrer medlemmer i arrangementer</h5>
                     </div>
                 </a>
-            </div>			
+            </div>
             <div class="col-md-4">
-                <a href="add_friidrett_result.php" class="text-decoration-none text-dark">
+                <a href="manage_friidrett_result.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
                         <i class="fas fa-running"></i>
-                        <h5>Legg til Friidrett Resultat</h5>
+                        <h5>Administrer Friidrett Resultat</h5>
                     </div>
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="add_bootcamp_result.php" class="text-decoration-none text-dark">
+                <a href="manage_bootcamp_result.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
                         <i class="fas fa-dumbbell"></i>
-                        <h5>Legg til Bootcamp Resultat</h5>
+                        <h5>Administrer Bootcamp Resultat</h5>
                     </div>
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="add_payment.php" class="text-decoration-none text-dark">
+                <a href="manage_payment.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
                         <i class="fas fa-credit-card"></i>
-                        <h5>Legg til Betaling</h5>
+                        <h5>Administrer Betaling</h5>
                     </div>
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="add_trener.php" class="text-decoration-none text-dark">
+                <a href="manage_trener.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
                         <i class="fas fa-user-tie"></i>
-                        <h5>Legg til Trener</h5>
+                        <h5>Administrer Trener</h5>
                     </div>
                 </a>
             </div>
@@ -218,31 +218,31 @@ if (!isset($_SESSION['admin_id'])) {
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="add_admin.php" class="text-decoration-none text-dark">
+                <a href="manage_admin.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
                         <i class="fas fa-user-shield"></i>
-                        <h5>Legg til Admin</h5>
+                        <h5>Adminstrer Admin</h5>
                     </div>
                 </a>
             </div>
 
             <div class="col-md-4">
-                <a href="add_treningsgruppe.php" class="text-decoration-none text-dark">
+                <a href="manage_treningsgrupper.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
                         <i class="fas fa-user-shield"></i>
-                        <h5>Legg til Treningsgruppe</h5>
+                        <h5>Adminstrer Treningsgruppe</h5>
                     </div>
                 </a>
             </div>
 
-<div class="col-md-4">
-    <a href="Nyheter/add_nyheter.php" class="text-decoration-none text-dark">
-        <div class="card-tile">
-            <i class="fas fa-newspaper"></i>
-            <h5>Legg til Nyhet</h5>
-        </div>
-    </a>
-</div>
+            <div class="col-md-4">
+                <a href="Nyheter/manage_nyheter.php" class="text-decoration-none text-dark">
+                    <div class="card-tile">
+                        <i class="fas fa-newspaper"></i>
+                        <h5>Administrer Nyhet</h5>
+                    </div>
+                </a>
+            </div>
 
 
         </div>
