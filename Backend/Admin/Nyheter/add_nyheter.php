@@ -151,8 +151,15 @@
                 <input type="file" name="bilde" accept="image/*" class="form-control">
             </div>
 
-            <button type="submit" class="btn btn-success">Publiser Nyhet</button>
-            <a href="manage_nyheter.php" class="btn btn-secondary">Administrer Nyheter</a>
+            <div class="text-center mt-4 d-flex justify-content-center gap-3">
+                <button type="submit" name="action" value="add" class="btn btn-primary">
+                    Publiser Nyhet
+                </button>
+                <button type="button" class="btn btn-primary" onclick="window.location.href='manage_nyheter.php'">
+                    Administrer Nyheter
+                </button>
+            </div>
+
         </form>
     </div>
 </body>
