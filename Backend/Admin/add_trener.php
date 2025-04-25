@@ -67,35 +67,36 @@
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     }
 
-	#message {
-  display: none;
-  background: #f1f1f1;
-  color: #000;
-  padding: 15px;
-  margin-top: 10px;
-  border-radius: 5px;
-}
+    #message {
+        display: none;
+        background: #f1f1f1;
+        color: #000;
+        padding: 15px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
 
-#message p {
-  margin: 0;
-  font-size: 0.9em;
-}
+    #message p {
+        margin: 0;
+        font-size: 0.9em;
+    }
 
-.valid {
-  color: green;
-}
+    .valid {
+        color: green;
+    }
 
-.valid:before {
-  content: "✔ ";
-}
+    .valid:before {
+        content: "✔ ";
+    }
 
-.invalid {
-  color: red;
-}
+    .invalid {
+        color: red;
+    }
 
-.invalid:before {
-  content: "✖ ";
-}
+    .invalid:before {
+        content: "✖ ";
+    }
+
     form label {
         font-weight: bold;
         margin-top: 10px;
@@ -149,109 +150,105 @@
     <div class="sidebar">
         <h4>Adminpanel</h4>
         <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til Medlem</a>
-        <a href="manage_medlem_soknad.php"><i class="fas fa-user-shield me-2"></i>Se forespørsler for medlemskap</a>
         <a href="add_friidrett_result.php"><i class="fas fa-running me-2"></i>Legg til friidrett Resultat</a>
         <a href="add_bootcamp_result.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
         <a href="add_payment.php"><i class="fas fa-credit-card me-2"></i>Legg til Betaling</a>
         <a href="add_trener.php"><i class="fas fa-user-tie me-2"></i>Legg til Trener</a>
+        <a href="Nyheter/add_nyheter.php"><i class="fas fa-newspaper me-2"></i>Legg til Nyhet</a>
         <a href="add_admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
         <a href="start_side.php"><i class="fas fa-user-shield me-2"></i>Tilbake til Panel</a>
         <a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
     </div>
     <div class="content">
         <h2>Legg til ny trener</h2>
- <form action="process_trener.php" method="POST" enctype="multipart/form-data">
+        <form action="process_trener.php" method="POST" enctype="multipart/form-data">
 
-    <label for="navn">Navn:</label>		
-    <input type="text" name="navn"
-        pattern="^[A-Za-zÆØÅæøå\s\-]+$"
-        title="Navn kan ikke inneholde tall eller spesialtegn"
-        required>
+            <label for="navn">Navn:</label>
+            <input type="text" name="navn" pattern="^[A-Za-zÆØÅæøå\s\-]+$"
+                title="Navn kan ikke inneholde tall eller spesialtegn" required>
 
-    <label for="epost">E-post:</label>
-    <input type="email" name="epost" required>
+            <label for="epost">E-post:</label>
+            <input type="email" name="epost" required>
 
-    <label for="telefon">Telefon:</label>
-    <input type="tel" name="telefon" pattern="[49][0-9]{7}" title="8 sifre som starter med 4 eller 9" required>
+            <label for="telefon">Telefon:</label>
+            <input type="tel" name="telefon" pattern="[49][0-9]{7}" title="8 sifre som starter med 4 eller 9" required>
 
-    <label for="spesialitet">Spesialitet:</label>
-    <input type="text" name="spesialitet"
-        pattern="^[A-Za-zÆØÅæøå\s\-]+$"
-        title="Spesialitet kan kun inneholde bokstaver, mellomrom og bindestrek.">
+            <label for="spesialitet">Spesialitet:</label>
+            <input type="text" name="spesialitet" pattern="^[A-Za-zÆØÅæøå\s\-]+$"
+                title="Spesialitet kan kun inneholde bokstaver, mellomrom og bindestrek.">
 
-    <label for="erfaring">Erfaring:</label>
-    <textarea name="erfaring"></textarea>
+            <label for="erfaring">Erfaring:</label>
+            <textarea name="erfaring"></textarea>
 
-    <label for="passord">Passord:</label>
-    <input type="password" name="passord" id="passord" 
-        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}" 
-        title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn." 
-        required>
+            <label for="passord">Passord:</label>
+            <input type="password" name="passord" id="passord" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
+                title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn."
+                required>
 
-    <div id="message">
-        <p id="letter" class="invalid">Minst én <b>liten bokstav</b></p>
-        <p id="capital" class="invalid">Minst én <b>stor bokstav</b></p>
-        <p id="number" class="invalid">Minst ett <b>tall</b></p>
-        <p id="special" class="invalid">Minst ett <b>spesialtegn</b></p>
-        <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
-    </div>
+            <div id="message">
+                <p id="letter" class="invalid">Minst én <b>liten bokstav</b></p>
+                <p id="capital" class="invalid">Minst én <b>stor bokstav</b></p>
+                <p id="number" class="invalid">Minst ett <b>tall</b></p>
+                <p id="special" class="invalid">Minst ett <b>spesialtegn</b></p>
+                <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
+            </div>
 
-    <label for="bilde">Bilde:</label>
-    <input type="file" name="bilde" accept="image/*">
+            <label for="bilde">Bilde:</label>
+            <input type="file" name="bilde" accept="image/*">
 
-    <div class="text-center mt-4 d-flex justify-content-center gap-3">
-        <button type="submit" name="action" value="add" class="btn btn-primary">
-            Legg til Trener
-        </button>
-        <button type="button" class="btn btn-primary" onclick="window.location.href='manage_trenere.php'">
-            Administrer Trenere
-        </button>
-    </div>
+            <div class="text-center mt-4 d-flex justify-content-center gap-3">
+                <button type="submit" name="action" value="add" class="btn btn-primary">
+                    Legg til Trener
+                </button>
+                <button type="button" class="btn btn-primary" onclick="window.location.href='manage_trenere.php'">
+                    Administrer Trenere
+                </button>
+            </div>
 
-</form>
+        </form>
 
-		
+
 
     </div>
 
-	<script>
-const password = document.getElementById("passord");
-const message = document.getElementById("message");
-const letter = document.getElementById("letter");
-const capital = document.getElementById("capital");
-const number = document.getElementById("number");
-const special = document.getElementById("special");
-const length = document.getElementById("length");
+    <script>
+    const password = document.getElementById("passord");
+    const message = document.getElementById("message");
+    const letter = document.getElementById("letter");
+    const capital = document.getElementById("capital");
+    const number = document.getElementById("number");
+    const special = document.getElementById("special");
+    const length = document.getElementById("length");
 
-password.onfocus = () => {
-  message.style.display = "block";
-}
+    password.onfocus = () => {
+        message.style.display = "block";
+    }
 
-password.onblur = () => {
-  message.style.display = "none";
-}
+    password.onblur = () => {
+        message.style.display = "none";
+    }
 
-password.onkeyup = () => {
-  // Lowercase
-  const lowerCase = /[a-z]/;
-  letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
+    password.onkeyup = () => {
+        // Lowercase
+        const lowerCase = /[a-z]/;
+        letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
 
-  // Uppercase
-  const upperCase = /[A-Z]/;
-  capital.className = upperCase.test(password.value) ? "valid" : "invalid";
+        // Uppercase
+        const upperCase = /[A-Z]/;
+        capital.className = upperCase.test(password.value) ? "valid" : "invalid";
 
-  // Numbers
-  const numbers = /[0-9]/;
-  number.className = numbers.test(password.value) ? "valid" : "invalid";
+        // Numbers
+        const numbers = /[0-9]/;
+        number.className = numbers.test(password.value) ? "valid" : "invalid";
 
-  // Special characters
-  const specialChar = /[\W_]/;
-  special.className = specialChar.test(password.value) ? "valid" : "invalid";
+        // Special characters
+        const specialChar = /[\W_]/;
+        special.className = specialChar.test(password.value) ? "valid" : "invalid";
 
-  // Length
-  length.className = password.value.length >= 8 ? "valid" : "invalid";
-}
-</script>
+        // Length
+        length.className = password.value.length >= 8 ? "valid" : "invalid";
+    }
+    </script>
 
 </body>
 

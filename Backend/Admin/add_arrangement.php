@@ -121,25 +121,26 @@
     <div class="sidebar">
         <h4>Adminpanel</h4>
         <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til Medlem</a>
-        <a href="manage_medlem_soknad.php"><i class="fas fa-user-shield me-2"></i>Se forespørsler for medlemskap</a>
         <a href="add_friidrett_result.php"><i class="fas fa-running me-2"></i>Legg til friidrett Resultat</a>
         <a href="add_bootcamp_result.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
         <a href="add_payment.php"><i class="fas fa-credit-card me-2"></i>Legg til Betaling</a>
         <a href="add_trener.php"><i class="fas fa-user-tie me-2"></i>Legg til Trener</a>
+        <a href="Nyheter/add_nyheter.php"><i class="fas fa-newspaper me-2"></i>Legg til Nyhet</a>
         <a href="add_admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
         <a href="start_side.php"><i class="fas fa-user-shield me-2"></i>Tilbake til Panel</a>
         <a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
     </div>
+
 
     <div class="content">
         <h2>Legg til nytt arrangement</h2>
 
         <form action="process_arrangement.php" method="POST">
             <input type="hidden" name="action" value="add">
-<label for="trener_id">Trener:</label>
-<select name="trener_id" id="trener_id" required>
-    <option value="">Velg trener</option>
-    <?php
+            <label for="trener_id">Trener:</label>
+            <select name="trener_id" id="trener_id" required>
+                <option value="">Velg trener</option>
+                <?php
     require __DIR__ . '/../supabase_connect.php';
     $sql = "SELECT trener_id, navn FROM Trenere";
     $stmt = $pdo->query($sql);
@@ -149,10 +150,10 @@
               </option>";
     }
     ?>
-</select>
+            </select>
 
-<label for="navn">Navn:</label>
-<input type="text" name="navn" id="navn" readonly required>
+            <label for="navn">Navn:</label>
+            <input type="text" name="navn" id="navn" readonly required>
 
 
             <label for="dato">Dato:</label>
@@ -172,18 +173,20 @@
 
             <div class="text-center mt-4 d-flex justify-content-center gap-3">
                 <button type="submit" class="btn btn-primary">Legg til Arrangement</button>
-                <button type="button" class="btn btn-primary" onclick="window.location.href='manage_arrangement.php'">Administrer Arrangementer</button>
+                <button type="button" class="btn btn-primary"
+                    onclick="window.location.href='manage_arrangement.php'">Administrer Arrangementer</button>
             </div>
         </form>
     </div>
-	
-<script>
-document.getElementById('trener_id').addEventListener('change', function () {
-    const selected = this.options[this.selectedIndex];
-    const trenerNavn = selected.getAttribute('data-navn');
-    document.getElementById('navn').value = trenerNavn || '';
-});
-</script>
+
+    <script>
+    document.getElementById('trener_id').addEventListener('change', function() {
+        const selected = this.options[this.selectedIndex];
+        const trenerNavn = selected.getAttribute('data-navn');
+        document.getElementById('navn').value = trenerNavn || '';
+    });
+    </script>
 
 </body>
+
 </html>

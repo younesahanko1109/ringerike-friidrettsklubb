@@ -124,16 +124,14 @@ if (!isset($_SESSION['admin_id'])) {
     <div class="sidebar">
         <h4>Adminpanel</h4>
         <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til Medlem</a>
-        <a href="manage_medlem_soknad.php"><i class="fas fa-user-shield me-2"></i>Se forespørsler for medlemskap</a>
         <a href="add_arrangement.php"><i class="fas fa-user-shield me-2"></i>Legg til arrangementer</a>
-        <a href="add_member_arrangement.php" class="fas fa-newspaper me-2">Administrer medlemmer i arrangementer</a>
         <a href="add_friidrett_result.php"><i class="fas fa-running me-2"></i>Legg til friidrett Resultat</a>
         <a href="add_bootcamp_result.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
         <a href="add_payment.php"><i class="fas fa-credit-card me-2"></i>Legg til Betaling</a>
         <a href="add_trener.php"><i class="fas fa-user-tie me-2"></i>Legg til Trener</a>
         <a href="Nyheter/add_nyheter.php"><i class="fas fa-newspaper me-2"></i>Legg til Nyhet</a>
         <a href="add_admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
-        <a href="manage_nyheter.php" class="fas fa-newspaper me-2">Administrer Nyheter</a>
+
 
         <a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
     </div>

@@ -120,11 +120,11 @@
     <div class="sidebar">
         <h4>Adminpanel</h4>
         <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til Medlem</a>
-        <a href="manage_medlem_soknad.php"><i class="fas fa-user-shield me-2"></i>Se forespørsler for medlemskap</a>
         <a href="add_friidrett_result.php"><i class="fas fa-running me-2"></i>Legg til friidrett Resultat</a>
         <a href="add_bootcamp_result.php"><i class="fas fa-dumbbell me-2"></i>Legg til Bootcamp Resultat</a>
         <a href="add_payment.php"><i class="fas fa-credit-card me-2"></i>Legg til Betaling</a>
         <a href="add_trener.php"><i class="fas fa-user-tie me-2"></i>Legg til Trener</a>
+        <a href="Nyheter/add_nyheter.php"><i class="fas fa-newspaper me-2"></i>Legg til Nyhet</a>
         <a href="add_admin.php"><i class="fas fa-user-shield me-2"></i>Legg til Admin</a>
         <a href="start_side.php"><i class="fas fa-user-shield me-2"></i>Tilbake til Panel</a>
         <a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
@@ -158,8 +158,8 @@
 
             <label for="belop">Beløp:</label>
             <input type="number" step="0.01" name="belop" required>
-<label for="betalingsfrist">Betalingsfrist:</label>
-<input type="date" name="betalingsfrist" id="betalingsfrist" required>
+            <label for="betalingsfrist">Betalingsfrist:</label>
+            <input type="date" name="betalingsfrist" id="betalingsfrist" required>
 
 
             <label for="status">Status:</label>
@@ -168,32 +168,28 @@
                 <option value="fullført">Fullført</option>
                 <option value="avbrutt">Avbrutt</option>
             </select>
-			
-<label for="kontonummer">Kontonummer:</label>
-<input type="text" name="kontonummer" id="kontonummer"
-       pattern="^\d{11}$"
-       title="Kontonummer må bestå av nøyaktig 11 sifre."
-       required>
+
+            <label for="kontonummer">Kontonummer:</label>
+            <input type="text" name="kontonummer" id="kontonummer" pattern="^\d{11}$"
+                title="Kontonummer må bestå av nøyaktig 11 sifre." required>
 
 
-<label for="kid_nr">KID:</label>
-<input type="text" name="kid_nr" id="kid_nr"
-       pattern="^\d{2,25}$"
-       title="KID-nummer må være mellom 2 og 25 sifre og kun inneholde tall."
-       required>
+            <label for="kid_nr">KID:</label>
+            <input type="text" name="kid_nr" id="kid_nr" pattern="^\d{2,25}$"
+                title="KID-nummer må være mellom 2 og 25 sifre og kun inneholde tall." required>
 
 
-			
-			
-						
-						<div class="text-center mt-4 d-flex justify-content-center gap-3">
-    <button type="submit" name="action" value="add" class="btn btn-primary">
-        Legg til Betaling
-    </button>
-    <button type="button" class="btn btn-primary" onclick="window.location.href='manage_payments.php'">
-        Administrer Betalinger
-    </button>
-</div>
+
+
+
+            <div class="text-center mt-4 d-flex justify-content-center gap-3">
+                <button type="submit" name="action" value="add" class="btn btn-primary">
+                    Legg til Betaling
+                </button>
+                <button type="button" class="btn btn-primary" onclick="window.location.href='manage_payments.php'">
+                    Administrer Betalinger
+                </button>
+            </div>
         </form>
 
 
