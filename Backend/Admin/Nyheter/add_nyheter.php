@@ -131,7 +131,7 @@
         <a href="../../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg
             ut</a>
     </div>
-    <div class="container mt-5">
+    <div class="content">
         <h2>Legg til Nyhet</h2>
         <form action="process_nyheter.php" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="action" value="add">
