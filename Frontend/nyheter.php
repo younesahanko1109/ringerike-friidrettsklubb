@@ -109,6 +109,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .hero h1 {
+        padding-bottom: 20px;
         margin: 0;
         font-size: 2.5rem;
         color: #0056b3;

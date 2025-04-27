@@ -106,6 +106,7 @@ require __DIR__ . '/supabase_connect.php';
     }
 
     .hero h1 {
+        padding-bottom: 20px;
         margin: 0;
         font-size: 2.5rem;
         color: #0056b3;
@@ -298,7 +299,7 @@ require __DIR__ . '/supabase_connect.php';
     </header>
 
     <div class="hero">
-        <h2>Våre Trenere</h2>
+        <h1>Våre Trenere</h1>
         <div class="trenere-container">
             <?php
         $stmt = $pdo->query("SELECT navn, epost, telefon, spesialitet, erfaring, bildet_trener FROM Trenere");
