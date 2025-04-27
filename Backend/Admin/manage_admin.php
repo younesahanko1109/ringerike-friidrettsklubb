@@ -224,6 +224,8 @@ session_start();
         <a href="add_admin.php">
             <button>Legg til ny administrator</button>
         </a>
+
+
         <br>
         <a href="start_side.php">
             <button>Tilbake til forsiden</button>

@@ -64,15 +64,57 @@ require __DIR__ . '/supabase_connect.php';
         color: #ffcc00;
     }
 
-
-    .container {
-        max-width: 1100px;
-        margin: 0 auto;
+    .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
     }
 
-    h1 {
+    .menu-toggle span {
+        background: white;
+        height: 3px;
+        width: 25px;
+        margin: 4px 0;
+        border-radius: 2px;
+    }
+
+    nav.active ul {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: #0056b3;
+        padding: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+        nav ul {
+            display: none;
+        }
+
+        .menu-toggle {
+            display: flex;
+        }
+    }
+
+    .hero {
         text-align: center;
-        margin-bottom: 40px;
+        padding: 50px 20px;
+        background: linear-gradient(to bottom right, #d9eaff, #ffffff);
+    }
+
+    .hero h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        color: #0056b3;
+    }
+
+    .hero p {
+        color: #0056b3;
+        margin: 20px 0;
+        font-size: 1.2rem;
     }
 
     .nyheter-grid {
@@ -255,24 +297,25 @@ require __DIR__ . '/supabase_connect.php';
         </nav>
     </header>
 
-
-    <h2>Våre Trenere</h2>
-    <div class="trenere-container">
-        <?php
+    <div class="hero">
+        <h2>Våre Trenere</h2>
+        <div class="trenere-container">
+            <?php
         $stmt = $pdo->query("SELECT navn, epost, telefon, spesialitet, erfaring, bildet_trener FROM Trenere");
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)):
         ?>
-        <div class="trener-card">
-            <?php if (!empty($row['bildet_trener'])): ?>
-            <img src="<?= htmlspecialchars($row['bildet_trener']) ?>" alt="Bilde av trener">
-            <?php endif; ?>
-            <h4><?= htmlspecialchars($row['navn']) ?></h4>
-            <p><strong>E-post:</strong> <?= htmlspecialchars($row['epost']) ?></p>
-            <p><strong>Telefon:</strong> <?= htmlspecialchars($row['telefon']) ?></p>
-            <p><strong>Spesialitet:</strong> <?= htmlspecialchars($row['spesialitet']) ?></p>
-            <p><strong>Erfaring:</strong> <?= htmlspecialchars($row['erfaring']) ?></p>
+            <div class="trener-card">
+                <?php if (!empty($row['bildet_trener'])): ?>
+                <img src="<?= htmlspecialchars($row['bildet_trener']) ?>" alt="Bilde av trener">
+                <?php endif; ?>
+                <h4><?= htmlspecialchars($row['navn']) ?></h4>
+                <p><strong>E-post:</strong> <?= htmlspecialchars($row['epost']) ?></p>
+                <p><strong>Telefon:</strong> <?= htmlspecialchars($row['telefon']) ?></p>
+                <p><strong>Spesialitet:</strong> <?= htmlspecialchars($row['spesialitet']) ?></p>
+                <p><strong>Erfaring:</strong> <?= htmlspecialchars($row['erfaring']) ?></p>
+            </div>
+            <?php endwhile; ?>
         </div>
-        <?php endwhile; ?>
     </div>
 
     <footer>

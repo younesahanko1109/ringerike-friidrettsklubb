@@ -67,15 +67,57 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         color: #ffcc00;
     }
 
-
-    .container {
-        max-width: 1100px;
-        margin: 0 auto;
+    .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
     }
 
-    h1 {
+    .menu-toggle span {
+        background: white;
+        height: 3px;
+        width: 25px;
+        margin: 4px 0;
+        border-radius: 2px;
+    }
+
+    nav.active ul {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: #0056b3;
+        padding: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+        nav ul {
+            display: none;
+        }
+
+        .menu-toggle {
+            display: flex;
+        }
+    }
+
+    .hero {
         text-align: center;
-        margin-bottom: 40px;
+        padding: 50px 20px;
+        background: linear-gradient(to bottom right, #d9eaff, #ffffff);
+    }
+
+    .hero h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        color: #0056b3;
+    }
+
+    .hero p {
+        color: #0056b3;
+        margin: 20px 0;
+        font-size: 1.2rem;
     }
 
     .nyheter-grid {
@@ -225,7 +267,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </nav>
     </header>
 
-    <div class="container">
+    <div class="hero">
         <h1>Nyheter</h1>
         <div class="nyheter-grid">
             <?php foreach ($nyheter as $nyhet): ?>
@@ -279,6 +321,12 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </footer>
 
+    <script>
+    function toggleMenu() {
+        const nav = document.getElementById("navbar");
+        nav.classList.toggle("active");
+    }
+    </script>
 </body>
 
 </html>

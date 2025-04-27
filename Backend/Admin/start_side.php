@@ -200,7 +200,7 @@ if (!isset($_SESSION['admin_id'])) {
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="manage_trener.php" class="text-decoration-none text-dark">
+                <a href="manage_trenere.php" class="text-decoration-none text-dark">
                     <div class="card-tile">
                         <i class="fas fa-user-tie"></i>
                         <h5>Administrer Trener</h5>
