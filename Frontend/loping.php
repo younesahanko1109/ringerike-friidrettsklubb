@@ -148,9 +148,9 @@
             <div class="bilde">
                 <img src="Bilder/bakgrunn.jpg" alt="Løpebilde" />
             </div>
-
-
         </div>
+
+    </div>
 
 </body>
 
