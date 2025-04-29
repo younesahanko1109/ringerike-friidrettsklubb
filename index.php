@@ -297,7 +297,7 @@
         <p class="tilbud_hos_oss">Tilbud hos oss</p>
 
         <section class="trainer-section">
-            <div class="trainer-card" onclick="window.location.href='loping.php'">
+            <div class="trainer-card" onclick="window.location.href='Frontend/loping.php'">
                 <img src="Frontend/Bilder/running.png" alt="Løping" />
                 <p>Løping</p>
             </div>
