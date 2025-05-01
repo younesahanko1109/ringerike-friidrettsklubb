@@ -1,80 +1,253 @@
 <!DOCTYPE html>
 <html lang="no">
+
 <head>
     <meta charset="UTF-8">
     <title>Personvernerklæring - Ringerike Friidrettsklubb</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 30px;
-            background-color: #f4f6f9;
-            color: #333;
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        color: #333;
+    }
+
+    header {
+        background-color: #0056b3;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+    }
+
+    .logo img {
+        height: 50px;
+        margin-right: 10px;
+    }
+
+    .logo span {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    nav ul li a:hover {
+        color: #ffcc00;
+    }
+
+    .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        background: white;
+        height: 3px;
+        width: 25px;
+        margin: 4px 0;
+        border-radius: 2px;
+    }
+
+    nav.active ul {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: #0056b3;
+        padding: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+        nav ul {
+            display: none;
         }
-        h1, h2 {
-            color: #2c3e50;
+
+        .menu-toggle {
+            display: flex;
         }
-        p {
-            margin-bottom: 15px;
-            line-height: 1.6;
-        }
-        ul {
-            margin-left: 20px;
-        }
+    }
+
+    .hero {
+        text-align: center;
+        padding: 50px 20px;
+        background: linear-gradient(to bottom right, #d9eaff, #ffffff);
+    }
+
+    .hero h1 {
+        padding-bottom: 20px;
+        margin: 0;
+        font-size: 2.5rem;
+        color: #0056b3;
+    }
+
+    h1,
+    h2 {
+        color: #2c3e50;
+    }
+
+    p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+
+    ul {
+        margin-left: 20px;
+    }
     </style>
 </head>
+
 <body>
 
-    <h1>Personvernerklæring</h1>
-    <p><strong>Sist oppdatert:</strong> 20. april 2025</p>
+    <header>
+        <div class="logo">
+            <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
+            <span>Ringerike Friidrettsklubb</span>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="navbar">
+            <ul>
+                <li><a href="../index.php">Hjem</a></li>
+                <li><a href="../Backend/login.php">Logg inn</a></li>
+                <li><a href="nyheter.php">Nyheter</a></li>
+                <li><a href="trenere.php">Trenere</a></li>
+                <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <h2>1. Hvem vi er</h2>
-    <p>Ringerike Friidrettsklubb er ansvarlig for behandlingen av personopplysninger som samles inn gjennom våre systemer og skjemaer.</p>
+    <div class="hero">
 
-    <h2>2. Hvilke personopplysninger vi samler inn</h2>
-    <p>Vi lagrer følgende informasjon om medlemmer, trenere og foresatte:</p>
-    <ul>
-        <li>Navn</li>
-        <li>E-postadresse</li>
-        <li>Telefonnummer</li>
-        <li>Fødselsdato</li>
-        <li>Passord (lagret sikkert og kryptert)</li>
-        <li>Medlemskapstype og gruppe</li>
-        <li>Trenings- og arrangementsdeltakelse</li>
-        <li>Betalingsinformasjon (beløp, frist, status, KID, kontonummer)</li>
-        <li>Bilder av trenere (frivillig)</li>
-        <li>Resultater og prestasjoner i friidrett og bootcamp</li>
-    </ul>
+        <h1>Personvernerklæring</h1>
+        <p><strong>Sist oppdatert:</strong> 20. april 2025</p>
 
-    <h2>3. Hvorfor samler vi inn data</h2>
-    <p>Vi samler inn data for å kunne:</p>
-    <ul>
-        <li>Administrere medlemskap og treningsgrupper</li>
-        <li>Kommunisere med medlemmer og foresatte</li>
-        <li>Planlegge og gjennomføre arrangementer</li>
-        <li>Føre oversikt over betalinger</li>
-        <li>Lagre resultater og statistikk</li>
-    </ul>
+        <h2>1. Hvem vi er</h2>
+        <p>Ringerike Friidrettsklubb er ansvarlig for behandlingen av personopplysninger som samles inn gjennom våre
+            systemer og skjemaer.</p>
 
-    <h2>4. Lagring og sletting</h2>
-    <p>Vi lagrer data så lenge det er nødvendig for formålet det ble samlet inn for, og i tråd med lovpålagte krav. Du kan når som helst be om å få slettet dine personopplysninger.</p>
+        <h2>2. Hvilke personopplysninger vi samler inn</h2>
+        <p>Vi lagrer følgende informasjon om medlemmer, trenere og foresatte:</p>
+        <ul>
+            <li>Navn</li>
+            <li>E-postadresse</li>
+            <li>Telefonnummer</li>
+            <li>Fødselsdato</li>
+            <li>Passord (lagret sikkert og kryptert)</li>
+            <li>Medlemskapstype og gruppe</li>
+            <li>Trenings- og arrangementsdeltakelse</li>
+            <li>Betalingsinformasjon (beløp, frist, status, KID, kontonummer)</li>
+            <li>Bilder av trenere (frivillig)</li>
+            <li>Resultater og prestasjoner i friidrett og bootcamp</li>
+        </ul>
 
-    <h2>5. Sikkerhet</h2>
-    <p>Vi bruker sikre tilkoblinger og tilgangskontroll (Supabase Auth) for å beskytte dine data. Passord lagres som kryptografiske hasher og bilder lastes opp via sikret lagring.</p>
+        <h2>3. Hvorfor samler vi inn data</h2>
+        <p>Vi samler inn data for å kunne:</p>
+        <ul>
+            <li>Administrere medlemskap og treningsgrupper</li>
+            <li>Kommunisere med medlemmer og foresatte</li>
+            <li>Planlegge og gjennomføre arrangementer</li>
+            <li>Føre oversikt over betalinger</li>
+            <li>Lagre resultater og statistikk</li>
+        </ul>
 
-    <h2>6. Dine rettigheter</h2>
-    <p>Du har rett til:</p>
-    <ul>
-        <li>Å be om innsyn i hvilke opplysninger vi har om deg</li>
-        <li>Å få rettet feilaktig informasjon</li>
-        <li>Å få slettet dine data («retten til å bli glemt»)</li>
-        <li>Å klage til Datatilsynet dersom du mener dine rettigheter ikke ivaretas</li>
-    </ul>
+        <h2>4. Lagring og sletting</h2>
+        <p>Vi lagrer data så lenge det er nødvendig for formålet det ble samlet inn for, og i tråd med lovpålagte krav.
+            Du
+            kan når som helst be om å få slettet dine personopplysninger.</p>
 
-    <h2>7. Kontaktinformasjon</h2>
-    <p>For spørsmål om personvern, kontakt oss på:<br>
-    <strong>E-post:</strong> ringerikefriidrettsklubb@gmail.com</p>
+        <h2>5. Sikkerhet</h2>
+        <p>Vi bruker sikre tilkoblinger og tilgangskontroll (Supabase Auth) for å beskytte dine data. Passord lagres som
+            kryptografiske hasher og bilder lastes opp via sikret lagring.</p>
 
+        <h2>6. Dine rettigheter</h2>
+        <p>Du har rett til:</p>
+        <ul>
+            <li>Å be om innsyn i hvilke opplysninger vi har om deg</li>
+            <li>Å få rettet feilaktig informasjon</li>
+            <li>Å få slettet dine data («retten til å bli glemt»)</li>
+            <li>Å klage til Datatilsynet dersom du mener dine rettigheter ikke ivaretas</li>
+        </ul>
+
+        <h2>7. Kontaktinformasjon</h2>
+        <p>For spørsmål om personvern, kontakt oss på:<br>
+            <strong>E-post:</strong> ringerikefriidrettsklubb@gmail.com
+        </p>
+    </div>
+
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Kontakt Oss</h3>
+                <p>Epost: oliverkjos@gmail.com</p>
+                <p>Tlf: +47XXXXXXXX</p>
+            </div>
+            <div class="footer-section">
+                <h3>Nyttige Lenker</h3>
+                <ul>
+                    <li><a href="../index.php">Hjem</a></li>
+                    <li><a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
+                    <li><a href="nyheter.php">Nyheter</a></li>
+                    <li><a href="trenere.php">Trenere</a></li>
+                    <li><a href="personvernerklæring.php">Personvern</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Meld deg på Nyhetsbrev</h3>
+                <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
+                <form action="#" method="post">
+                    <input type="email" placeholder="Skriv inn e-post" required />
+                    <button type="submit">Abonner</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
+        </div>
+    </footer>
+
+    <script>
+    function toggleMenu() {
+        const nav = document.getElementById("navbar");
+        nav.classList.toggle("active");
+    }
+    </script>
 </body>
+
 </html>
