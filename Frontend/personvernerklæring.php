@@ -2,7 +2,7 @@
 <html lang="no">
 
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <title>Personvernerklæring - Ringerike Friidrettsklubb</title>
     <style>
     * {
@@ -108,7 +108,6 @@
         color: #0056b3;
     }
 
-
     footer {
         background-color: #0056b3;
         color: white;
@@ -200,27 +199,45 @@
         margin-left: 20px;
     }
 
-    .cards-grid {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-        margin-top: 30px;
+    .content-wrapper {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 40px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        line-height: 1.8;
+        font-size: 1.05rem;
+        color: #1a1a1a;
+        text-align: left;
     }
 
-    .card {
-        width: 1300px;
-        background-color: #fff;
-        border-radius: 15px;
-        overflow: hidden;
-        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-        transition: transform 0.3s ease;
+    .content-wrapper h1,
+    .content-wrapper h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-top: 40px;
+        margin-bottom: 10px;
+        color: #1a1a1a;
+    }
+
+    .content-wrapper h2:first-of-type {
+        margin-top: 0;
+    }
+
+    .content-wrapper ul {
+        padding-left: 20px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .content-wrapper li {
+        margin-bottom: 6px;
     }
     </style>
 </head>
 
 <body>
-
     <header>
         <div class="logo">
             <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
@@ -243,71 +260,76 @@
     </header>
 
     <div class="hero">
-
         <h1>Personvernerklæring</h1>
         <p><strong>Sist oppdatert:</strong> 20. april 2025</p>
 
-        <div class="cards-grid">
-            <div class="card">
+        <div class="content-wrapper">
+            <h2>1. Hvem vi er</h2>
+            <p>
+                Ringerike Friidrettsklubb er ansvarlig for behandlingen av
+                personopplysninger som samles inn gjennom våre systemer og skjemaer.
+            </p>
 
-                <h2>1. Hvem vi er</h2>
-                <p>Ringerike Friidrettsklubb er ansvarlig for behandlingen av personopplysninger som samles inn gjennom
-                    våre
-                    systemer og skjemaer.</p>
+            <h2>2. Hvilke personopplysninger vi samler inn</h2>
+            <p>
+                Vi lagrer følgende informasjon om medlemmer, trenere og foresatte:
+            </p>
+            <ul>
+                <li>Navn</li>
+                <li>E-postadresse</li>
+                <li>Telefonnummer</li>
+                <li>Fødselsdato</li>
+                <li>Passord (lagret sikkert og kryptert)</li>
+                <li>Medlemskapstype og gruppe</li>
+                <li>Trenings- og arrangementsdeltakelse</li>
+                <li>Betalingsinformasjon (beløp, frist, status, KID, kontonummer)</li>
+                <li>Bilder av trenere (frivillig)</li>
+                <li>Resultater og prestasjoner i friidrett og bootcamp</li>
+            </ul>
 
-                <h2>2. Hvilke personopplysninger vi samler inn</h2>
-                <p>Vi lagrer følgende informasjon om medlemmer, trenere og foresatte:</p>
-                <ul>
-                    <li>Navn</li>
-                    <li>E-postadresse</li>
-                    <li>Telefonnummer</li>
-                    <li>Fødselsdato</li>
-                    <li>Passord (lagret sikkert og kryptert)</li>
-                    <li>Medlemskapstype og gruppe</li>
-                    <li>Trenings- og arrangementsdeltakelse</li>
-                    <li>Betalingsinformasjon (beløp, frist, status, KID, kontonummer)</li>
-                    <li>Bilder av trenere (frivillig)</li>
-                    <li>Resultater og prestasjoner i friidrett og bootcamp</li>
-                </ul>
+            <h2>3. Hvorfor samler vi inn data</h2>
+            <p>Vi samler inn data for å kunne:</p>
+            <ul>
+                <li>Administrere medlemskap og treningsgrupper</li>
+                <li>Kommunisere med medlemmer og foresatte</li>
+                <li>Planlegge og gjennomføre arrangementer</li>
+                <li>Føre oversikt over betalinger</li>
+                <li>Lagre resultater og statistikk</li>
+            </ul>
 
-                <h2>3. Hvorfor samler vi inn data</h2>
-                <p>Vi samler inn data for å kunne:</p>
-                <ul>
-                    <li>Administrere medlemskap og treningsgrupper</li>
-                    <li>Kommunisere med medlemmer og foresatte</li>
-                    <li>Planlegge og gjennomføre arrangementer</li>
-                    <li>Føre oversikt over betalinger</li>
-                    <li>Lagre resultater og statistikk</li>
-                </ul>
+            <h2>4. Lagring og sletting</h2>
+            <p>
+                Vi lagrer data så lenge det er nødvendig for formålet det ble samlet
+                inn for, og i tråd med lovpålagte krav. Du kan når som helst be om å
+                få slettet dine personopplysninger.
+            </p>
 
-                <h2>4. Lagring og sletting</h2>
-                <p>Vi lagrer data så lenge det er nødvendig for formålet det ble samlet inn for, og i tråd med
-                    lovpålagte krav.
-                    Du
-                    kan når som helst be om å få slettet dine personopplysninger.</p>
+            <h2>5. Sikkerhet</h2>
+            <p>
+                Vi bruker sikre tilkoblinger og tilgangskontroll (Supabase Auth) for å
+                beskytte dine data. Passord lagres som kryptografiske hasher og bilder
+                lastes opp via sikret lagring.
+            </p>
 
-                <h2>5. Sikkerhet</h2>
-                <p>Vi bruker sikre tilkoblinger og tilgangskontroll (Supabase Auth) for å beskytte dine data. Passord
-                    lagres som
-                    kryptografiske hasher og bilder lastes opp via sikret lagring.</p>
+            <h2>6. Dine rettigheter</h2>
+            <p>Du har rett til:</p>
+            <ul>
+                <li>Å be om innsyn i hvilke opplysninger vi har om deg</li>
+                <li>Å få rettet feilaktig informasjon</li>
+                <li>Å få slettet dine data («retten til å bli glemt»)</li>
+                <li>
+                    Å klage til Datatilsynet dersom du mener dine rettigheter ikke
+                    ivaretas
+                </li>
+            </ul>
 
-                <h2>6. Dine rettigheter</h2>
-                <p>Du har rett til:</p>
-                <ul>
-                    <li>Å be om innsyn i hvilke opplysninger vi har om deg</li>
-                    <li>Å få rettet feilaktig informasjon</li>
-                    <li>Å få slettet dine data («retten til å bli glemt»)</li>
-                    <li>Å klage til Datatilsynet dersom du mener dine rettigheter ikke ivaretas</li>
-                </ul>
-
-                <h2>7. Kontaktinformasjon</h2>
-                <p>For spørsmål om personvern, kontakt oss på:<br>
-                    <strong>E-post:</strong> ringerikefriidrettsklubb@gmail.com
-                </p>
-            </div>
+            <h2>7. Kontaktinformasjon</h2>
+            <p>
+                For spørsmål om personvern, kontakt oss på:<br />
+                <strong>E-post:</strong> ringerikefriidrettsklubb@gmail.com
+            </p>
         </div>
     </div>
-
 
     <footer>
         <div class="footer-container">
@@ -320,7 +342,9 @@
                 <h3>Nyttige Lenker</h3>
                 <ul>
                     <li><a href="../index.php">Hjem</a></li>
-                    <li><a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
+                    <li>
+                        <a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a>
+                    </li>
                     <li><a href="nyheter.php">Nyheter</a></li>
                     <li><a href="trenere.php">Trenere</a></li>
                     <li><a href="personvernerklæring.php">Personvern</a></li>
@@ -341,7 +365,9 @@
                 <a href="#">Instagram</a>
                 <a href="#">Twitter</a>
             </div>
-            <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
+            <p>
+                &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.
+            </p>
         </div>
     </footer>
 
