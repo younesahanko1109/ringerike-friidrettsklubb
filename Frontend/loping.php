@@ -2,8 +2,8 @@
 <html lang="no">
 
 <head>
-    <meta charset="UTF-8">
-    <title> Løping - Ringerike FIK</title>
+    <meta charset="UTF-8" />
+    <title>Løping - Ringerike FIK</title>
     <style>
     * {
         box-sizing: border-box;
@@ -111,16 +111,54 @@
         padding: 40px 20px;
     }
 
-    .bilde img {
+    .bilde {
+        position: relative;
         width: 100%;
         height: 500px;
+        overflow: hidden;
+        padding: 20px;
+    }
+
+    .bilde img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .bilde h1 {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 15px 25px;
+        border-radius: 10px;
+        font-size: 2rem;
+        z-index: 1;
+        margin: 0;
+    }
+
+    .cards-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .card {
+        width: 400px;
+        background-color: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
     }
     </style>
-
 </head>
 
 <body>
-
     <header>
         <div class="logo">
             <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
@@ -144,14 +182,98 @@
 
     <div class="hero">
         <div class="wrapper">
-            <h1>Løping</h1>
             <div class="bilde">
+                <h1>Løping</h1>
                 <img src="Bilder/bakgrunn.jpg" alt="Løpebilde" />
             </div>
-        </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <h2>Om Løping</h2>
+                    <p>
+                        Løping er en av de mest grunnleggende og populære aktivitetene
+                        innen friidrett.
+                    </p>
+                    <p>
+                        Det passer for alle aldersgrupper, enten du ønsker å konkurrere,
+                        forbedre formen eller bare oppleve løpeglede.
+                    </p>
+                    <p>
+                        Hos Ringerike Friidrettsklubb tilbyr vi et bredt løpstilbud i et
+                        trygt, sosialt og motiverende miljø.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Hva tilbyr vi?</h3>
+                    <p>Treninger for både nybegynnere og erfarne løpere</p>
+                    <p>Fokus på teknikk, styrke og utholdenhet</p>
+                    <p>Spesialisering innen sprint, mellomdistanse og langdistanse</p>
+                    <p>
+                        Muligheter for å delta i lokale, regionale og nasjonale
+                        konkurranser
+                    </p>
+                </div>
 
+                <div class="bilde">
+                    <h1>Forskjellige Distanser:</h1>
+                    <img src="Bilder/400m.jpg" alt="Løpebilde" />
+                </div>
+
+                <div class="card">
+                    <h3>Hva tilbyr vi?</h3>
+                    <p>Treninger for både nybegynnere og erfarne løpere</p>
+                    <p>Fokus på teknikk, styrke og utholdenhet</p>
+                    <p>Spesialisering innen sprint, mellomdistanse og langdistanse</p>
+                    <p>
+                        Muligheter for å delta i lokale, regionale og nasjonale
+                        konkurranser
+                    </p>
+                </div>
+            </div>
+        </div>
     </div>
 
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Kontakt Oss</h3>
+                <p>Epost: oliverkjos@gmail.com</p>
+                <p>Tlf: +47XXXXXXXX</p>
+            </div>
+            <div class="footer-section">
+                <h3>Nyttige Lenker</h3>
+                <ul>
+                    <li><a href="../index.php">Hjem</a></li>
+                    <li><a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
+                    <li><a href="nyheter.php">Nyheter</a></li>
+                    <li><a href="trenere.php">Trenere</a></li>
+                    <li><a href="personvernerklæring.php">Personvern</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Meld deg på Nyhetsbrev</h3>
+                <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
+                <form action="#" method="post">
+                    <input type="email" placeholder="Skriv inn e-post" required />
+                    <button type="submit">Abonner</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
+        </div>
+    </footer>
+
+    <script>
+    function toggleMenu() {
+        const nav = document.getElementById("navbar");
+        nav.classList.toggle("active");
+    }
+    </script>
 </body>
 
 </html>
