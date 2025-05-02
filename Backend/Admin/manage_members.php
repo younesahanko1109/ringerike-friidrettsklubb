@@ -77,8 +77,7 @@ session_start();
     }
 
     .table-wrapper table {
-        min-width: 1000px;
-        /* Juster ved behov */
+        width: 100%;
     }
 
 
@@ -155,6 +154,12 @@ session_start();
 
     /* Mobil (under 768px) */
     @media (max-width: 767px) {
+        .table-wrapper table {
+            min-width: 900px;
+            /* Bare på mobil */
+        }
+
+
         .sidebar {
             display: none;
         }
