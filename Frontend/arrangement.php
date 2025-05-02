@@ -195,24 +195,28 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </nav>
     </header>
 
-    <div class="container">
-        <h1>Kommende arrangementer</h1>
-        <div class="arrangement-grid">
-            <?php foreach ($arrangementer as $arr): ?>
-            <div class="arrangement-kort">
-                <h2><?= htmlspecialchars($arr['type']) ?></h2>
-                <div class="felt"><span class="label">Arrangementnavn:</span> <?= htmlspecialchars($arr['navn']) ?>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Kommende arrangementer</h1>
+            <div class="arrangement-grid">
+                <?php foreach ($arrangementer as $arr): ?>
+                <div class="arrangement-kort">
+                    <h2><?= htmlspecialchars($arr['type']) ?></h2>
+                    <div class="felt"><span class="label">Arrangementnavn:</span> <?= htmlspecialchars($arr['navn']) ?>
+                    </div>
+                    <div class="felt"><span class="label">Dato:</span> <?= date('d.m.Y', strtotime($arr['dato'])) ?>
+                    </div>
+                    <div class="felt"><span class="label">Tid:</span>
+                        <?= $arr['tid'] ? date('H:i', strtotime($arr['tid'])) : 'Ikke angitt' ?></div>
+                    <div class="felt"><span class="label">Sted:</span> <?= htmlspecialchars($arr['sted']) ?></div>
+                    <div class="felt"><span class="label">Trener:</span>
+                        <?= htmlspecialchars($arr['trener_navn'] ?? 'Ikke angitt') ?></div>
+                    <div class="felt"><span class="label">Beskrivelse:</span><br>
+                        <?= nl2br(htmlspecialchars($arr['beskrivelse'])) ?></div>
                 </div>
-                <div class="felt"><span class="label">Dato:</span> <?= date('d.m.Y', strtotime($arr['dato'])) ?></div>
-                <div class="felt"><span class="label">Tid:</span>
-                    <?= $arr['tid'] ? date('H:i', strtotime($arr['tid'])) : 'Ikke angitt' ?></div>
-                <div class="felt"><span class="label">Sted:</span> <?= htmlspecialchars($arr['sted']) ?></div>
-                <div class="felt"><span class="label">Trener:</span>
-                    <?= htmlspecialchars($arr['trener_navn'] ?? 'Ikke angitt') ?></div>
-                <div class="felt"><span class="label">Beskrivelse:</span><br>
-                    <?= nl2br(htmlspecialchars($arr['beskrivelse'])) ?></div>
+                <?php endforeach; ?>
             </div>
-            <?php endforeach; ?>
         </div>
     </div>
 </body>
