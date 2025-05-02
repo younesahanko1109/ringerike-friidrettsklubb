@@ -155,6 +155,31 @@ session_start();
 
         form {
             width: 100%;
+            min-width: unset;
+            max-width: 100%;
+        }
+
+        table {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        th,
+        td {
+            font-size: 13px;
+            padding: 8px 10px;
+        }
+
+        button {
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .content h2 {
+            font-size: 20px;
         }
     }
     </style>
