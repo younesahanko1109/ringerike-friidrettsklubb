@@ -154,12 +154,6 @@ session_start();
 
     /* Mobil (under 768px) */
     @media (max-width: 767px) {
-        .table-wrapper table {
-            min-width: 900px;
-            /* Bare på mobil */
-        }
-
-
         .sidebar {
             display: none;
         }
@@ -170,24 +164,32 @@ session_start();
             padding: 10px;
         }
 
-        form {
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .table-wrapper table {
             width: 100%;
             min-width: unset;
-            max-width: 100%;
+            white-space: nowrap;
+            border-collapse: collapse;
         }
 
         table {
-            display: block;
-            width: 100%;
-            overflow-x: auto;
-            white-space: nowrap;
-            -webkit-overflow-scrolling: touch;
+            display: table;
         }
 
         th,
         td {
             font-size: 13px;
             padding: 8px 10px;
+        }
+
+        form {
+            width: 100%;
+            max-width: 100%;
+            min-width: unset;
         }
 
         button {
@@ -204,55 +206,6 @@ session_start();
             display: flex;
             flex-direction: column;
             gap: 5px;
-        }
-    }
-
-    @media (min-width: 768px) and (max-width: 1024px) {
-        .sidebar {
-            display: block;
-            width: 220px;
-            position: fixed;
-            height: 100vh;
-        }
-
-        .content {
-            margin-left: 240px;
-            width: calc(100% - 240px);
-            padding: 15px;
-        }
-
-        form {
-            width: 100%;
-            max-width: 100%;
-        }
-
-        table {
-            display: block;
-            width: 100%;
-            overflow-x: auto;
-            white-space: nowrap;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        th,
-        td {
-            font-size: 14px;
-            padding: 10px 12px;
-        }
-
-        td:last-child {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        button {
-            width: 100%;
-            font-size: 15px;
-        }
-
-        .content h2 {
-            font-size: 22px;
         }
     }
     </style>
