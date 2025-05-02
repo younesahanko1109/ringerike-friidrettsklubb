@@ -113,8 +113,8 @@ session_start();
 
 
     form {
-        max-width: 600px;
-        min-width: 600px;
+        max-width: 100%;
+        width: 100%;
         background: white;
         padding: 20px;
         border-radius: 10px;
