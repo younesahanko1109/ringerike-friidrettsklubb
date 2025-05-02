@@ -12,82 +12,209 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <!DOCTYPE html>
 <html lang="no">
+
 <head>
     <meta charset="UTF-8">
     <title>Arrangementer - Ringerike FIK</title>
-    <link rel="stylesheet" href="styles.css">
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            padding: 20px;
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        color: #333;
+    }
+
+    header {
+        background-color: #0056b3;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+    }
+
+    .logo img {
+        height: 50px;
+        margin-right: 10px;
+    }
+
+    .logo span {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    nav ul li a:hover {
+        color: #ffcc00;
+    }
+
+    .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        background: white;
+        height: 3px;
+        width: 25px;
+        margin: 4px 0;
+        border-radius: 2px;
+    }
+
+    nav.active ul {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: #0056b3;
+        padding: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+        nav ul {
+            display: none;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .arrangement-grid {
+        .menu-toggle {
             display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
         }
+    }
 
+    .hero {
+        text-align: center;
+        padding: 50px 20px;
+        background: linear-gradient(to bottom right, #d9eaff, #ffffff);
+    }
+
+    .hero h1 {
+        padding-bottom: 20px;
+        margin: 0;
+        font-size: 2.5rem;
+        color: #0056b3;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .arrangement-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .arrangement-kort {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 500px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .arrangement-kort h2 {
+        margin-top: 0;
+        color: #2c3e50;
+    }
+
+    .arrangement-kort .felt {
+        margin-bottom: 8px;
+    }
+
+    .arrangement-kort .label {
+        font-weight: bold;
+        color: #555;
+    }
+
+    @media (max-width: 600px) {
         .arrangement-kort {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             width: 100%;
-            max-width: 500px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
         }
-
-        .arrangement-kort h2 {
-            margin-top: 0;
-            color: #2c3e50;
-        }
-
-        .arrangement-kort .felt {
-            margin-bottom: 8px;
-        }
-
-        .arrangement-kort .label {
-            font-weight: bold;
-            color: #555;
-        }
-
-        @media (max-width: 600px) {
-            .arrangement-kort {
-                width: 100%;
-            }
-        }
+    }
     </style>
 </head>
+
 <body>
+
+
+    <header>
+        <div class="logo">
+            <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
+            <span>Ringerike Friidrettsklubb</span>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="navbar">
+            <ul>
+                <li><a href="../index.php">Hjem</a></li>
+                <li><a href="../Backend/login.php">Logg inn</a></li>
+                <li><a href="nyheter.php">Nyheter</a></li>
+                <li><a href="trenere.php">Trenere</a></li>
+                <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
+            </ul>
+        </nav>
+    </header>
+
     <div class="container">
         <h1>Kommende arrangementer</h1>
         <div class="arrangement-grid">
             <?php foreach ($arrangementer as $arr): ?>
-                <div class="arrangement-kort">
-                    <h2><?= htmlspecialchars($arr['type']) ?></h2>
-                    <div class="felt"><span class="label">Arrangementnavn:</span> <?= htmlspecialchars($arr['navn']) ?></div>
-                    <div class="felt"><span class="label">Dato:</span> <?= date('d.m.Y', strtotime($arr['dato'])) ?></div>
-                    <div class="felt"><span class="label">Tid:</span> <?= $arr['tid'] ? date('H:i', strtotime($arr['tid'])) : 'Ikke angitt' ?></div>
-                    <div class="felt"><span class="label">Sted:</span> <?= htmlspecialchars($arr['sted']) ?></div>
-                    <div class="felt"><span class="label">Trener:</span> <?= htmlspecialchars($arr['trener_navn'] ?? 'Ikke angitt') ?></div>
-                    <div class="felt"><span class="label">Beskrivelse:</span><br> <?= nl2br(htmlspecialchars($arr['beskrivelse'])) ?></div>
+            <div class="arrangement-kort">
+                <h2><?= htmlspecialchars($arr['type']) ?></h2>
+                <div class="felt"><span class="label">Arrangementnavn:</span> <?= htmlspecialchars($arr['navn']) ?>
                 </div>
+                <div class="felt"><span class="label">Dato:</span> <?= date('d.m.Y', strtotime($arr['dato'])) ?></div>
+                <div class="felt"><span class="label">Tid:</span>
+                    <?= $arr['tid'] ? date('H:i', strtotime($arr['tid'])) : 'Ikke angitt' ?></div>
+                <div class="felt"><span class="label">Sted:</span> <?= htmlspecialchars($arr['sted']) ?></div>
+                <div class="felt"><span class="label">Trener:</span>
+                    <?= htmlspecialchars($arr['trener_navn'] ?? 'Ikke angitt') ?></div>
+                <div class="felt"><span class="label">Beskrivelse:</span><br>
+                    <?= nl2br(htmlspecialchars($arr['beskrivelse'])) ?></div>
+            </div>
             <?php endforeach; ?>
         </div>
     </div>
 </body>
+
 </html>
