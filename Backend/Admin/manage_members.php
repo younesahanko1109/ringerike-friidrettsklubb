@@ -142,7 +142,8 @@ session_start();
         background: #17a589;
     }
 
-    @media (max-width: 768px) {
+    /* Mobil (under 768px) */
+    @media (max-width: 767px) {
         .sidebar {
             display: none;
         }
@@ -176,10 +177,52 @@ session_start();
         button {
             width: 100%;
             font-size: 14px;
+            margin-bottom: 8px;
         }
 
         .content h2 {
             font-size: 20px;
+        }
+
+        td:last-child {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+    }
+
+    /* Nettbrett (768px til 1024px) */
+    @media (min-width: 768px) and (max-width: 1024px) {
+        .sidebar {
+            width: 200px;
+        }
+
+        .content {
+            margin-left: 210px;
+            width: calc(100% - 210px);
+            padding: 15px;
+        }
+
+        form {
+            max-width: 90%;
+        }
+
+        th,
+        td {
+            font-size: 14px;
+            padding: 10px 12px;
+        }
+
+        button {
+            font-size: 15px;
+        }
+
+        td:last-child {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
     }
     </style>
