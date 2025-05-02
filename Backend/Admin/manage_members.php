@@ -50,8 +50,8 @@ session_start();
     }
 
     .content {
-        margin-left: 270px;
-        width: calc(100% - 270px);
+        margin-left: 250px;
+        width: calc(100% - 250px);
         padding: 20px;
         display: flex;
         justify-content: center;
