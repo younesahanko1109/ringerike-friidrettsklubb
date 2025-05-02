@@ -50,8 +50,8 @@ require __DIR__ . '/../supabase_connect.php';
     }
 
     .content {
-        margin-left: 270px;
-        width: calc(100% - 270px);
+        margin-left: 250px;
+        width: calc(100% - 250px);
         padding: 20px;
         display: flex;
         justify-content: center;
@@ -70,6 +70,16 @@ require __DIR__ . '/../supabase_connect.php';
         overflow: hidden;
         margin-top: 20px;
     }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .table-wrapper table {
+        width: 100%;
+    }
+
 
     th {
         background-color: #1abc9c;
@@ -103,8 +113,8 @@ require __DIR__ . '/../supabase_connect.php';
 
 
     form {
-        max-width: 600px;
-        min-width: 600px;
+        max-width: 100%;
+        width: 100%;
         background: white;
         padding: 20px;
         border-radius: 10px;
@@ -142,7 +152,8 @@ require __DIR__ . '/../supabase_connect.php';
         background: #17a589;
     }
 
-    @media (max-width: 768px) {
+    /* Mobil (under 768px) */
+    @media (max-width: 767px) {
         .sidebar {
             display: none;
         }
@@ -153,8 +164,48 @@ require __DIR__ . '/../supabase_connect.php';
             padding: 10px;
         }
 
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .table-wrapper table {
+            width: 100%;
+            min-width: unset;
+            white-space: nowrap;
+            border-collapse: collapse;
+        }
+
+        table {
+            display: table;
+        }
+
+        th,
+        td {
+            font-size: 13px;
+            padding: 8px 10px;
+        }
+
         form {
             width: 100%;
+            max-width: 100%;
+            min-width: unset;
+        }
+
+        button {
+            width: 100%;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .content h2 {
+            font-size: 20px;
+        }
+
+        td:last-child {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
         }
     }
     </style>
@@ -182,22 +233,24 @@ require __DIR__ . '/../supabase_connect.php';
         unset($_SESSION['error']);
     }
     ?>
-        <table border="1">
-            <tr>
-                <th>ID</th>
-                <th>Medlemskapstype</th>
-                <th>Navn</th>
-                <th>E-post</th>
-                <th>Telefon</th>
-                <th>Passord</th>
-                <th>Fødselsdato</th>
-                <th>Treningsgruppe</th>
-                <th>Registreringsdato</th>
-                <th>Status</th>
-                <th>Handling</th>
-            </tr>
 
-            <?php
+        <div class="table-wrapper">
+            <table border="1">
+                <tr>
+                    <th>ID</th>
+                    <th>Medlemskapstype</th>
+                    <th>Navn</th>
+                    <th>E-post</th>
+                    <th>Telefon</th>
+                    <th>Passord</th>
+                    <th>Fødselsdato</th>
+                    <th>Treningsgruppe</th>
+                    <th>Registreringsdato</th>
+                    <th>Status</th>
+                    <th>Handling</th>
+                </tr>
+
+                <?php
         // Hent kun medlemmer med status 'ventende' eller 'uaktiv'
         $sql = "SELECT Medlemmer.*, Treningsgrupper.kull 
                 FROM Medlemmer 
@@ -255,7 +308,8 @@ require __DIR__ . '/../supabase_connect.php';
             </tr>";
         }
         ?>
-        </table>
+            </table>
+        </div>
 
         <br>
         <a href="start_side.php"><button>Tilbake til forsiden</button></a>
