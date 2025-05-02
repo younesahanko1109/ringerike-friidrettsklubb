@@ -71,6 +71,17 @@ session_start();
         margin-top: 20px;
     }
 
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .table-wrapper table {
+        min-width: 1000px;
+        /* Juster ved behov */
+    }
+
+
     th {
         background-color: #1abc9c;
         color: white;
@@ -266,23 +277,23 @@ session_start();
         unset($_SESSION['error']);
     }
     ?>
+        <div class="table-wrapper">
+            <table border="1">
+                <tr>
+                    <th>ID</th>
+                    <th>Medlemskapstype</th>
+                    <th>Navn</th>
+                    <th>E-post</th>
+                    <th>Telefon</th>
+                    <th>Passord</th>
+                    <th>Fødselsdato</th>
+                    <th>Treningsgruppe</th>
+                    <th>Registreringsdato</th>
+                    <th>Status</th>
+                    <th>Handling</th>
+                </tr>
 
-        <table border="1">
-            <tr>
-                <th>ID</th>
-                <th>Medlemskapstype</th>
-                <th>Navn</th>
-                <th>E-post</th>
-                <th>Telefon</th>
-                <th>Passord</th>
-                <th>Fødselsdato</th>
-                <th>Treningsgruppe</th>
-                <th>Registreringsdato</th>
-                <th>Status</th>
-                <th>Handling</th>
-            </tr>
-
-            <?php
+                <?php
         require __DIR__ . '/../supabase_connect.php';
 
         // 🔍 Hent KUN medlemmer med status 'aktiv'
@@ -351,7 +362,8 @@ session_start();
             </tr>";
         }
         ?>
-        </table>
+            </table>
+        </div>
 
         <br>
         <a href="add_members.php">
