@@ -191,20 +191,31 @@ session_start();
         }
     }
 
-    /* Nettbrett (768px til 1024px) */
     @media (min-width: 768px) and (max-width: 1024px) {
         .sidebar {
-            width: 200px;
+            display: block;
+            width: 220px;
+            position: fixed;
+            height: 100vh;
         }
 
         .content {
-            margin-left: 210px;
-            width: calc(100% - 210px);
+            margin-left: 240px;
+            width: calc(100% - 240px);
             padding: 15px;
         }
 
         form {
-            max-width: 90%;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        table {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
         }
 
         th,
@@ -213,16 +224,19 @@ session_start();
             padding: 10px 12px;
         }
 
+        td:last-child {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
         button {
+            width: 100%;
             font-size: 15px;
         }
 
-        td:last-child {
-            display: flex;
-            flex-direction: row;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
+        .content h2 {
+            font-size: 22px;
         }
     }
     </style>
