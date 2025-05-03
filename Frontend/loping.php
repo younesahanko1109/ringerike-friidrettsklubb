@@ -105,10 +105,47 @@
         background: linear-gradient(to bottom right, #d9eaff, #ffffff);
     }
 
-    .wrapper {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 40px 20px;
+    .hero h1 {
+        padding-bottom: 20px;
+        margin: 0;
+        font-size: 2.5rem;
+        color: #0056b3;
+    }
+
+    .content-wrapper {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 40px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        line-height: 1.8;
+        font-size: 1.05rem;
+        color: #1a1a1a;
+        text-align: left;
+    }
+
+    .content-wrapper h1,
+    .content-wrapper h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-top: 40px;
+        margin-bottom: 10px;
+        color: #1a1a1a;
+    }
+
+    .content-wrapper h2:first-of-type {
+        margin-top: 0;
+    }
+
+    .content-wrapper ul {
+        padding-left: 20px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .content-wrapper li {
+        margin-bottom: 6px;
     }
 
     .bilde {
@@ -258,54 +295,39 @@
     </header>
 
     <div class="hero">
-        <div class="wrapper">
+        <h1>Løping</h1>
+
+        <div class="content-wrapper">
             <div class="bilde">
                 <h1>Løping</h1>
                 <img src="Bilder/bakgrunn.jpg" alt="Løpebilde" />
             </div>
-            <div class="cards-grid">
-                <div class="card">
-                    <h2>Om Løping</h2>
-                    <p>
-                        Løping er en av de mest grunnleggende og populære aktivitetene
-                        innen friidrett.
-                    </p>
-                    <p>
-                        Det passer for alle aldersgrupper, enten du ønsker å konkurrere,
-                        forbedre formen eller bare oppleve løpeglede.
-                    </p>
-                    <p>
-                        Hos Ringerike Friidrettsklubb tilbyr vi et bredt løpstilbud i et
-                        trygt, sosialt og motiverende miljø.
-                    </p>
-                </div>
-                <div class="card">
-                    <h3>Hva tilbyr vi?</h3>
-                    <p>Treninger for både nybegynnere og erfarne løpere</p>
-                    <p>Fokus på teknikk, styrke og utholdenhet</p>
-                    <p>Spesialisering innen sprint, mellomdistanse og langdistanse</p>
-                    <p>
-                        Muligheter for å delta i lokale, regionale og nasjonale
-                        konkurranser
-                    </p>
-                </div>
+            <h2>Om Løping</h2>
+            <p>
+                Løping er en av de mest grunnleggende og populære aktivitetene innen
+                friidrett.
+            </p>
+            <p>
+                Det passer for alle aldersgrupper, enten du ønsker å konkurrere,
+                forbedre formen eller bare oppleve løpeglede.
+            </p>
+            <p>
+                Hos Ringerike Friidrettsklubb tilbyr vi et bredt løpstilbud i et
+                trygt, sosialt og motiverende miljø.
+            </p>
 
-                <div class="bilde">
-                    <h1>Forskjellige Distanser:</h1>
-                    <img src="Bilder/400m.jpg" alt="Løpebilde" />
-                </div>
-
-                <div class="card">
-                    <h3>Hva tilbyr vi?</h3>
-                    <p>Treninger for både nybegynnere og erfarne løpere</p>
-                    <p>Fokus på teknikk, styrke og utholdenhet</p>
-                    <p>Spesialisering innen sprint, mellomdistanse og langdistanse</p>
-                    <p>
-                        Muligheter for å delta i lokale, regionale og nasjonale
-                        konkurranser
-                    </p>
-                </div>
+            <div class="bilde">
+                <h1>Forskjellige Distanser:</h1>
+                <img src="Bilder/400m.jpg" alt="Løpebilde" />
             </div>
+
+            <h3>Hva tilbyr vi?</h3>
+            <p>Treninger for både nybegynnere og erfarne løpere</p>
+            <p>Fokus på teknikk, styrke og utholdenhet</p>
+            <p>Spesialisering innen sprint, mellomdistanse og langdistanse</p>
+            <p>
+                Muligheter for å delta i lokale, regionale og nasjonale konkurranser
+            </p>
         </div>
     </div>
 
@@ -320,7 +342,9 @@
                 <h3>Nyttige Lenker</h3>
                 <ul>
                     <li><a href="../index.php">Hjem</a></li>
-                    <li><a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
+                    <li>
+                        <a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a>
+                    </li>
                     <li><a href="nyheter.php">Nyheter</a></li>
                     <li><a href="trenere.php">Trenere</a></li>
                     <li><a href="personvernerklæring.php">Personvern</a></li>
@@ -341,7 +365,9 @@
                 <a href="#">Instagram</a>
                 <a href="#">Twitter</a>
             </div>
-            <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
+            <p>
+                &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.
+            </p>
         </div>
     </footer>
 
