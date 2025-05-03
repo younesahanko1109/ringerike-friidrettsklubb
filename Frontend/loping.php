@@ -198,22 +198,6 @@
         margin: 0;
     }
 
-    .cards-grid {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-        margin-top: 30px;
-    }
-
-    .card {
-        width: 400px;
-        background-color: #fff;
-        border-radius: 15px;
-        overflow: hidden;
-        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-        transition: transform 0.3s ease;
-    }
 
     footer {
         background-color: #0056b3;
@@ -308,6 +292,7 @@
         <nav id="navbar">
             <ul>
                 <li><a href="../index.php">Hjem</a></li>
+                <li><a href="om_oss.php">Om oss</a></li>
                 <li><a href="../Backend/login.php">Logg inn</a></li>
                 <li><a href="nyheter.php">Nyheter</a></li>
                 <li><a href="trenere.php">Trenere</a></li>

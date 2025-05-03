@@ -260,6 +260,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <nav id="navbar">
             <ul>
                 <li><a href="../index.php">Hjem</a></li>
+                <li><a href="om_oss.php">Om oss</a></li>
                 <li><a href="../Backend/login.php">Logg inn</a></li>
                 <li><a href="nyheter.php">Nyheter</a></li>
                 <li><a href="trenere.php">Trenere</a></li>
