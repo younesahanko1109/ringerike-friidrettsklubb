@@ -324,8 +324,9 @@ require __DIR__ . '/supabase_connect.php';
         <div class="footer-container">
             <div class="footer-section">
                 <h3>Kontakt Oss</h3>
-                <p>Epost: oliverkjos@gmail.com</p>
-                <p>Tlf: +47XXXXXXXX</p>
+                <p> E-post: ringerike.friidrett@gmail.no</p>
+                <p> Telefon: 93073654</p>
+                <p> Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
             </div>
             <div class="footer-section">
                 <h3>Nyttige Lenker</h3>

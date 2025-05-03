@@ -277,6 +277,7 @@
         <nav id="navbar">
             <ul>
                 <li><a href="index.php">Hjem</a></li>
+                <li><a href="Frontend/om_oss.php">Om oss</a></li>
                 <li><a href="Backend/login.php">Logg inn</a></li>
                 <li><a href="Frontend/nyheter.php">Nyheter</a></li>
                 <li><a href="Frontend/trenere.php">Trenere</a></li>
@@ -347,8 +348,9 @@
         <div class="footer-container">
             <div class="footer-section">
                 <h3>Kontakt Oss</h3>
-                <p>Epost: oliverkjos@gmail.com</p>
-                <p>Tlf: +47XXXXXXXX</p>
+                <p> E-post: ringerike.friidrett@gmail.no</p>
+                <p> Telefon: 93073654</p>
+                <p> Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
             </div>
             <div class="footer-section">
                 <h3>Nyttige Lenker</h3>
