@@ -125,6 +125,28 @@
         text-align: left;
     }
 
+    .content-section {
+        margin-top: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: left;
+    }
+
+    .content-section img {
+        width: 100%;
+        max-width: 800px;
+        border-radius: 10px;
+        margin-top: 15px;
+    }
+
+    .content-section h2 {
+        color: #0056b3;
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+
     .content-wrapper h1,
     .content-wrapper h2 {
         font-size: 1.8rem;
@@ -298,37 +320,38 @@
         <h1>Løping</h1>
 
         <div class="content-wrapper">
-            <div class="bilde">
-                <h1>Løping</h1>
-                <img src="Bilder/bakgrunn.jpg" alt="Løpebilde" />
-            </div>
-            <h2>Om Løping</h2>
-            <p>
-                Løping er en av de mest grunnleggende og populære aktivitetene innen
-                friidrett.
-            </p>
-            <p>
-                Det passer for alle aldersgrupper, enten du ønsker å konkurrere,
-                forbedre formen eller bare oppleve løpeglede.
-            </p>
-            <p>
-                Hos Ringerike Friidrettsklubb tilbyr vi et bredt løpstilbud i et
-                trygt, sosialt og motiverende miljø.
-            </p>
+            <section class="content-section">
+                <h2>Om Løping</h2>
+                <p>Løping er en sentral del av friidrett og passer for alle – enten du vil konkurrere, holde deg i form
+                    eller bare kjenne gleden av å løpe.</p>
+                <p>I Ringerike Friidrettsklubb legger vi vekt på et trygt og inkluderende miljø der barn, unge og voksne
+                    kan utvikle seg i eget tempo.</p>
+                <img src="Bilder/bakgrunn.jpg" alt="Løpere i aksjon">
+            </section>
 
-            <div class="bilde">
-                <h1>Forskjellige Distanser:</h1>
-                <img src="Bilder/400m.jpg" alt="Løpebilde" />
-            </div>
+            <section class="content-section">
+                <h2>Vårt Tilbud</h2>
+                <p>Vi tilbyr treningstilbud for alle nivåer – fra nybegynnere til erfarne løpere. Våre trenere gir
+                    veiledning i både teknikk, utholdenhet og styrke.</p>
+                <ul>
+                    <li>Sprint, mellomdistanse og langdistanse</li>
+                    <li>Tilpassede treningsgrupper etter alder og nivå</li>
+                    <li>Deltakelse i lokale og nasjonale konkurranser</li>
+                    <li>Sosialt fellesskap og felles treningssamlinger</li>
+                </ul>
+                <img src="Bilder/400m.jpg" alt="Løpebane">
+            </section>
 
-            <h3>Hva tilbyr vi?</h3>
-            <p>Treninger for både nybegynnere og erfarne løpere</p>
-            <p>Fokus på teknikk, styrke og utholdenhet</p>
-            <p>Spesialisering innen sprint, mellomdistanse og langdistanse</p>
-            <p>
-                Muligheter for å delta i lokale, regionale og nasjonale konkurranser
-            </p>
+            <section class="content-section">
+                <h2>Hvorfor velge oss?</h2>
+                <p>Ringerike Friidrettsklubb er en viktig del av det lokale idrettsmiljøet. Vi ønsker å gi barn og
+                    ungdom en meningsfull fritid, samtidig som vi utvikler gode idrettslige verdier som fellesskap,
+                    innsats og glede.</p>
+                <p>Vi har moderne fasiliteter og et treningsmiljø preget av respekt og samhold. Her får alle mulighet
+                    til å vokse – både sportslig og personlig.</p>
+            </section>
         </div>
+
     </div>
 
     <footer>
