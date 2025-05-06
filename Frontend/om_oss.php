@@ -278,6 +278,18 @@
                 opplever mestring og framgang.</p>
             <p><strong>Glede:</strong> Friidrett skal være morsomt! Vi legger vekt på varierte økter, felles aktiviteter
                 og sosiale samlinger.</p>
+
+            <h2>Treningstilbud</h2>
+            <p><strong>Rekrutter (6–11 år):</strong> Lekbasert friidrettstrening med fokus på motorikk, koordinasjon og
+                grunnleggende øvelser innen sprint, lengde, høyde, kule og diskos.</p>
+            <p><strong>Breddegruppa (12+ år):</strong> Allsidig gruppe- og individuell trening med både teknikkøkter og
+                kondisjonstrening. Deltakerne får prøve seg i øvelser som sprint, lengde, høyde, kule og diskos.</p>
+            <p><strong>Konkurransegrupper:</strong> Spesialiserte grupper for sprintere, mellom- og langdistanseløpere,
+                hoppere og kastere. Trenerne er utdannet og følger opp hver enkelt utøver med treningsprogram,
+                teknikkveiledning og konkurranseplan.</p>
+
+
+
         </div>
 
     </div>
