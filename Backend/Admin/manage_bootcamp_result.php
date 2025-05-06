@@ -96,6 +96,17 @@ session_start();
         font-size: 14px;
     }
 
+    td:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    td:last-child button {
+        width: 100%;
+    }
+
+
     tr:hover {
         background-color: #f5f5f5;
     }
@@ -201,11 +212,7 @@ session_start();
             font-size: 20px;
         }
 
-        td:last-child {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
+
     }
     </style>
 </head>

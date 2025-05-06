@@ -87,6 +87,17 @@ require __DIR__ . '/../supabase_connect.php';
         font-size: 14px;
     }
 
+    td:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    td:last-child button {
+        width: 100%;
+    }
+
+
     tr:hover {
         background-color: #f5f5f5;
     }
