@@ -170,29 +170,51 @@ require __DIR__ . '/supabase_connect.php';
         gap: 20px;
     }
 
+    .trenere-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
     .trener-card {
-        background: white;
-        padding: 15px;
-        border-radius: 10px;
-        width: 300px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .trener-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
     }
 
     .trener-card img {
         width: 100%;
-        height: auto;
-        border-radius: 8px;
+        height: 220px;
         object-fit: cover;
     }
 
     .trener-card h4 {
-        margin-top: 10px;
-        color: #333;
+        font-size: 1.4rem;
+        margin: 15px 20px 5px 20px;
+        color: #0056b3;
     }
 
     .trener-card p {
-        margin: 5px 0;
-        color: #555;
+        margin: 5px 20px;
+        color: #444;
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    .trener-card p strong {
+        color: #333;
     }
 
 
