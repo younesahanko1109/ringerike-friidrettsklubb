@@ -71,6 +71,15 @@ session_start();
         margin-top: 20px;
     }
 
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .table-wrapper table {
+        width: 100%;
+    }
+
     th {
         background-color: #1abc9c;
         color: white;
@@ -142,7 +151,7 @@ session_start();
         background: #17a589;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 767px) {
         .sidebar {
             display: none;
         }
@@ -153,8 +162,48 @@ session_start();
             padding: 10px;
         }
 
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .table-wrapper table {
+            width: 100%;
+            min-width: unset;
+            white-space: nowrap;
+            border-collapse: collapse;
+        }
+
+        table {
+            display: table;
+        }
+
+        th,
+        td {
+            font-size: 13px;
+            padding: 8px 10px;
+        }
+
         form {
             width: 100%;
+            max-width: 100%;
+            min-width: unset;
+        }
+
+        button {
+            width: 100%;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .content h2 {
+            font-size: 20px;
+        }
+
+        td:last-child {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
         }
     }
     </style>
@@ -190,50 +239,56 @@ session_start();
     $stmt = $pdo->query($sql);
     ?>
 
-        <table border="1">
-            <tr>
-                <th>ID</th>
-                <th>Navn</th>
-                <th>E-post</th>
-                <th>Telefon</th>
-                <th>Spesialitet</th>
-                <th>Erfaring</th>
-                <th>Passord</th>
-                <th>Bilde</th>
-                <th>Handling</th>
-            </tr>
+        <div class="table-wrapper">
+            <table border="1">
+                <tr>
+                    <th>ID</th>
+                    <th>Navn</th>
+                    <th>E-post</th>
+                    <th>Telefon</th>
+                    <th>Spesialitet</th>
+                    <th>Erfaring</th>
+                    <th>Passord</th>
+                    <th>Bilde</th>
+                    <th>Handling</th>
+                </tr>
 
-            <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
-            <tr>
-                <form action="process_trener.php" method="POST" enctype="multipart/form-data">
-                    <td><?= $row['trener_id'] ?></td>
-                    <td><input type="text" name="navn" value="<?= htmlspecialchars($row['navn']) ?>" required></td>
-                    <td><input type="email" name="epost" value="<?= htmlspecialchars($row['epost']) ?>" required></td>
-                    <td><input type="tel" name="telefon" value="<?= htmlspecialchars($row['telefon']) ?>" required></td>
-                    <td><input type="text" name="spesialitet" value="<?= htmlspecialchars($row['spesialitet']) ?>"></td>
-                    <td><input type="text" name="erfaring" value="<?= htmlspecialchars($row['erfaring']) ?>"></td>
-                    <td><input type="password" name="passord" value="<?= htmlspecialchars($row['passord']) ?>" required>
-                    </td>
-                    <td>
-                        <?php if (!empty($row['bildet_trener'])): ?>
-                        <img src="<?= htmlspecialchars($row['bildet_trener']) ?>" width="100"><br>
-                        <button type="submit" name="action" value="delete_image"
-                            onclick="return confirm('Slette bildet?')">Slett bilde</button><br>
-                        <?php else: ?>
-                        Ingen bilde<br>
-                        <?php endif; ?>
-                        <input type="file" name="bilde">
-                    </td>
-                    <td>
-                        <input type="hidden" name="trener_id" value="<?= $row['trener_id'] ?>">
-                        <button type="submit" name="action" value="update">Oppdater</button>
-                        <button type="submit" name="action" value="delete"
-                            onclick="return confirm('Er du sikker på at du vil slette denne treneren?')">Slett</button>
-                    </td>
-                </form>
-            </tr>
-            <?php endwhile; ?>
-        </table>
+                <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
+                <tr>
+                    <form action="process_trener.php" method="POST" enctype="multipart/form-data">
+                        <td><?= $row['trener_id'] ?></td>
+                        <td><input type="text" name="navn" value="<?= htmlspecialchars($row['navn']) ?>" required></td>
+                        <td><input type="email" name="epost" value="<?= htmlspecialchars($row['epost']) ?>" required>
+                        </td>
+                        <td><input type="tel" name="telefon" value="<?= htmlspecialchars($row['telefon']) ?>" required>
+                        </td>
+                        <td><input type="text" name="spesialitet" value="<?= htmlspecialchars($row['spesialitet']) ?>">
+                        </td>
+                        <td><input type="text" name="erfaring" value="<?= htmlspecialchars($row['erfaring']) ?>"></td>
+                        <td><input type="password" name="passord" value="<?= htmlspecialchars($row['passord']) ?>"
+                                required>
+                        </td>
+                        <td>
+                            <?php if (!empty($row['bildet_trener'])): ?>
+                            <img src="<?= htmlspecialchars($row['bildet_trener']) ?>" width="100"><br>
+                            <button type="submit" name="action" value="delete_image"
+                                onclick="return confirm('Slette bildet?')">Slett bilde</button><br>
+                            <?php else: ?>
+                            Ingen bilde<br>
+                            <?php endif; ?>
+                            <input type="file" name="bilde">
+                        </td>
+                        <td>
+                            <input type="hidden" name="trener_id" value="<?= $row['trener_id'] ?>">
+                            <button type="submit" name="action" value="update">Oppdater</button>
+                            <button type="submit" name="action" value="delete"
+                                onclick="return confirm('Er du sikker på at du vil slette denne treneren?')">Slett</button>
+                        </td>
+                    </form>
+                </tr>
+                <?php endwhile; ?>
+            </table>
+        </div>
 
         <br>
         <a href="add_trener.php"><button>Tilbake til Legg til Trener</button></a>

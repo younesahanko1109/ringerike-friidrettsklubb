@@ -71,6 +71,15 @@ session_start();
         margin-top: 20px;
     }
 
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .table-wrapper table {
+        width: 100%;
+    }
+
     th {
         background-color: #1abc9c;
         color: white;
@@ -142,7 +151,7 @@ session_start();
         background: #17a589;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 767px) {
         .sidebar {
             display: none;
         }
@@ -153,8 +162,48 @@ session_start();
             padding: 10px;
         }
 
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .table-wrapper table {
+            width: 100%;
+            min-width: unset;
+            white-space: nowrap;
+            border-collapse: collapse;
+        }
+
+        table {
+            display: table;
+        }
+
+        th,
+        td {
+            font-size: 13px;
+            padding: 8px 10px;
+        }
+
         form {
             width: 100%;
+            max-width: 100%;
+            min-width: unset;
+        }
+
+        button {
+            width: 100%;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .content h2 {
+            font-size: 20px;
+        }
+
+        td:last-child {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
         }
     }
     </style>
@@ -185,22 +234,22 @@ session_start();
     }
     ?>
 
+        <div class="table-wrapper">
+            <table border="1">
+                <tr>
+                    <th>ID</th>
+                    <th>Medlem ID</th>
+                    <th>Medlemskapstype</th>
+                    <th>Beløp</th>
+                    <th>Betalingsfrist</th>
+                    <th>Status</th>
+                    <th>Kontonummer</th>
+                    <th>KID nr</th>
+                    <th>Fakturadato</th>
+                    <th>Handling</th>
+                </tr>
 
-        <table border="1">
-            <tr>
-                <th>ID</th>
-                <th>Medlem ID</th>
-                <th>Medlemskapstype</th>
-                <th>Beløp</th>
-                <th>Betalingsfrist</th>
-                <th>Status</th>
-                <th>Kontonummer</th>
-                <th>KID nr</th>
-                <th>Fakturadato</th>
-                <th>Handling</th>
-            </tr>
-
-            <?php
+                <?php
     require __DIR__ . '/../supabase_connect.php';
 
     $sql = "SELECT * FROM betalinger ORDER BY betaling_id ASC";
@@ -242,7 +291,8 @@ session_start();
             </tr>";
     }
     ?>
-        </table>
+            </table>
+        </div>
 
         <br>
         <a href="add_payment.php">

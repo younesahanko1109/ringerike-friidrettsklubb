@@ -71,6 +71,15 @@ session_start();
         margin-top: 20px;
     }
 
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .table-wrapper table {
+        width: 100%;
+    }
+
     th {
         background-color: #1abc9c;
         color: white;
@@ -142,7 +151,7 @@ session_start();
         background: #17a589;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 767px) {
         .sidebar {
             display: none;
         }
@@ -153,8 +162,48 @@ session_start();
             padding: 10px;
         }
 
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .table-wrapper table {
+            width: 100%;
+            min-width: unset;
+            white-space: nowrap;
+            border-collapse: collapse;
+        }
+
+        table {
+            display: table;
+        }
+
+        th,
+        td {
+            font-size: 13px;
+            padding: 8px 10px;
+        }
+
         form {
             width: 100%;
+            max-width: 100%;
+            min-width: unset;
+        }
+
+        button {
+            width: 100%;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .content h2 {
+            font-size: 20px;
+        }
+
+        td:last-child {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
         }
     }
     </style>
@@ -190,45 +239,48 @@ session_start();
     $sql = "SELECT * FROM Nyheter ORDER BY opprettet_dato DESC";
     $stmt = $pdo->query($sql);
     ?>
+        <div class="table-wrapper">
+            <table border="1">
+                <tr>
+                    <th>ID</th>
+                    <th>Tittel</th>
+                    <th>Innhold</th>
+                    <th>Bilde</th>
+                    <th>Opprettet dato</th>
+                    <th>Handling</th>
+                </tr>
 
-        <table border="1">
-            <tr>
-                <th>ID</th>
-                <th>Tittel</th>
-                <th>Innhold</th>
-                <th>Bilde</th>
-                <th>Opprettet dato</th>
-                <th>Handling</th>
-            </tr>
-
-            <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
-            <tr>
-                <form action="process_nyheter.php" method="POST" enctype="multipart/form-data">
-                    <td><?= $row['nyhet_id'] ?></td>
-                    <td><input type="text" name="tittel" value="<?= htmlspecialchars($row['tittel']) ?>" required></td>
-                    <td><textarea name="innhold" rows="3" required><?= htmlspecialchars($row['innhold']) ?></textarea>
-                    </td>
-                    <td>
-                        <?php if (!empty($row['bilde_url'])): ?>
-                        <img src="<?= htmlspecialchars($row['bilde_url']) ?>" width="100"><br>
-                        <button type="submit" name="action" value="delete_image"
-                            onclick="return confirm('Slette bildet?')">Slett bilde</button><br>
-                        <?php else: ?>
-                        Ingen bilde<br>
-                        <?php endif; ?>
-                        <input type="file" name="bilde">
-                    </td>
-                    <td><?= date('d.m.Y H:i', strtotime($row['opprettet_dato'])) ?></td>
-                    <td>
-                        <input type="hidden" name="nyhet_id" value="<?= $row['nyhet_id'] ?>">
-                        <button type="submit" name="action" value="update">Oppdater</button>
-                        <button type="submit" name="action" value="delete"
-                            onclick="return confirm('Slette denne nyheten?')">Slett</button>
-                    </td>
-                </form>
-            </tr>
-            <?php endwhile; ?>
-        </table>
+                <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
+                <tr>
+                    <form action="process_nyheter.php" method="POST" enctype="multipart/form-data">
+                        <td><?= $row['nyhet_id'] ?></td>
+                        <td><input type="text" name="tittel" value="<?= htmlspecialchars($row['tittel']) ?>" required>
+                        </td>
+                        <td><textarea name="innhold" rows="3"
+                                required><?= htmlspecialchars($row['innhold']) ?></textarea>
+                        </td>
+                        <td>
+                            <?php if (!empty($row['bilde_url'])): ?>
+                            <img src="<?= htmlspecialchars($row['bilde_url']) ?>" width="100"><br>
+                            <button type="submit" name="action" value="delete_image"
+                                onclick="return confirm('Slette bildet?')">Slett bilde</button><br>
+                            <?php else: ?>
+                            Ingen bilde<br>
+                            <?php endif; ?>
+                            <input type="file" name="bilde">
+                        </td>
+                        <td><?= date('d.m.Y H:i', strtotime($row['opprettet_dato'])) ?></td>
+                        <td>
+                            <input type="hidden" name="nyhet_id" value="<?= $row['nyhet_id'] ?>">
+                            <button type="submit" name="action" value="update">Oppdater</button>
+                            <button type="submit" name="action" value="delete"
+                                onclick="return confirm('Slette denne nyheten?')">Slett</button>
+                        </td>
+                    </form>
+                </tr>
+                <?php endwhile; ?>
+            </table>
+        </div>
 
         <br>
         <a href="add_nyheter.php"><button>Legg til ny nyhet</button></a>
