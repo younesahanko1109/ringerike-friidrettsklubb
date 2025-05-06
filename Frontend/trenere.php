@@ -180,41 +180,63 @@ require __DIR__ . '/supabase_connect.php';
     }
 
     .trener-card {
-        background-color: white;
+        background: white;
         border-radius: 15px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
         overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
         display: flex;
         flex-direction: column;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        justify-content: space-between;
     }
 
     .trener-card:hover {
         transform: scale(1.02);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
     }
 
     .trener-card img {
         width: 100%;
-        height: 220px;
+        height: 260px;
         object-fit: cover;
+        object-position: center;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        filter: brightness(0.95);
+    }
+
+    .trener-card-content {
+        padding: 20px;
+        flex-grow: 1;
     }
 
     .trener-card h4 {
-        font-size: 1.4rem;
-        margin: 15px 20px 5px 20px;
+        font-size: 1.3rem;
         color: #0056b3;
+        margin-bottom: 10px;
     }
 
     .trener-card p {
-        margin: 5px 20px;
+        margin: 6px 0;
         color: #444;
         font-size: 0.95rem;
-        line-height: 1.4;
     }
 
-    .trener-card p strong {
-        color: #333;
+    .trener-card .kontakt-btn {
+        margin-top: 15px;
+        background-color: #0056b3;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        border-radius: 8px;
+        font-weight: bold;
+        text-decoration: none;
+        display: block;
+        transition: background 0.2s ease;
+    }
+
+    .trener-card .kontakt-btn:hover {
+        background-color: #003f85;
     }
 
 
