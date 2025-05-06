@@ -306,7 +306,7 @@
                 <img src="Frontend/Bilder/kule.jpg" alt="Kulestøt" />
                 <p>Kulestøt</p>
             </div>
-            <div class="trainer-card" onclick="window.location.href='valentin.html'">
+            <div class="trainer-card" onclick="window.location.href='Frontend/hopp.php'">
                 <img src="Frontend/Bilder/Stille_lengde.jpg" alt="Hopp" />
                 <p>Hopp</p>
             </div>
@@ -356,7 +356,7 @@
                 <h3>Nyttige Lenker</h3>
                 <ul>
                     <li><a href="index.php">Hjem</a></li>
-                    <li><a href="medlem.html">Bli Medlem</a></li>
+                    <li><a href="Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
                     <li><a href="Frontend/nyheter.php">Nyheter</a></li>
                     <li><a href="Trenere.php">Trenere</a></li>
                     <li><a href="Frontend/personvernerklæring.php">Personvern</a></li>
