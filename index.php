@@ -302,9 +302,9 @@
                 <img src="Frontend/Bilder/running.png" alt="Løping" />
                 <p>Løping</p>
             </div>
-            <div class="trainer-card" onclick="window.location.href='oliver.html'">
-                <img src="Frontend/Bilder/kule.jpg" alt="Kulestøt" />
-                <p>Kulestøt</p>
+            <div class="trainer-card" onclick="window.location.href='Frontend/om_oss.php'">
+                <img src="Frontend/Bilder/om_oss.jpg" alt="Kulestøt" />
+                <p>Om oss</p>
             </div>
             <div class="trainer-card" onclick="window.location.href='Frontend/hopp.php'">
                 <img src="Frontend/Bilder/Stille_lengde.jpg" alt="Hopp" />
