@@ -302,7 +302,7 @@
     </header>
 
     <div class="hero">
-        <h1>Løping</h1>
+        <h1>Hopp</h1>
 
         <div class="content-wrapper">
             <section class="content-section">
