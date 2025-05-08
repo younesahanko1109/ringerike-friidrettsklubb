@@ -244,6 +244,22 @@
     .footer-bottom {
         margin-top: 20px;
     }
+
+    .nyhetsbrev-skjema input {
+        padding: 10px;
+        border: 2px solid #ffcc00;
+        border-radius: 5px;
+    }
+
+    .nyhetsbrev-skjema button {
+        padding: 10px;
+        background-color: #ffcc00;
+        color: #0056b3;
+        font-weight: bold;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
     </style>
 </head>
 
@@ -400,7 +416,8 @@
             <div class="footer-section">
                 <h3>Meld deg på Nyhetsbrev</h3>
                 <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
-                <form action="#" method="post">
+                <form action="#" method="post" class="nyhetsbrev-skjema">
+
                     <input type="email" placeholder="Skriv inn e-post" required>
                     <button type="submit">Abonner</button>
                 </form>
