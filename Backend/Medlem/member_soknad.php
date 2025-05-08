@@ -352,9 +352,11 @@
     </header>
 
     <div class="hero">
+        <h1> Bli Medlem</h1>
         <div class="content">
             <h2>Søknad om medlemskap</h2>
             <form id="medlemForm" action="process_soknad.php" method="POST">
+                <h2>Søknad om medlemskap</h2>
 
                 <label for="medlemskapstype">Medlemskapstype:</label>
                 <select name="medlemskapstype" required>
