@@ -311,7 +311,7 @@
                     eller bare kjenne gleden av å løpe.</p>
                 <p>I Ringerike Friidrettsklubb legger vi vekt på et trygt og inkluderende miljø der barn, unge og voksne
                     kan utvikle seg i eget tempo.</p>
-                <img src="Bilder/bakgrunn.jpg" alt="Løpere i aksjon">
+                <img src="Bilder/Hopp.jpg" alt="Løpere i aksjon">
             </section>
 
             <section class="content-section">
@@ -324,7 +324,7 @@
                     <li>Deltakelse i lokale og nasjonale konkurranser</li>
                     <li>Sosialt fellesskap og felles treningssamlinger</li>
                 </ul>
-                <img src="Bilder/400m.jpg" alt="Løpebane">
+                <img src="Bilder/Hoppe.jpg" alt="Løpebane">
             </section>
 
             <section class="content-section">
