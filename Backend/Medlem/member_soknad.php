@@ -120,13 +120,15 @@
 
     .content {
         width: 100%;
-        height: 100vh;
+        min-height: calc(100vh - 200px);
+        /* 🔥 Viktig: Tar høyde for header + footer */
         display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        padding: 20px;
+        padding: 40px 20px;
     }
+
 
     form {
         width: 100%;
@@ -219,6 +221,14 @@
         color: white;
         padding: 30px 20px;
         text-align: center;
+    }
+
+    .footer-medlem_box {
+        padding: 10px;
+        border-radius: 5px;
+
+
+
     }
 
     .footer-container {
@@ -354,7 +364,7 @@
     <div class="hero">
         <h1> Bli Medlem</h1>
         <div class="content">
-            <h2>Søknad om medlemskap</h2>
+
             <form id="medlemForm" action="process_soknad.php" method="POST">
                 <h2>Søknad om medlemskap</h2>
 
@@ -481,7 +491,8 @@
                 <h3>Meld deg på Nyhetsbrev</h3>
                 <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
                 <form action="#" method="post" class="footer">
-                    <input type="email" placeholder="Skriv inn e-post" required />
+
+                    <input type="email" placeholder="Skriv inn e-post" required id="medlem_box" />
                     <button type="submit">Abonner</button>
                 </form>
             </div>
