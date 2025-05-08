@@ -187,7 +187,7 @@
         margin-top: 15px;
         padding: 10px 15px;
         border: none;
-        background-color: #1abc9c;
+        background-color: #0056b3;
         color: white;
         font-size: 16px;
         border-radius: 5px;
@@ -195,7 +195,7 @@
     }
 
     button:hover {
-        background: #17a589;
+        background: #0056b3;
     }
 
     @media (max-width: 768px) {
@@ -297,7 +297,7 @@
 
     <header>
         <div class="logo">
-            <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
+            <img src="../../Frontend/Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
             <span>Ringerike Friidrettsklubb</span>
         </div>
         <div class="menu-toggle" onclick="toggleMenu()">
@@ -307,11 +307,11 @@
         </div>
         <nav id="navbar">
             <ul>
-                <li><a href="../index.php">Hjem</a></li>
-                <li><a href="om_oss.php">Om oss</a></li>
-                <li><a href="../Backend/login.php">Logg inn</a></li>
-                <li><a href="nyheter.php">Nyheter</a></li>
-                <li><a href="trenere.php">Trenere</a></li>
+                <li><a href="../../index.php">Hjem</a></li>
+                <li><a href="../../Frontend/om_oss.php">Om oss</a></li>
+                <li><a href="../login.php">Logg inn</a></li>
+                <li><a href="../../Frontend/nyheter.php">Nyheter</a></li>
+                <li><a href="../../Frontend/trenere.php">Trenere</a></li>
                 <li><a href="https://bootcamphonefoss.no/omoss">Bootcamp</a></li>
             </ul>
         </nav>
@@ -425,11 +425,11 @@
             <div class="footer-section">
                 <h3>Nyttige Lenker</h3>
                 <ul>
-                    <li><a href="../index.php">Hjem</a></li>
-                    <li><a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
-                    <li><a href="nyheter.php">Nyheter</a></li>
-                    <li><a href="trenere.php">Trenere</a></li>
-                    <li><a href="personvernerklæring.php">Personvern</a></li>
+                    <li><a href="../../index.php">Hjem</a></li>
+                    <li><a href="member_soknad.php">Bli Medlem</a></li>
+                    <li><a href="../../Frontend/nyheter.php">Nyheter</a></li>
+                    <li><a href="../../Frontend/trenere.php">Trenere</a></li>
+                    <li><a href="../../Frontend/personvernerklæring.php">Personvern</a></li>
                 </ul>
             </div>
             <div class="footer-section">
