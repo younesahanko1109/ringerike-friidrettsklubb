@@ -255,7 +255,7 @@
         text-decoration: none;
     }
 
-    .footer-section form {
+    .footer-section footer {
         display: flex;
         flex-direction: column;
         gap: 10px;
@@ -289,6 +289,43 @@
 
     .footer-bottom {
         margin-top: 20px;
+    }
+
+    .form-buttons {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .form-buttons button,
+    .form-buttons .btn-tilbake {
+        flex: 1;
+        text-align: center;
+        padding: 10px 15px;
+        border: none;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .form-buttons button {
+        background-color: #0056b3;
+        color: white;
+    }
+
+    .form-buttons button:hover {
+        background-color: #003f85;
+    }
+
+    .form-buttons .btn-tilbake {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    .form-buttons .btn-tilbake:hover {
+        background-color: #5a6268;
     }
     </style>
 </head>
@@ -366,12 +403,16 @@
                         sende inn søknaden.</div>
                 </div>
 
-                <br><br>
-                <button type="submit" name="action" value="add">Send søknad</button>
+                <div class="form-buttons">
+                    <button type="submit" name="action" value="add">Send søknad</button>
+                    <a href="bekreftelse.php" class="btn-tilbake">Tilbake</a>
+                </div>
             </form>
 
-            <br>
-            <a href="bekreftelse.php"><button>Tilbake</button></a>
+
+
+
+
 
             <script>
             const password = document.getElementById("passord");
@@ -435,7 +476,7 @@
             <div class="footer-section">
                 <h3>Meld deg på Nyhetsbrev</h3>
                 <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
-                <form action="#" method="post">
+                <form action="#" method="post" class="footer">
                     <input type="email" placeholder="Skriv inn e-post" required />
                     <button type="submit">Abonner</button>
                 </form>
