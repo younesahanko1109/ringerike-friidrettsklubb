@@ -310,22 +310,19 @@
         text-decoration: none;
     }
 
-    .form-buttons button {
+    button {
+        margin-top: 15px;
+        padding: 10px 15px;
+        border: none;
         background-color: #0056b3;
         color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
     }
 
-    .form-buttons button:hover {
-        background-color: #003f85;
-    }
-
-    .form-buttons .btn-tilbake {
-        background-color: #6c757d;
-        color: white;
-    }
-
-    .form-buttons .btn-tilbake:hover {
-        background-color: #5a6268;
+    button:hover {
+        background: #0056b3;
     }
     </style>
 </head>
@@ -403,9 +400,14 @@
                         sende inn søknaden.</div>
                 </div>
 
-                <div class="form-buttons">
-                    <button type="submit" name="action" value="add">Send søknad</button>
-                    <a href="bekreftelse.php" class="btn-tilbake">Tilbake</a>
+                <div class="text-center mt-4 d-flex justify-content-center gap-3">
+                    <button type="submit" name="action" value="add" class="btn btn-primary">
+                        Legg til Resultat
+                    </button>
+                    <button type="button" class="btn btn-primary"
+                        onclick="window.location.href='manage_friidrett_result.php'">
+                        Administrer Resultater
+                    </button>
                 </div>
             </form>
 
