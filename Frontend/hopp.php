@@ -306,36 +306,39 @@
 
         <div class="content-wrapper">
             <section class="content-section">
-                <h2>Om Løping</h2>
-                <p>Løping er en sentral del av friidrett og passer for alle – enten du vil konkurrere, holde deg i form
-                    eller bare kjenne gleden av å løpe.</p>
-                <p>I Ringerike Friidrettsklubb legger vi vekt på et trygt og inkluderende miljø der barn, unge og voksne
-                    kan utvikle seg i eget tempo.</p>
-                <img src="Bilder/Hopp.jpg" alt="Løpere i aksjon">
+                <h2>Om Hopp</h2>
+                <p>Hopp er en spennende og mangfoldig del av friidretten og inkluderer øvelser som lengdehopp,
+                    høydehopp, tresteg og stavsprang. Hoppøvelsene utfordrer både spenst, teknikk, styrke og
+                    koordinasjon.</p>
+                <p>I Ringerike Friidrettsklubb legger vi vekt på å skape et trygt og inkluderende miljø der barn, unge
+                    og voksne kan utvikle seg i sitt eget tempo og mestre nye ferdigheter innen de ulike
+                    hoppdisiplinene.</p>
+                <img src="Bilder/Hopp.jpg" alt="Utøver i hoppøvelse">
             </section>
 
             <section class="content-section">
                 <h2>Vårt Tilbud</h2>
-                <p>Vi tilbyr treningstilbud for alle nivåer – fra nybegynnere til erfarne løpere. Våre trenere gir
-                    veiledning i både teknikk, utholdenhet og styrke.</p>
+                <p>Vi tilbyr treningstilbud for alle nivåer – fra nybegynnere til erfarne hoppere. Våre trenere gir
+                    veiledning i både teknikk, styrke, spenst og skadeforebygging.</p>
                 <ul>
-                    <li>Sprint, mellomdistanse og langdistanse</li>
+                    <li>Lengdehopp, tresteg, høydehopp og stavsprang</li>
                     <li>Tilpassede treningsgrupper etter alder og nivå</li>
                     <li>Deltakelse i lokale og nasjonale konkurranser</li>
-                    <li>Sosialt fellesskap og felles treningssamlinger</li>
+                    <li>Individuell oppfølging og teknisk veiledning</li>
                 </ul>
-                <img src="Bilder/Hoppe.jpg" alt="Løpebane">
+                <img src="Bilder/Hoppe.jpg" alt="Utøver som hopper">
             </section>
 
             <section class="content-section">
                 <h2>Hvorfor velge oss?</h2>
-                <p>Ringerike Friidrettsklubb er en viktig del av det lokale idrettsmiljøet. Vi ønsker å gi barn og
-                    ungdom en meningsfull fritid, samtidig som vi utvikler gode idrettslige verdier som fellesskap,
-                    innsats og glede.</p>
-                <p>Vi har moderne fasiliteter og et treningsmiljø preget av respekt og samhold. Her får alle mulighet
-                    til å vokse – både sportslig og personlig.</p>
+                <p>Ringerike Friidrettsklubb har et sterkt fagmiljø innen hoppøvelser og tilbyr et inspirerende
+                    treningsmiljø. Vi ønsker å gi barn og ungdom en meningsfull fritid og utvikle ferdigheter som
+                    spenst, teknikk og selvtillit.</p>
+                <p>Med moderne fasiliteter og kompetente trenere legger vi til rette for at alle utøvere skal kunne nå
+                    sitt potensial – uansett om målet er å konkurrere eller å ha det gøy med friidrett.</p>
             </section>
         </div>
+
 
     </div>
 
