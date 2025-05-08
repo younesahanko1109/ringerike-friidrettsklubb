@@ -400,13 +400,14 @@
             <div class="footer-section">
                 <h3>Meld deg på Nyhetsbrev</h3>
                 <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
-                <form action="#" method="post" class="footer">
-
-                    <input type="email" placeholder="Skriv inn e-post" required id="medlem_box" />
+                <form action="#" method="post">
+                    <input type="email" placeholder="Skriv inn e-post" required>
                     <button type="submit">Abonner</button>
                 </form>
             </div>
         </div>
+    </footer>
+
 </body>
 
 </html>
