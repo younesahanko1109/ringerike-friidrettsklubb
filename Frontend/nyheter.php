@@ -175,7 +175,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
     .footer-section input,
     .footer-section button {
         padding: 10px;
-        margin-top: 10px;
+        border-radius: 5px;
 
     }
 
@@ -196,7 +196,6 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
 
     .social-icons a {
         color: white;
-        margin: 0 10px;
         text-decoration: none;
         font-size: 1.2rem;
     }

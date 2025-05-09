@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Send inn søknad om medlemskap</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <style>
@@ -131,13 +131,20 @@
     }
 
 
-    form {
+    .medlemf {
         width: 100%;
         max-width: 600px;
         background: white;
         padding: 30px;
-        border-radius: 10px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+        /* Rundere kanter */
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .medlemf:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     }
 
     #message {
@@ -170,13 +177,7 @@
         content: "✖ ";
     }
 
-    form label {
-        font-weight: bold;
-        margin-top: 10px;
-        display: block;
-        text-align: left;
-    }
-
+    /* Input og select: gi bedre fokus og mykhet */
     form input,
     form select {
         width: 100%;
@@ -184,21 +185,52 @@
         margin-top: 5px;
         border: 1px solid #ccc;
         border-radius: 5px;
+        font-size: 1rem;
+        transition: border 0.3s ease, box-shadow 0.3s ease;
     }
 
-    button {
+    form input:focus,
+    form select:focus {
+        border: 1px solid #0056b3;
+        box-shadow: 0 0 5px rgba(0, 86, 179, 0.5);
+        outline: none;
+    }
+
+    /* Label: litt mer luft */
+    form label {
+        font-weight: bold;
         margin-top: 15px;
-        padding: 10px 15px;
-        border: none;
+        display: block;
+        text-align: left;
+    }
+
+    /* Skjema-knapper: blå, matcher siden */
+    .form-button {
+        margin-top: 20px;
+        padding: 12px 20px;
         background-color: #0056b3;
         color: white;
-        font-size: 16px;
+        border: none;
+        font-size: 1rem;
         border-radius: 5px;
         cursor: pointer;
+        width: 100%;
+        transition: background-color 0.3s ease, transform 0.2s ease;
     }
 
-    button:hover {
-        background: #0056b3;
+    .form-button:hover {
+        background-color: #003d80;
+        transform: translateY(-2px);
+    }
+
+    /* Den andre knappen ("Tilbake") får samme stil */
+    .form-button.secondary {
+        background-color: #0056b3;
+        color: white;
+    }
+
+    .form-button.secondary:hover {
+        background-color: #003d80;
     }
 
     @media (max-width: 768px) {
@@ -223,7 +255,6 @@
         padding: 30px 20px;
         text-align: center;
     }
-
 
     .footer-container {
         display: flex;
@@ -259,7 +290,7 @@
         text-decoration: none;
     }
 
-    .footer-section footer {
+    .footer-section form {
         display: flex;
         flex-direction: column;
         gap: 10px;
@@ -295,27 +326,6 @@
         margin-top: 20px;
     }
 
-    .form-buttons {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        margin-top: 20px;
-    }
-
-    .form-buttons button,
-    .form-buttons .btn-tilbake {
-        flex: 1;
-        text-align: center;
-        padding: 10px 15px;
-        border: none;
-        font-size: 16px;
-        border-radius: 5px;
-        cursor: pointer;
-        text-decoration: none;
-    }
-
-
-
     nav ul li a {
         transition: all 0.3s ease;
     }
@@ -350,6 +360,19 @@
         background-color: #e6b800;
         transition: all 0.3s ease;
     }
+
+    .form-buttons {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        /* Mellomrom mellom knappene */
+        margin-top: 20px;
+    }
+
+    .form-buttons .form-button {
+        flex: 1;
+        /* Sørger for at knappene blir like store */
+    }
     </style>
 </head>
 
@@ -381,7 +404,7 @@
         <h1> Bli Medlem</h1>
         <div class="content">
 
-            <form id="medlemForm" action="process_soknad.php" method="POST">
+            <form class="medlemf" id="medlemForm" action="process_soknad.php" method="POST">
                 <h2>Søknad om medlemskap</h2>
 
                 <label for="medlemskapstype">Medlemskapstype:</label>
@@ -428,14 +451,17 @@
                         sende inn søknaden.</div>
                 </div>
 
-                <div class="text-center mt-4 d-flex justify-content-center gap-3">
-                    <button type="submit" name="action" value="add" class="btn btn-primary">
+                <div class="form-buttons">
+                    <button type="submit" name="action" value="add" class="form-button">
                         Send søknad
                     </button>
-                    <button type="button" class="btn btn-primary" onclick="window.location.href='bekreftelse.php'">
+                    <button type="button" class="form-button secondary"
+                        onclick="window.location.href='bekreftelse.php'">
                         Tilbake
                     </button>
                 </div>
+
+
             </form>
 
 
@@ -488,9 +514,9 @@
         <div class="footer-container">
             <div class="footer-section">
                 <h3>Kontakt Oss</h3>
-                <p> E-post: ringerike.friidrett@gmail.no</p>
-                <p> Telefon: 93073654</p>
-                <p> Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
+                <p>E-post: ringerike.friidrett@gmail.no</p>
+                <p>Telefon: 93073654</p>
+                <p>Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
             </div>
             <div class="footer-section">
                 <h3>Nyttige Lenker</h3>
@@ -505,13 +531,30 @@
             <div class="footer-section">
                 <h3>Meld deg på Nyhetsbrev</h3>
                 <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
-                <form action="#" method="post" class="footer">
-
-                    <input type="email" placeholder="Skriv inn e-post" required id="medlem_box" />
+                <form action="#" method="post">
+                    <input type="email" placeholder="Skriv inn e-post" required />
                     <button type="submit">Abonner</button>
                 </form>
             </div>
         </div>
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <p>
+                &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    function toggleMenu() {
+        const nav = document.getElementById("navbar");
+        nav.classList.toggle("active");
+    }
+    </script>
 </body>
 
 </html>
