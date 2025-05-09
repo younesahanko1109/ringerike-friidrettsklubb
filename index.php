@@ -271,6 +271,59 @@
         background-color: #0056b3;
         opacity: 0.6;
     }
+
+    /* --- Hover for buttons --- */
+    .buttons a:hover {
+        background-color: #003d80;
+        transform: scale(1.05);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+
+    nav ul li a {
+        transition: all 0.3s ease;
+    }
+
+
+    nav ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 8px 12px;
+        border-radius: 5px;
+    }
+
+
+    .trainer-card:hover img {
+        transform: scale(1.05);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+
+    .footer-section ul li a:hover {
+        text-decoration: underline;
+        color: #ffcc00;
+        transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+        color: #ffcc00;
+        transform: scale(1.2);
+        transition: all 0.3s ease;
+    }
+
+    /* --- Hover effect for nyhet article --- */
+    section h3:hover {
+        text-decoration: underline;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+
+    .footer-section button:hover {
+        background-color: #e6b800;
+        transition: all 0.3s ease;
+    }
     </style>
 </head>
 
