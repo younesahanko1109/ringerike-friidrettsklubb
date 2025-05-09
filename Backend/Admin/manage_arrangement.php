@@ -118,9 +118,14 @@ session_start();
         border-radius: 4px;
         font-size: 14px;
         width: 100%;
-        max-width: 180px;
-        /* 👈 Sett en maks-bredde så de ikke blir for store */
+        min-width: 160px;
+        /* 👈 Gjør denne fast, så det alltid ser likt ut */
+        max-width: 220px;
+        /* (valgfritt, så det ikke blir FOR bredt) */
+        box-sizing: border-box;
+        /* Sikrer padding inkluderes */
     }
+
 
 
 
@@ -183,15 +188,7 @@ session_start();
             font-size: 22px;
         }
 
-        /* 👇 LEGG TIL DETTE */
-        input,
-        select,
-        textarea {
-            min-width: 150px;
-            /* Litt bredere for iPad */
-            width: 100%;
-            box-sizing: border-box;
-        }
+
     }
 
 
@@ -251,15 +248,7 @@ session_start();
             gap: 5px;
         }
 
-        /* 👇 LEGG TIL DETTE */
-        input,
-        select,
-        textarea {
-            min-width: 120px;
-            /* Passer bra for mobil */
-            width: 100%;
-            box-sizing: border-box;
-        }
+
     }
     </style>
 </head>
