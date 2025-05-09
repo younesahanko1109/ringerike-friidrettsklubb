@@ -414,11 +414,10 @@
 
                 <div class="text-center mt-4 d-flex justify-content-center gap-3">
                     <button type="submit" name="action" value="add" class="btn btn-primary">
-                        Legg til Resultat
+                        Send inn
                     </button>
-                    <button type="button" class="btn btn-primary"
-                        onclick="window.location.href='manage_friidrett_result.php'">
-                        Administrer Resultater
+                    <button type="button" class="btn btn-primary" onclick="window.location.href='bekreftelse.php'">
+                        Tilbake
                     </button>
                 </div>
             </form>
