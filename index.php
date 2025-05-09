@@ -320,37 +320,46 @@
                 FROM nyheter 
                 ORDER BY opprettet_dato DESC 
                 LIMIT 1";
-        $stmt = $pdo->query($sql);
-        $siste_nyhet = $stmt->fetch(PDO::FETCH_ASSOC);
-        ?>
+        $stmt = $pdo->query($sql); $siste_nyhet =
+      $stmt->fetch(PDO::FETCH_ASSOC); ?>
 
         <?php if ($siste_nyhet): ?>
-        <section style="background: #fff; padding: 40px 20px; text-align: center;">
-            <h2 style="color: #0056b3;">Siste Nytt</h2>
-            <div style="max-width: 800px; margin: auto;">
-                <h3><?= htmlspecialchars($siste_nyhet['tittel']) ?></h3>
+        <section>
+            <h2 style="color: #0056b3">Siste Nytt</h2>
+            <div style="max-width: 800px; margin: auto">
+                <h3 style="color: #0056b3">
+                    <?= htmlspecialchars($siste_nyhet['tittel']) ?>
+                </h3>
                 <?php if (!empty($siste_nyhet['bilde_url'])): ?>
-                <img src="<?= htmlspecialchars($siste_nyhet['bilde_url']) ?>" alt="Nyhetsbilde"
-                    style="max-width: 100%; height: auto; border-radius: 10px; margin: 20px 0;">
+                <img src="<?= htmlspecialchars($siste_nyhet['bilde_url']) ?>" alt="Nyhetsbilde" style="
+              max-width: 100%;
+              height: auto;
+              border-radius: 10px;
+              margin: 20px 0;
+            " />
                 <?php endif; ?>
                 <p><?= nl2br(htmlspecialchars($siste_nyhet['innhold'])) ?></p>
-                <a href="Frontend/nyheter.php"
-                    style="display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #0056b3; color: white; text-decoration: none; border-radius: 5px;">Les
-                    flere nyheter</a>
+                <a href="Frontend/nyheter.php" style="
+              display: inline-block;
+              margin-top: 20px;
+              padding: 10px 20px;
+              background-color: #0056b3;
+              color: white;
+              text-decoration: none;
+              border-radius: 5px;
+            ">Se flere nyheter</a>
             </div>
         </section>
         <?php endif; ?>
-
     </div>
-
 
     <footer>
         <div class="footer-container">
             <div class="footer-section">
                 <h3>Kontakt Oss</h3>
-                <p> E-post: ringerike.friidrett@gmail.no</p>
-                <p> Telefon: 93073654</p>
-                <p> Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
+                <p>E-post: ringerike.friidrett@gmail.no</p>
+                <p>Telefon: 93073654</p>
+                <p>Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
             </div>
             <div class="footer-section">
                 <h3>Nyttige Lenker</h3>
@@ -377,7 +386,9 @@
                 <a href="#">Instagram</a>
                 <a href="#">Twitter</a>
             </div>
-            <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
+            <p>
+                &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.
+            </p>
         </div>
     </footer>
 
