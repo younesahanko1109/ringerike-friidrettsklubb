@@ -351,6 +351,12 @@
             </div>
         </section>
         <?php endif; ?>
+
+        <section style="padding-top: 30px">
+            <p>Vil du bli vår første samarbeidspartner?</p>
+            <p>Lær mer om oss her:</p>
+            <a href="Frontend/om_oss.php"> Om oss</a>
+        </section>
     </div>
 
     <footer>
