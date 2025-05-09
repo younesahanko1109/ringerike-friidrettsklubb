@@ -112,13 +112,16 @@ session_start();
 
     input,
     select {
-        width: 100%;
         padding: 6px;
         margin-top: 4px;
         border: 1px solid #ccc;
         border-radius: 4px;
         font-size: 14px;
+        width: 100%;
+        max-width: 180px;
+        /* 👈 Sett en maks-bredde så de ikke blir for store */
     }
+
 
 
 
@@ -212,7 +215,13 @@ session_start();
             font-size: 20px;
         }
 
-
+        /* 👇 Legg til dette: */
+        input,
+        select {
+            width: 100%;
+            max-width: 140px;
+            font-size: 13px;
+        }
     }
     </style>
 </head>
