@@ -7,6 +7,7 @@ require __DIR__ . '/supabase_connect.php';
 <head>
     <meta charset="UTF-8">
     <title>Våre Trenere</title>
+    <link rel="icon" type="image/png" href="Bilder/logo.png" />
 
     <style>
     * {

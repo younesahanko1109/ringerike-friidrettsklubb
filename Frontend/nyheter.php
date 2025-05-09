@@ -10,6 +10,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nyheter - Ringerike FIK</title>
+    <link rel="icon" type="image/png" href="Bilder/logo.png" />
 
     <style>
     * {

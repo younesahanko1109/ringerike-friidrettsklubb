@@ -16,6 +16,7 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <title>Arrangementer - Ringerike FIK</title>
+    <link rel="icon" type="image/png" href="Bilder/logo.png" />
 
     <style>
     * {

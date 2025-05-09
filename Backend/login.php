@@ -92,141 +92,145 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
 
 <!DOCTYPE html>
 <html lang="no">
+
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ringerike Friidrettsklubb - Login</title>
+    <link rel="icon" type="image/png" href="../Frontend/Bilder/logo.png" />
     <style>
-        body {
-            background: url("../Frontend/Bilder/membership-image.jpg") no-repeat center center/cover;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: "Arial", sans-serif;
-            margin: 0;
-        }
+    body {
+        background: url("../Frontend/Bilder/membership-image.jpg") no-repeat center center/cover;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Arial", sans-serif;
+        margin: 0;
+    }
 
-        body::before {
-            content: "";
-            position: absolute;
-            width: 100%;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.4);
-            z-index: -1;
-        }
+    body::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: -1;
+    }
 
-        .container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            height: 100vh;
-        }
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100vh;
+    }
 
-        .login_card {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-            text-align: center;
-            width: 350px;
-            backdrop-filter: blur(8px);
-        }
+    .login_card {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        width: 350px;
+        backdrop-filter: blur(8px);
+    }
 
-        h2 {
-            margin-bottom: 20px;
-            font-size: 1.8rem;
-            color: #222;
-        }
+    h2 {
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+        color: #222;
+    }
 
-        form {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+    form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
 
-        .input-box {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 1rem;
-        }
+    .input-box {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
 
-        .login-btn {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(90deg, #0056b3, #003d80);
-            border: none;
-            color: white;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 8px;
-            margin-top: 10px;
-        }
+    .login-btn {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(90deg, #0056b3, #003d80);
+        border: none;
+        color: white;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 8px;
+        margin-top: 10px;
+    }
 
-        .login-btn:hover {
-            background: linear-gradient(90deg, #004494, #002d66);
-        }
+    .login-btn:hover {
+        background: linear-gradient(90deg, #004494, #002d66);
+    }
 
-        .register-link {
-            margin-top: 15px;
-            font-size: 0.9em;
-        }
+    .register-link {
+        margin-top: 15px;
+        font-size: 0.9em;
+    }
 
-        .register-link a {
-            color: #0056b3;
-            text-decoration: none;
-            font-weight: bold;
-        }
+    .register-link a {
+        color: #0056b3;
+        text-decoration: none;
+        font-weight: bold;
+    }
 
-        .register-link a:hover {
-            text-decoration: underline;
-        }
+    .register-link a:hover {
+        text-decoration: underline;
+    }
 
-        .message {
-            margin-top: 10px;
-            font-size: 0.95em;
-            color: #000;
-            background-color: #f3f3f3;
-            border: 1px solid #ccc;
-            padding: 8px 12px;
-            border-radius: 6px;
-        }
+    .message {
+        margin-top: 10px;
+        font-size: 0.95em;
+        color: #000;
+        background-color: #f3f3f3;
+        border: 1px solid #ccc;
+        padding: 8px 12px;
+        border-radius: 6px;
+    }
     </style>
 </head>
+
 <body>
-<div class="container">
-    <div class="login_card">
-        <h2>Logg Inn</h2>
+    <div class="container">
+        <div class="login_card">
+            <h2>Logg Inn</h2>
 
-        <?php if (!empty($resetMessage)) : ?>
+            <?php if (!empty($resetMessage)) : ?>
             <div class="message"><?= $resetMessage ?></div>
-        <?php endif; ?>
+            <?php endif; ?>
 
-        <form action="login.php" method="POST">
-            <label for="brukernavn">E-post / Brukernavn:</label>
-            <input type="text" name="brukernavn" class="input-box" placeholder="Brukernavn / E-post" required />
-            <label for="passord">Passord:</label>
-            <input type="password" name="passord" class="input-box" placeholder="Passord" required />
-            <button type="submit" class="login-btn">Logg inn</button>
-        </form>
+            <form action="login.php" method="POST">
+                <label for="brukernavn">E-post / Brukernavn:</label>
+                <input type="text" name="brukernavn" class="input-box" placeholder="Brukernavn / E-post" required />
+                <label for="passord">Passord:</label>
+                <input type="password" name="passord" class="input-box" placeholder="Passord" required />
+                <button type="submit" class="login-btn">Logg inn</button>
+            </form>
 
-        <h3>Glemt passord?</h3>
-        <form action="login.php" method="POST">
-            <label for="email">E-postadresse:</label>
-            <input type="email" name="email" class="input-box" required>
-            <button type="submit">Send tilbakestillingslenke</button>
-        </form>
+            <h3>Glemt passord?</h3>
+            <form action="login.php" method="POST">
+                <label for="email">E-postadresse:</label>
+                <input type="email" name="email" class="input-box" required>
+                <button type="submit">Send tilbakestillingslenke</button>
+            </form>
 
-        <p class="register-link">
-            Ikke medlem? <a href="Medlem/member_soknad.php">Registrer deg her!</a>
-        </p>
+            <p class="register-link">
+                Ikke medlem? <a href="Medlem/member_soknad.php">Registrer deg her!</a>
+            </p>
+        </div>
     </div>
-</div>
 </body>
+
 </html>

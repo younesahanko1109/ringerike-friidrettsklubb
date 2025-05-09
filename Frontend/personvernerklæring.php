@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <title>Personvernerklæring - Ringerike Friidrettsklubb</title>
+    <link rel="icon" type="image/png" href="Bilder/logo.png" />
     <style>
     * {
         box-sizing: border-box;

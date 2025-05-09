@@ -1,54 +1,63 @@
 <!DOCTYPE html>
 <html lang="no">
+
 <head>
     <meta charset="UTF-8">
     <title>Tilbakestill Passord</title>
+    <link rel="icon" type="image/png" href="../Frontend/Bilder/logo.png" />
     <style>
-        #message {
-            display: none;
-            background: #f1f1f1;
-            color: #000;
-            padding: 15px;
-            margin-top: 10px;
-            border-radius: 5px;
-        }
-        #message p {
-            margin: 0;
-            font-size: 0.9em;
-        }
-        .valid {
-            color: green;
-        }
-        .valid:before {
-            content: "✔ ";
-        }
-        .invalid {
-            color: red;
-        }
-        .invalid:before {
-            content: "✖ ";
-        }
-        .success-message {
-            background-color: #d4edda;
-            color: #155724;
-            padding: 10px;
-            border: 1px solid #c3e6cb;
-            border-radius: 5px;
-            margin-bottom: 20px;
-        }
+    #message {
+        display: none;
+        background: #f1f1f1;
+        color: #000;
+        padding: 15px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+
+    #message p {
+        margin: 0;
+        font-size: 0.9em;
+    }
+
+    .valid {
+        color: green;
+    }
+
+    .valid:before {
+        content: "✔ ";
+    }
+
+    .invalid {
+        color: red;
+    }
+
+    .invalid:before {
+        content: "✖ ";
+    }
+
+    .success-message {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 10px;
+        border: 1px solid #c3e6cb;
+        border-radius: 5px;
+        margin-bottom: 20px;
+    }
     </style>
     <script>
-        if (window.location.hash) {
-            const params = new URLSearchParams(window.location.hash.substring(1));
-            const accessToken = params.get("access_token");
-            if (accessToken) {
-                window.location.href = window.location.pathname + "?access_token=" + accessToken;
-            }
+    if (window.location.hash) {
+        const params = new URLSearchParams(window.location.hash.substring(1));
+        const accessToken = params.get("access_token");
+        if (accessToken) {
+            window.location.href = window.location.pathname + "?access_token=" + accessToken;
         }
+    }
     </script>
 </head>
+
 <body>
-<?php
+    <?php
 require 'supabase_connect.php';
 
 $access_token = $_GET['access_token'] ?? null;
@@ -129,71 +138,76 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['new_password'])) {
 }
 ?>
 
-<h2>Tilbakestill Passord</h2>
+    <h2>Tilbakestill Passord</h2>
 
-<?php if (!empty($success_message)): ?>
+    <?php if (!empty($success_message)): ?>
     <div class="success-message"><?php echo $success_message; ?></div>
-<?php endif; ?>
+    <?php endif; ?>
 
-<form id="resetForm" action="reset_password.php?access_token=<?php echo htmlspecialchars($access_token); ?>" method="POST">
-    <label for="new_password">Nytt passord:</label>
-    <input type="password" name="new_password" id="passord"
-           pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
-           title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn."
-           required>
+    <form id="resetForm" action="reset_password.php?access_token=<?php echo htmlspecialchars($access_token); ?>"
+        method="POST">
+        <label for="new_password">Nytt passord:</label>
+        <input type="password" name="new_password" id="passord" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
+            title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn."
+            required>
 
-    <label for="confirm_password">Bekreft nytt passord:</label>
-    <input type="password" name="confirm_password" id="bekreftPassord" required>
-    <div id="matchError" style="color:red; font-size:0.9em; display:none;">Passordene er ikke like.</div>
+        <label for="confirm_password">Bekreft nytt passord:</label>
+        <input type="password" name="confirm_password" id="bekreftPassord" required>
+        <div id="matchError" style="color:red; font-size:0.9em; display:none;">Passordene er ikke like.</div>
 
-    <div id="message">
-        <p id="letter" class="invalid">Minst én <b>liten bokstav</b></p>
-        <p id="capital" class="invalid">Minst én <b>stor bokstav</b></p>
-        <p id="number" class="invalid">Minst ett <b>tall</b></p>
-        <p id="special" class="invalid">Minst ett <b>spesialtegn</b></p>
-        <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
-    </div>
+        <div id="message">
+            <p id="letter" class="invalid">Minst én <b>liten bokstav</b></p>
+            <p id="capital" class="invalid">Minst én <b>stor bokstav</b></p>
+            <p id="number" class="invalid">Minst ett <b>tall</b></p>
+            <p id="special" class="invalid">Minst ett <b>spesialtegn</b></p>
+            <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
+        </div>
 
-    <button type="submit">Oppdater passord</button>
-</form>
+        <button type="submit">Oppdater passord</button>
+    </form>
 
-<script>
-const password = document.getElementById("passord");
-const bekreft = document.getElementById("bekreftPassord");
-const message = document.getElementById("message");
-const matchError = document.getElementById("matchError");
+    <script>
+    const password = document.getElementById("passord");
+    const bekreft = document.getElementById("bekreftPassord");
+    const message = document.getElementById("message");
+    const matchError = document.getElementById("matchError");
 
-const letter = document.getElementById("letter");
-const capital = document.getElementById("capital");
-const number = document.getElementById("number");
-const special = document.getElementById("special");
-const length = document.getElementById("length");
+    const letter = document.getElementById("letter");
+    const capital = document.getElementById("capital");
+    const number = document.getElementById("number");
+    const special = document.getElementById("special");
+    const length = document.getElementById("length");
 
-password.onfocus = () => { message.style.display = "block"; };
-password.onblur = () => { message.style.display = "none"; };
+    password.onfocus = () => {
+        message.style.display = "block";
+    };
+    password.onblur = () => {
+        message.style.display = "none";
+    };
 
-password.onkeyup = () => {
-    const lowerCase = /[a-z]/;
-    const upperCase = /[A-Z]/;
-    const numbers = /[0-9]/;
-    const specialChar = /[\W_]/;
+    password.onkeyup = () => {
+        const lowerCase = /[a-z]/;
+        const upperCase = /[A-Z]/;
+        const numbers = /[0-9]/;
+        const specialChar = /[\W_]/;
 
-    letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
-    capital.className = upperCase.test(password.value) ? "valid" : "invalid";
-    number.className = numbers.test(password.value) ? "valid" : "invalid";
-    special.className = specialChar.test(password.value) ? "valid" : "invalid";
-    length.className = password.value.length >= 8 ? "valid" : "invalid";
-};
+        letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
+        capital.className = upperCase.test(password.value) ? "valid" : "invalid";
+        number.className = numbers.test(password.value) ? "valid" : "invalid";
+        special.className = specialChar.test(password.value) ? "valid" : "invalid";
+        length.className = password.value.length >= 8 ? "valid" : "invalid";
+    };
 
-document.getElementById("resetForm").addEventListener("submit", function(e) {
-    if (password.value !== bekreft.value) {
-        matchError.style.display = "block";
-        e.preventDefault();
-    } else {
-        matchError.style.display = "none";
-    }
-});
-</script>
+    document.getElementById("resetForm").addEventListener("submit", function(e) {
+        if (password.value !== bekreft.value) {
+            matchError.style.display = "block";
+            e.preventDefault();
+        } else {
+            matchError.style.display = "none";
+        }
+    });
+    </script>
 
 </body>
+
 </html>

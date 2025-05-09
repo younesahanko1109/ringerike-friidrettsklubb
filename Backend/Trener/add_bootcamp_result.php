@@ -7,6 +7,7 @@
     <title>Legg til Bootcamp Resultat</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <style>
     * {
         box-sizing: border-box;
@@ -172,15 +173,16 @@
             <label for="prestasjon">Prestasjon:</label>
             <input type="text" name="prestasjon" />
 
-			
-												<div class="text-center mt-4 d-flex justify-content-center gap-3">
-    <button type="submit" name="action" value="add" class="btn btn-primary">
-        Legg til Resultat
-    </button>
-    <button type="button" class="btn btn-primary" onclick="window.location.href='manage_bootcamp_result.php'">
-        Administrer Resultater
-    </button>
-</div>
+
+            <div class="text-center mt-4 d-flex justify-content-center gap-3">
+                <button type="submit" name="action" value="add" class="btn btn-primary">
+                    Legg til Resultat
+                </button>
+                <button type="button" class="btn btn-primary"
+                    onclick="window.location.href='manage_bootcamp_result.php'">
+                    Administrer Resultater
+                </button>
+            </div>
         </form>
 
 

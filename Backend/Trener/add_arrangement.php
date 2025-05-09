@@ -6,6 +6,7 @@
     <title>Legg til Arrangement</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <style>
     * {
         box-sizing: border-box;
@@ -130,10 +131,10 @@
 
         <form action="process_arrangement.php" method="POST">
             <input type="hidden" name="action" value="add">
-<label for="trener_id">Trener:</label>
-<select name="trener_id" id="trener_id" required>
-    <option value="">Velg trener</option>
-    <?php
+            <label for="trener_id">Trener:</label>
+            <select name="trener_id" id="trener_id" required>
+                <option value="">Velg trener</option>
+                <?php
     require __DIR__ . '/../supabase_connect.php';
     $sql = "SELECT trener_id, navn FROM Trenere";
     $stmt = $pdo->query($sql);
@@ -143,10 +144,10 @@
               </option>";
     }
     ?>
-</select>
+            </select>
 
-<label for="navn">Navn:</label>
-<input type="text" name="navn" id="navn" readonly required>
+            <label for="navn">Navn:</label>
+            <input type="text" name="navn" id="navn" readonly required>
 
 
             <label for="dato">Dato:</label>
@@ -166,18 +167,20 @@
 
             <div class="text-center mt-4 d-flex justify-content-center gap-3">
                 <button type="submit" class="btn btn-primary">Legg til Arrangement</button>
-                <button type="button" class="btn btn-primary" onclick="window.location.href='manage_arrangement.php'">Administrer Arrangementer</button>
+                <button type="button" class="btn btn-primary"
+                    onclick="window.location.href='manage_arrangement.php'">Administrer Arrangementer</button>
             </div>
         </form>
     </div>
-	
-<script>
-document.getElementById('trener_id').addEventListener('change', function () {
-    const selected = this.options[this.selectedIndex];
-    const trenerNavn = selected.getAttribute('data-navn');
-    document.getElementById('navn').value = trenerNavn || '';
-});
-</script>
+
+    <script>
+    document.getElementById('trener_id').addEventListener('change', function() {
+        const selected = this.options[this.selectedIndex];
+        const trenerNavn = selected.getAttribute('data-navn');
+        document.getElementById('navn').value = trenerNavn || '';
+    });
+    </script>
 
 </body>
+
 </html>

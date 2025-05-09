@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <title>Løping - Ringerike FIK</title>
+    <link rel="icon" type="image/png" href="Bilder/logo.png" />
     <style>
     * {
         box-sizing: border-box;
