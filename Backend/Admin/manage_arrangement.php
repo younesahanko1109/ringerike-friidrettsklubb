@@ -165,7 +165,6 @@ session_start();
         background: #17a589;
     }
 
-    /* Mobil (under 768px) */
     @media (max-width: 767px) {
         .sidebar {
             display: none;
@@ -215,12 +214,20 @@ session_start();
             font-size: 20px;
         }
 
-        /* 👇 Legg til dette: */
+        td:last-child {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        /* 👇 LEGG TIL DETTE */
         input,
-        select {
+        select,
+        textarea {
+            min-width: 120px;
+            /* Passer bra for mobil */
             width: 100%;
-            max-width: 140px;
-            font-size: 13px;
+            box-sizing: border-box;
         }
     }
     </style>
