@@ -260,6 +260,17 @@
     .footer-bottom {
         margin-top: 20px;
     }
+
+    .section-divider {
+        border: none;
+        height: 2px;
+        width: 100%;
+        max-width: 1200px;
+        /* 👈 samme som trainer-section */
+        margin: 40px auto;
+        background-color: #0056b3;
+        opacity: 0.6;
+    }
     </style>
 </head>
 
@@ -311,6 +322,10 @@
                 <p>Hopp</p>
             </div>
         </section>
+
+        <hr class="section-divider" />
+
+
 
         <?php
         require __DIR__ . '/Backend/supabase_connect.php';
