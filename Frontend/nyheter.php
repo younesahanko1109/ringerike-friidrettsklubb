@@ -72,10 +72,16 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
     .nyhet-rad {
         display: flex;
         align-items: center;
-        border-bottom: 1px solid #ddd;
-        padding: 20px 0;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background-color: #ffffff;
+        /* Lys bakgrunnsfarge som skiller seg ut fra blått */
+        padding: 20px;
+        margin-bottom: 20px;
         gap: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     }
+
 
     .nyhet-rad img {
         width: 200px;
