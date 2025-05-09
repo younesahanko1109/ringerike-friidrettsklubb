@@ -2,13 +2,13 @@
 require __DIR__ . '/supabase_connect.php';
 
 $stmt = $pdo->query("SELECT * FROM nyheter ORDER BY opprettet_dato DESC");
-$nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
-?>
+$nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
 <!DOCTYPE html>
 <html lang="no">
 
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nyheter - Ringerike FIK</title>
 
     <style>
@@ -31,22 +31,6 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         display: flex;
         justify-content: space-between;
         align-items: center;
-        position: relative;
-    }
-
-    .logo {
-        display: flex;
-        align-items: center;
-    }
-
-    .logo img {
-        height: 50px;
-        margin-right: 10px;
-    }
-
-    .logo span {
-        font-size: 1.5rem;
-        font-weight: bold;
     }
 
     nav ul {
@@ -67,41 +51,6 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         color: #ffcc00;
     }
 
-    .menu-toggle {
-        display: none;
-        flex-direction: column;
-        cursor: pointer;
-    }
-
-    .menu-toggle span {
-        background: white;
-        height: 3px;
-        width: 25px;
-        margin: 4px 0;
-        border-radius: 2px;
-    }
-
-    nav.active ul {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background-color: #0056b3;
-        padding: 20px 0;
-    }
-
-    @media (max-width: 768px) {
-        nav ul {
-            display: none;
-        }
-
-        .menu-toggle {
-            display: flex;
-        }
-    }
-
     .hero {
         text-align: center;
         padding: 50px 20px;
@@ -109,62 +58,65 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .hero h1 {
-        padding-bottom: 20px;
-        margin: 0;
         font-size: 2.5rem;
         color: #0056b3;
+        margin: 0;
     }
 
-    .hero p {
-        color: #0056b3;
-        margin: 20px 0;
-        font-size: 1.2rem;
+    .nyheter-container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 0 20px;
     }
 
-    .nyheter-grid {
+    .nyhet-rad {
         display: flex;
-        flex-wrap: wrap;
+        align-items: center;
+        border-bottom: 1px solid #ddd;
+        padding: 20px 0;
         gap: 20px;
-        justify-content: center;
     }
 
-    .nyhet-kort {
-        background: white;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        width: 100%;
-        max-width: 500px;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .nyhet-bilde {
-        width: 100%;
-        height: 250px;
+    .nyhet-rad img {
+        width: 200px;
+        height: 130px;
         object-fit: cover;
+        border-radius: 5px;
     }
 
     .nyhet-innhold {
-        padding: 20px;
+        flex: 1;
     }
 
     .nyhet-innhold h2 {
-        margin-top: 0;
+        font-size: 1.4rem;
+        margin: 0 0 10px 0;
+        color: #0056b3;
     }
 
     .nyhet-innhold .dato {
         color: gray;
-        font-size: 0.9em;
+        font-size: 0.85rem;
         margin-bottom: 10px;
     }
 
-    @media (max-width: 600px) {
-        .nyhet-kort {
-            width: 100%;
-        }
+    .nyhet-innhold p {
+        margin: 0;
+        color: #444;
+        line-height: 1.5;
     }
 
+    @media (max-width: 700px) {
+        .nyhet-rad {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .nyhet-rad img {
+            width: 100%;
+            height: auto;
+        }
+    }
 
     footer {
         background-color: #0056b3;
@@ -189,7 +141,6 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     .footer-section h3 {
         border-bottom: 2px solid white;
-        display: inline-block;
         padding-bottom: 5px;
     }
 
@@ -207,57 +158,36 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         text-decoration: none;
     }
 
-    .footer-section form {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .footer-section input,
-    .footer-section button {
+    .footer-section form input,
+    .footer-section form button {
         padding: 10px;
-        border-radius: 5px;
+        margin-top: 10px;
+        width: 100%;
     }
 
-    .footer-section button {
-        background-color: #ffcc00;
+    .footer-section form button {
+        background: #ffcc00;
         color: #0056b3;
         border: none;
         cursor: pointer;
     }
 
-    .social-icons {
-        display: flex;
-        justify-content: center;
-        gap: 15px;
-        margin-top: 20px;
-    }
-
     .social-icons a {
         color: white;
+        margin: 0 10px;
         text-decoration: none;
         font-size: 1.2rem;
-    }
-
-    .footer-bottom {
-        margin-top: 20px;
     }
     </style>
 </head>
 
 <body>
-
     <header>
-        <div class="logo">
-            <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" />
-            <span>Ringerike Friidrettsklubb</span>
+        <div class="logo" style="display: flex; align-items: center">
+            <img src="Bilder/logo.png" alt="Ringerike Friidrettsklubb Logo" style="height: 50px; margin-right: 10px" />
+            <span style="font-size: 1.5rem; font-weight: bold">Ringerike Friidrettsklubb</span>
         </div>
-        <div class="menu-toggle" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-        <nav id="navbar">
+        <nav>
             <ul>
                 <li><a href="../index.php">Hjem</a></li>
                 <li><a href="om_oss.php">Om oss</a></li>
@@ -271,15 +201,19 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <div class="hero">
         <h1>Nyheter</h1>
-        <div class="nyheter-grid">
+
+        <div class="nyheter-container">
             <?php foreach ($nyheter as $nyhet): ?>
-            <div class="nyhet-kort">
+            <div class="nyhet-rad">
                 <?php if (!empty($nyhet['bilde_url'])): ?>
-                <img class="nyhet-bilde" src="<?= htmlspecialchars($nyhet['bilde_url']) ?>" alt="Nyhetsbilde">
+                <img src="<?= htmlspecialchars($nyhet['bilde_url']) ?>" alt="Nyhetsbilde" />
                 <?php endif; ?>
                 <div class="nyhet-innhold">
                     <h2><?= htmlspecialchars($nyhet['tittel']) ?></h2>
-                    <div class="dato">Publisert: <?= date('d.m.Y H:i', strtotime($nyhet['opprettet_dato'])) ?></div>
+                    <div class="dato">
+                        Publisert:
+                        <?= date('d.m.Y', strtotime($nyhet['opprettet_dato'])) ?>
+                    </div>
                     <p><?= nl2br(htmlspecialchars($nyhet['innhold'])) ?></p>
                 </div>
             </div>
@@ -291,15 +225,17 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="footer-container">
             <div class="footer-section">
                 <h3>Kontakt Oss</h3>
-                <p> E-post: ringerike.friidrett@gmail.no</p>
-                <p> Telefon: 93073654</p>
-                <p> Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
+                <p>E-post: ringerike.friidrett@gmail.no</p>
+                <p>Telefon: 93073654</p>
+                <p>Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
             </div>
             <div class="footer-section">
                 <h3>Nyttige Lenker</h3>
                 <ul>
                     <li><a href="../index.php">Hjem</a></li>
-                    <li><a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
+                    <li>
+                        <a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a>
+                    </li>
                     <li><a href="nyheter.php">Nyheter</a></li>
                     <li><a href="trenere.php">Trenere</a></li>
                     <li><a href="personvernerklæring.php">Personvern</a></li>
@@ -314,22 +250,15 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </form>
             </div>
         </div>
-        <div class="footer-bottom">
-            <div class="social-icons">
-                <a href="#">Facebook</a>
-                <a href="#">Instagram</a>
-                <a href="#">Twitter</a>
-            </div>
-            <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
+        <div class="social-icons" style="margin-top: 20px">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
         </div>
+        <p style="margin-top: 10px">
+            &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.
+        </p>
     </footer>
-
-    <script>
-    function toggleMenu() {
-        const nav = document.getElementById("navbar");
-        nav.classList.toggle("active");
-    }
-    </script>
 </body>
 
 </html>

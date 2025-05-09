@@ -414,7 +414,7 @@
 
                 <div class="text-center mt-4 d-flex justify-content-center gap-3">
                     <button type="submit" name="action" value="add" class="btn btn-primary">
-                        Send inn
+                        Send søknad
                     </button>
                     <button type="button" class="btn btn-primary" onclick="window.location.href='bekreftelse.php'">
                         Tilbake
