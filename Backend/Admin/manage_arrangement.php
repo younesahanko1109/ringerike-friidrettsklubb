@@ -165,6 +165,37 @@ session_start();
         background: #17a589;
     }
 
+    @media (min-width: 768px) and (max-width: 1024px) {
+        /* ...din eksisterende kode... */
+
+        td:last-child {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        button {
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .content h2 {
+            font-size: 22px;
+        }
+
+        /* 👇 LEGG TIL DETTE */
+        input,
+        select,
+        textarea {
+            min-width: 150px;
+            /* Litt bredere for iPad */
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+
+
+
     @media (max-width: 767px) {
         .sidebar {
             display: none;
