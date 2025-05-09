@@ -5,6 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ringerike Friidrettsklubb</title>
+    <link rel="icon" type="image/png" href="Frontend/Bilder/logo.png" />
+
     <style>
     * {
         box-sizing: border-box;
