@@ -113,12 +113,18 @@ session_start();
 
     input,
     select {
-        width: 100%;
         padding: 6px;
         margin-top: 4px;
         border: 1px solid #ccc;
         border-radius: 4px;
         font-size: 14px;
+        width: 100%;
+        min-width: 160px;
+        /* 👈 Gjør denne fast, så det alltid ser likt ut */
+        max-width: 220px;
+        /* (valgfritt, så det ikke blir FOR bredt) */
+        box-sizing: border-box;
+        /* Sikrer padding inkluderes */
     }
 
 
