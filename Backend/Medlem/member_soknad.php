@@ -10,6 +10,7 @@
     <style>
     * {
         box-sizing: border-box;
+
     }
 
     body {
@@ -18,9 +19,6 @@
         padding: 0;
         background-color: #f8f9fa;
         color: #333;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
     }
 
     header {
@@ -30,6 +28,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        position: relative;
     }
 
     .logo {
@@ -107,38 +106,72 @@
     }
 
     .hero h1 {
+        padding-bottom: 20px;
         margin: 0;
         font-size: 2.5rem;
         color: #0056b3;
     }
 
+    .hero p {
+        color: #0056b3;
+        margin: 20px 0;
+        font-size: 1.2rem;
+    }
+
     .content {
         width: 100%;
+        min-height: calc(100vh - 200px);
+        /* 🔥 Viktig: Tar høyde for header + footer */
         display: flex;
         justify-content: center;
         align-items: center;
-        padding: 60px 20px;
-        flex: 1;
+        flex-direction: column;
+        padding: 40px 20px;
     }
+
 
     form {
         width: 100%;
-        max-width: 700px;
+        max-width: 600px;
         background: white;
-        padding: 40px;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     }
 
-    form h2 {
-        text-align: center;
-        margin-bottom: 20px;
-        color: #0056b3;
+    #message {
+        display: none;
+        background: #f1f1f1;
+        color: #000;
+        padding: 15px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+
+    #message p {
+        margin: 0;
+        font-size: 0.9em;
+    }
+
+    .valid {
+        color: green;
+    }
+
+    .valid:before {
+        content: "✔ ";
+    }
+
+    .invalid {
+        color: red;
+    }
+
+    .invalid:before {
+        content: "✖ ";
     }
 
     form label {
         font-weight: bold;
-        margin-top: 15px;
+        margin-top: 10px;
         display: block;
         text-align: left;
     }
@@ -146,15 +179,15 @@
     form input,
     form select {
         width: 100%;
-        padding: 12px;
+        padding: 10px;
         margin-top: 5px;
         border: 1px solid #ccc;
         border-radius: 5px;
     }
 
     button {
-        margin-top: 20px;
-        padding: 12px 20px;
+        margin-top: 15px;
+        padding: 10px 15px;
         border: none;
         background-color: #0056b3;
         color: white;
@@ -164,7 +197,23 @@
     }
 
     button:hover {
-        background-color: #003f85;
+        background: #0056b3;
+    }
+
+    @media (max-width: 768px) {
+        .sidebar {
+            display: none;
+        }
+
+        .content {
+            margin-left: 0;
+            width: 100%;
+            padding: 10px;
+        }
+
+        form {
+            width: 100%;
+        }
     }
 
     footer {
@@ -172,6 +221,14 @@
         color: white;
         padding: 30px 20px;
         text-align: center;
+    }
+
+    .footer-medlem_box {
+        padding: 10px;
+        border-radius: 5px;
+
+
+
     }
 
     .footer-container {
@@ -208,11 +265,10 @@
         text-decoration: none;
     }
 
-    .footer-section form {
+    .footer-section footer {
         display: flex;
         flex-direction: column;
         gap: 10px;
-        margin-top: 10px;
     }
 
     .footer-section input,
@@ -245,20 +301,38 @@
         margin-top: 20px;
     }
 
-    .nyhetsbrev-skjema input {
-        padding: 10px;
-        border: 2px solid #ffcc00;
-        border-radius: 5px;
+    .form-buttons {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 20px;
     }
 
-    .nyhetsbrev-skjema button {
-        padding: 10px;
-        background-color: #ffcc00;
-        color: #0056b3;
-        font-weight: bold;
+    .form-buttons button,
+    .form-buttons .btn-tilbake {
+        flex: 1;
+        text-align: center;
+        padding: 10px 15px;
         border: none;
+        font-size: 16px;
         border-radius: 5px;
         cursor: pointer;
+        text-decoration: none;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 15px;
+        border: none;
+        background-color: #0056b3;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0056b3;
     }
     </style>
 </head>
@@ -416,15 +490,13 @@
             <div class="footer-section">
                 <h3>Meld deg på Nyhetsbrev</h3>
                 <p>Hold deg oppdatert med våre siste nyheter og arrangementer!</p>
-                <form action="#" method="post" class="nyhetsbrev-skjema">
+                <form action="#" method="post" class="footer">
 
-                    <input type="email" placeholder="Skriv inn e-post" required>
+                    <input type="email" placeholder="Skriv inn e-post" required id="medlem_box" />
                     <button type="submit">Abonner</button>
                 </form>
             </div>
         </div>
-    </footer>
-
 </body>
 
 </html>
