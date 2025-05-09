@@ -148,6 +148,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
 
     .footer-section h3 {
         border-bottom: 2px solid white;
+        display: inline-block;
         padding-bottom: 5px;
     }
 
@@ -165,25 +166,43 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
         text-decoration: none;
     }
 
-    .footer-section form input,
-    .footer-section form button {
-        padding: 10px;
-        margin-top: 10px;
-        width: 100%;
+    .footer-section form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
 
-    .footer-section form button {
+    .footer-section input,
+    .footer-section button {
+        padding: 10px;
+        margin-top: 10px;
+
+    }
+
+    .footer-section button {
         background: #ffcc00;
         color: #0056b3;
         border: none;
         cursor: pointer;
     }
 
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+
     .social-icons a {
         color: white;
         margin: 0 10px;
         text-decoration: none;
         font-size: 1.2rem;
+    }
+
+    .footer-bottom {
+        margin-top: 20px;
     }
 
     nav ul li a {
