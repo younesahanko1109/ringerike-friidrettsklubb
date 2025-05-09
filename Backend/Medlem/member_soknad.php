@@ -224,13 +224,6 @@
         text-align: center;
     }
 
-    .footer-medlem_box {
-        padding: 10px;
-        border-radius: 5px;
-
-
-
-    }
 
     .footer-container {
         display: flex;
@@ -321,19 +314,41 @@
         text-decoration: none;
     }
 
-    button {
-        margin-top: 15px;
-        padding: 10px 15px;
-        border: none;
-        background-color: #0056b3;
-        color: white;
-        font-size: 16px;
-        border-radius: 5px;
-        cursor: pointer;
+
+
+    nav ul li a {
+        transition: all 0.3s ease;
     }
 
-    button:hover {
-        background: #0056b3;
+
+    nav ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 8px 12px;
+        border-radius: 5px;
+    }
+
+
+
+
+
+    .footer-section ul li a:hover {
+        text-decoration: underline;
+        color: #ffcc00;
+        transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+        color: #ffcc00;
+        transform: scale(1.2);
+        transition: all 0.3s ease;
+    }
+
+
+
+
+    .footer-section button:hover {
+        background-color: #e6b800;
+        transition: all 0.3s ease;
     }
     </style>
 </head>
