@@ -326,60 +326,53 @@
         </form>
     </div>
 
-<script>
-    const sidebar = document.getElementById('sidebar');
-    const hamburger = document.getElementById('hamburgerBtn');
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const hamburger = document.getElementById('hamburgerBtn');
 
-    function toggleSidebar() {
-        sidebar.classList.toggle('active');
-
-        if (sidebar.classList.contains('active')) {
-            hamburger.style.display = 'none';
-        } else {
-            hamburger.style.display = 'block';
+        function toggleSidebar() {
+            sidebar.classList.toggle('active');
+            hamburger.classList.add('hidden');
         }
-    }
 
-    document.addEventListener('click', function(event) {
-        const isClickInsideSidebar = sidebar.contains(event.target);
-        const isClickOnHamburger = hamburger.contains(event.target);
+        document.addEventListener('click', function(event) {
+            const isClickInsideSidebar = sidebar.contains(event.target);
+            const isClickOnHamburger = hamburger.contains(event.target);
 
-        if (!isClickInsideSidebar && !isClickOnHamburger && sidebar.classList.contains('active')) {
-            sidebar.classList.remove('active');
-            hamburger.style.display = 'block';
+            if (!isClickInsideSidebar && !isClickOnHamburger && sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+                hamburger.classList.remove('hidden');
+            }
+        });
+
+        const password = document.getElementById("passord");
+        const message = document.getElementById("message");
+        const letter = document.getElementById("letter");
+        const capital = document.getElementById("capital");
+        const number = document.getElementById("number");
+        const special = document.getElementById("special");
+        const length = document.getElementById("length");
+
+        password.onfocus = () => {
+            message.style.display = "block";
         }
-    });
 
-    // Passordstyrke-melding
-    const password = document.getElementById("passord");
-    const message = document.getElementById("message");
-    const letter = document.getElementById("letter");
-    const capital = document.getElementById("capital");
-    const number = document.getElementById("number");
-    const special = document.getElementById("special");
-    const length = document.getElementById("length");
+        password.onblur = () => {
+            message.style.display = "none";
+        }
 
-    password.onfocus = () => {
-        message.style.display = "block";
-    }
-
-    password.onblur = () => {
-        message.style.display = "none";
-    }
-
-    password.onkeyup = () => {
-        const lowerCase = /[a-z]/;
-        letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
-        const upperCase = /[A-Z]/;
-        capital.className = upperCase.test(password.value) ? "valid" : "invalid";
-        const numbers = /[0-9]/;
-        number.className = numbers.test(password.value) ? "valid" : "invalid";
-        const specialChar = /[\W_]/;
-        special.className = specialChar.test(password.value) ? "valid" : "invalid";
-        length.className = password.value.length >= 8 ? "valid" : "invalid";
-    }
-</script>
-
+        password.onkeyup = () => {
+            const lowerCase = /[a-z]/;
+            letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
+            const upperCase = /[A-Z]/;
+            capital.className = upperCase.test(password.value) ? "valid" : "invalid";
+            const numbers = /[0-9]/;
+            number.className = numbers.test(password.value) ? "valid" : "invalid";
+            const specialChar = /[\W_]/;
+            special.className = specialChar.test(password.value) ? "valid" : "invalid";
+            length.className = password.value.length >= 8 ? "valid" : "invalid";
+        }
+    </script>
 </body>
 
 </html>
