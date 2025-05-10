@@ -146,7 +146,7 @@ try {
 <body>
 
 <div class="sidebar">
-    <h4 class="text-white">Adminpanel</h4>
+    <h4 class="text-white">Meny</h4>
 
     <div class="accordion accordion-flush" id="sidebarAccordion">
 
