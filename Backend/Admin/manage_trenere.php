@@ -1,5 +1,23 @@
 <?php
 session_start();
+require __DIR__ . '/../supabase_connect.php';
+
+// Paginering
+$limit = 20;
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+$page = max($page, 1); // Sikre gyldig side
+$offset = ($page - 1) * $limit;
+
+// Tell totalt antall trenere
+$totalCount = $pdo->query("SELECT COUNT(*) FROM Trenere")->fetchColumn();
+$totalPages = ceil($totalCount / $limit);
+
+// Hent trenere for gjeldende side
+$sql = "SELECT * FROM Trenere ORDER BY trener_id ASC LIMIT :limit OFFSET :offset";
+$stmt = $pdo->prepare($sql);
+$stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+$stmt->execute();
 ?>
 <!DOCTYPE html>
 <html lang="no">
@@ -218,7 +236,9 @@ session_start();
                 width: 100%;
                 font-size: 14px;
                 margin-bottom: 8px;
+
             }
+			
         }
     </style>
 </head>
@@ -347,7 +367,8 @@ session_start();
                         <td>
                             <?php if (!empty($row['bildet_trener'])): ?>
                                 <img src="<?= htmlspecialchars($row['bildet_trener']) ?>" width="100"><br>
-                                <button type="submit" name="action" value="delete_image" onclick="return confirm('Slette bildet?')">Slett bilde</button><br>
+                                <button type="submit" name="action" value="delete_image" class="btn btn-danger btn-sm mt-1" onclick="return confirm('Slette bildet?')">Slett bilde</button>
+
                             <?php else: ?>
                                 Ingen bilde<br>
                             <?php endif; ?>
@@ -355,14 +376,41 @@ session_start();
                         </td>
                         <td>
                             <input type="hidden" name="trener_id" value="<?= $row['trener_id'] ?>">
-                            <button type="submit" name="action" value="update">Oppdater</button>
-                            <button type="submit" name="action" value="delete" onclick="return confirm('Er du sikker på at du vil slette denne treneren?')">Slett</button>
+                            <button type="submit" name="action" value="update" class="btn btn-warning w-100 py-2 rounded" style="font-size: 1rem;">Oppdater</button>
+
+<button type="submit" name="action" value="delete" class="btn btn-danger w-100 py-2 rounded" style="font-size: 1rem;" onclick="return confirm('Er du sikker på at du vil slette denne treneren?')">Slett</button>
+
                         </td>
                     </form>
                 </tr>
                 <?php endwhile; ?>
             </table>
+			
         </div>
+		    <!-- Paginering nederst -->
+<!-- Paginering nederst -->
+<nav aria-label="Sidepaginering" class="mt-4 w-100 d-flex justify-content-end">
+    <ul class="pagination">
+        <!-- Forrige knapp -->
+        <li class="page-item <?= $page <= 1 ? 'disabled' : '' ?>">
+            <a class="page-link" href="?page=<?= max(1, $page - 1) ?>" tabindex="-1">Forrige</a>
+        </li>
+
+        <!-- Sidetall -->
+        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+            <li class="page-item <?= $i === $page ? 'active' : '' ?>">
+                <a class="page-link" href="?page=<?= $i ?>"><?= $i ?></a>
+            </li>
+        <?php endfor; ?>
+
+        <!-- Neste knapp -->
+        <li class="page-item <?= $page >= $totalPages ? 'disabled' : '' ?>">
+            <a class="page-link" href="?page=<?= min($totalPages, $page + 1) ?>">Neste</a>
+        </li>
+    </ul>
+</nav>
+
+
 
         <br>
         <a href="add_trener.php"><button>Tilbake til Legg til Trener</button></a>
