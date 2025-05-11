@@ -2,13 +2,13 @@
 <html lang="no">
 
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <title>Legg til Trener</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<style>
+    <style>
     * {
         box-sizing: border-box;
         margin: 0;
@@ -70,7 +70,8 @@
         border: none;
         padding: 10px;
         border-radius: 5px;
-        z-index: 1101; /* Viktig for mobilvisning */
+        z-index: 1101;
+        /* Viktig for mobilvisning */
         cursor: pointer;
     }
 
@@ -169,6 +170,20 @@
         background: #17a589;
     }
 
+    /*ipad*/
+
+    @media (max-width: 1024px) {
+        form {
+            max-width: 80%;
+        }
+
+        .sidebar.active+.content form {
+            margin-left: 260px;
+            max-width: calc(100% - 280px);
+            /* ekstra luft */
+        }
+    }
+
     /* Mobiltilpasning */
     @media (max-width: 768px) {
         .sidebar {
@@ -196,7 +211,7 @@
 
         form {
             width: 100%;
-            max-width: 100%;
+            max-width: 80%;
             padding: 20px;
         }
     }
@@ -207,11 +222,8 @@
             margin-bottom: 10px;
         }
     }
-</style>
-
-
+    </style>
 </head>
-
 
 <body>
     <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">
@@ -223,7 +235,8 @@
             <!-- Medlemmer -->
             <div class="accordion-item bg-transparent border-0">
                 <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-white px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMedlemmer">
+                    <button class="accordion-button collapsed bg-transparent text-white px-0" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#collapseMedlemmer">
                         Medlemmer
                     </button>
                 </h2>
@@ -240,7 +253,8 @@
             <!-- Arrangementer -->
             <div class="accordion-item bg-transparent border-0">
                 <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-white px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseArrangementer">
+                    <button class="accordion-button collapsed bg-transparent text-white px-0" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#collapseArrangementer">
                         Arrangementer
                     </button>
                 </h2>
@@ -248,11 +262,15 @@
                     <div class="accordion-body px-3">
                         <a href="add_arrangement.php" class="d-block text-white mb-1">Legg til arrangement</a>
                         <a href="add_bootcamp_result.php" class="d-block text-white mb-1">Legg til Bootcamp-resultat</a>
-                        <a href="add_friidrett_result.php" class="d-block text-white mb-1">Legg til friidrettsresultat</a>
-                        <a href="add_member_arrangement.php" class="d-block text-white mb-1">Legg til medlem i arrangement</a>
+                        <a href="add_friidrett_result.php" class="d-block text-white mb-1">Legg til
+                            friidrettsresultat</a>
+                        <a href="add_member_arrangement.php" class="d-block text-white mb-1">Legg til medlem i
+                            arrangement</a>
                         <a href="manage_arrangement.php" class="d-block text-white mb-1">Administrer arrangement</a>
-                        <a href="manage_bootcamp_result.php" class="d-block text-white mb-1">Administrer Bootcamp-resultat</a>
-                        <a href="manage_friidrett_result.php" class="d-block text-white mb-1">Administrer friidrettsresultat</a>
+                        <a href="manage_bootcamp_result.php" class="d-block text-white mb-1">Administrer
+                            Bootcamp-resultat</a>
+                        <a href="manage_friidrett_result.php" class="d-block text-white mb-1">Administrer
+                            friidrettsresultat</a>
                         <a href="manage_member_arrangement.php" class="d-block text-white">Administrer deltakere</a>
                     </div>
                 </div>
@@ -260,7 +278,8 @@
             <!-- Grupper og Trenere -->
             <div class="accordion-item bg-transparent border-0">
                 <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-white px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGrupper">
+                    <button class="accordion-button collapsed bg-transparent text-white px-0" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#collapseGrupper">
                         Grupper og Trenere
                     </button>
                 </h2>
@@ -269,7 +288,8 @@
                         <a href="add_trener.php" class="d-block text-white mb-1">Legg til trener</a>
                         <a href="add_treningsgruppe.php" class="d-block text-white mb-1">Legg til treningsgruppe</a>
                         <a href="manage_trenere.php" class="d-block text-white mb-1">Administrer trenere</a>
-                        <a href="manage_treningsgrupper_oversikt.php" class="d-block text-white mb-1">Treningsgruppeoversikt</a>
+                        <a href="manage_treningsgrupper_oversikt.php"
+                            class="d-block text-white mb-1">Treningsgruppeoversikt</a>
                         <a href="manage_treningsgrupper.php" class="d-block text-white">Administrer treningsgrupper</a>
                     </div>
                 </div>
@@ -277,7 +297,8 @@
             <!-- Administrator -->
             <div class="accordion-item bg-transparent border-0">
                 <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-white px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdmin">
+                    <button class="accordion-button collapsed bg-transparent text-white px-0" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#collapseAdmin">
                         Administrator
                     </button>
                 </h2>
@@ -299,17 +320,22 @@
         <form action="process_trener.php" method="POST" enctype="multipart/form-data">
             <h2>Legg til ny trener</h2>
             <label for="navn">Navn:</label>
-            <input type="text" name="navn" pattern="^[A-Za-zÆØÅæøå\s\-]+$" title="Navn kan ikke inneholde tall eller spesialtegn" required>
+            <input type="text" name="navn" pattern="^[A-Za-zÆØÅæøå\s\-]+$"
+                title="Navn kan ikke inneholde tall eller spesialtegn" required />
             <label for="epost">E-post:</label>
-            <input type="email" name="epost" required>
+            <input type="email" name="epost" required />
             <label for="telefon">Telefon:</label>
-            <input type="tel" name="telefon" pattern="[49][0-9]{7}" title="8 sifre som starter med 4 eller 9" required>
+            <input type="tel" name="telefon" pattern="[49][0-9]{7}" title="8 sifre som starter med 4 eller 9"
+                required />
             <label for="spesialitet">Spesialitet:</label>
-            <input type="text" name="spesialitet" pattern="^[A-Za-zÆØÅæøå\s\-]+$" title="Spesialitet kan kun inneholde bokstaver, mellomrom og bindestrek.">
+            <input type="text" name="spesialitet" pattern="^[A-Za-zÆØÅæøå\s\-]+$"
+                title="Spesialitet kan kun inneholde bokstaver, mellomrom og bindestrek." />
             <label for="erfaring">Erfaring:</label>
             <textarea name="erfaring"></textarea>
             <label for="passord">Passord:</label>
-            <input type="password" name="passord" id="passord" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}" title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn." required>
+            <input type="password" name="passord" id="passord" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
+                title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn."
+                required />
             <div id="message">
                 <p id="letter" class="invalid">Minst én <b>liten bokstav</b></p>
                 <p id="capital" class="invalid">Minst én <b>stor bokstav</b></p>
@@ -318,60 +344,72 @@
                 <p id="length" class="invalid"><b>Minst 8 tegn</b></p>
             </div>
             <label for="bilde">Bilde:</label>
-            <input type="file" name="bilde" accept="image/*">
+            <input type="file" name="bilde" accept="image/*" />
             <div class="text-center mt-4 d-flex justify-content-center gap-3">
-                <button type="submit" name="action" value="add" class="btn btn-primary">Legg til Trener</button>
-                <button type="button" class="btn btn-primary" onclick="window.location.href='manage_trenere.php'">Administrer Trenere</button>
+                <button type="submit" name="action" value="add" class="btn btn-primary">
+                    Legg til Trener
+                </button>
+                <button type="button" class="btn btn-primary" onclick="window.location.href='manage_trenere.php'">
+                    Administrer Trenere
+                </button>
             </div>
         </form>
     </div>
 
     <script>
-        const sidebar = document.getElementById('sidebar');
-        const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById("sidebar");
+    const hamburger = document.getElementById("hamburgerBtn");
 
-        function toggleSidebar() {
-            sidebar.classList.toggle('active');
-            hamburger.classList.add('hidden');
+    function toggleSidebar() {
+        sidebar.classList.toggle("active");
+        hamburger.classList.add("hidden");
+    }
+
+    document.addEventListener("click", function(event) {
+        const isClickInsideSidebar = sidebar.contains(event.target);
+        const isClickOnHamburger = hamburger.contains(event.target);
+
+        if (
+            !isClickInsideSidebar &&
+            !isClickOnHamburger &&
+            sidebar.classList.contains("active")
+        ) {
+            sidebar.classList.remove("active");
+            hamburger.classList.remove("hidden");
         }
+    });
 
-        document.addEventListener('click', function(event) {
-            const isClickInsideSidebar = sidebar.contains(event.target);
-            const isClickOnHamburger = hamburger.contains(event.target);
+    const password = document.getElementById("passord");
+    const message = document.getElementById("message");
+    const letter = document.getElementById("letter");
+    const capital = document.getElementById("capital");
+    const number = document.getElementById("number");
+    const special = document.getElementById("special");
+    const length = document.getElementById("length");
 
-            if (!isClickInsideSidebar && !isClickOnHamburger && sidebar.classList.contains('active')) {
-                sidebar.classList.remove('active');
-                hamburger.classList.remove('hidden');
-            }
-        });
+    password.onfocus = () => {
+        message.style.display = "block";
+    };
 
-        const password = document.getElementById("passord");
-        const message = document.getElementById("message");
-        const letter = document.getElementById("letter");
-        const capital = document.getElementById("capital");
-        const number = document.getElementById("number");
-        const special = document.getElementById("special");
-        const length = document.getElementById("length");
+    password.onblur = () => {
+        message.style.display = "none";
+    };
 
-        password.onfocus = () => {
-            message.style.display = "block";
-        }
-
-        password.onblur = () => {
-            message.style.display = "none";
-        }
-
-        password.onkeyup = () => {
-            const lowerCase = /[a-z]/;
-            letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
-            const upperCase = /[A-Z]/;
-            capital.className = upperCase.test(password.value) ? "valid" : "invalid";
-            const numbers = /[0-9]/;
-            number.className = numbers.test(password.value) ? "valid" : "invalid";
-            const specialChar = /[\W_]/;
-            special.className = specialChar.test(password.value) ? "valid" : "invalid";
-            length.className = password.value.length >= 8 ? "valid" : "invalid";
-        }
+    password.onkeyup = () => {
+        const lowerCase = /[a-z]/;
+        letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
+        const upperCase = /[A-Z]/;
+        capital.className = upperCase.test(password.value) ?
+            "valid" :
+            "invalid";
+        const numbers = /[0-9]/;
+        number.className = numbers.test(password.value) ? "valid" : "invalid";
+        const specialChar = /[\W_]/;
+        special.className = specialChar.test(password.value) ?
+            "valid" :
+            "invalid";
+        length.className = password.value.length >= 8 ? "valid" : "invalid";
+    };
     </script>
 </body>
 
