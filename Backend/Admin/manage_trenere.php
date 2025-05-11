@@ -196,6 +196,7 @@ $stmt->execute();
     }
 
     button {
+        margin-top: 20px;
         padding: 12px 20px;
         border: none;
         background-color: #1abc9c;
@@ -203,11 +204,24 @@ $stmt->execute();
         font-size: 16px;
         border-radius: 6px;
         cursor: pointer;
-        transition: background-color 0.2s ease;
     }
 
     button:hover {
-        background-color: #17a589;
+        background: #17a589;
+    }
+
+    /*ipad*/
+
+    @media (max-width: 1024px) {
+        form {
+            max-width: 80%;
+        }
+
+        .sidebar.active+.content form {
+            margin-left: 260px;
+            max-width: calc(100% - 280px);
+            /* ekstra luft */
+        }
     }
 
     @media (max-width: 768px) {
@@ -443,21 +457,25 @@ $stmt->execute();
     </div>
 
     <script>
-    const sidebar = document.getElementById('sidebar');
-    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById("sidebar");
+    const hamburger = document.getElementById("hamburgerBtn");
 
     function toggleSidebar() {
-        sidebar.classList.toggle('active');
-        document.body.classList.toggle('sidebar-open');
+        sidebar.classList.toggle("active");
+        hamburger.classList.add("hidden");
     }
 
-    document.addEventListener('click', function(event) {
+    document.addEventListener("click", function(event) {
         const isClickInsideSidebar = sidebar.contains(event.target);
         const isClickOnHamburger = hamburger.contains(event.target);
 
-        if (!isClickInsideSidebar && !isClickOnHamburger && sidebar.classList.contains('active')) {
-            sidebar.classList.remove('active');
-            document.body.classList.remove('sidebar-open');
+        if (
+            !isClickInsideSidebar &&
+            !isClickOnHamburger &&
+            sidebar.classList.contains("active")
+        ) {
+            sidebar.classList.remove("active");
+            hamburger.classList.remove("hidden");
         }
     });
     </script>
