@@ -103,9 +103,11 @@ try {
     .content {
         transition: margin-left 0.3s ease;
         padding: 30px;
+        padding-top: 60px;
+        /* 👈 Dette er nytt */
         margin-left: 0;
-        /* Default når sidebar er skjult */
     }
+
 
     .sidebar.active~.content {
         margin-left: 270px;
