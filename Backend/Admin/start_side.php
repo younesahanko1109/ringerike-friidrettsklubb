@@ -84,17 +84,19 @@ try {
 
     .hamburger {
         position: fixed;
-        top: 10px;
-        left: 10px;
+        top: 20px;
+        /* endret fra 10px */
+        left: 20px;
+        /* endret fra 10px */
         background-color: #2c3e50;
         color: white;
         border: none;
         padding: 10px;
         border-radius: 5px;
         z-index: 1101;
-        /* Viktig for mobilvisning */
         cursor: pointer;
     }
+
 
     .hamburger.hidden {
         display: none;
@@ -118,7 +120,10 @@ try {
         justify-content: space-between;
         align-items: center;
         margin-bottom: 30px;
+        padding-top: 20px;
+        /* lagt til */
     }
+
 
     .dashboard-header h2 {
         font-weight: bold;
@@ -205,6 +210,10 @@ try {
 
         .sidebar.active {
             left: 0;
+        }
+
+        .dashboard-header {
+            padding-top: 40px;
         }
 
         .hamburger {
