@@ -172,32 +172,33 @@
 
 
 
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 100%;
-                left: -100%;
-                padding-top: 80px;
-            }
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        left: -100%;
+        padding-top: 80px;
+    }
 
-            .sidebar.active {
-                left: 0;
-            }
+    .sidebar.active {
+        left: 0;
+    }
 
-            .hamburger.hidden {
-                display: block;
-            }
+    .hamburger.hidden {
+        display: block;
+    }
 
-            .content {
-                padding: 10px;
-                margin-left: 0 !important;
-            }
+    .content {
+        padding: 10px;
+        margin-left: 0 !important;
+    }
 
-            form {
-                width: 100%;
-                max-width: 80%;
-                padding: 20px;
-            }
-			
+    form {
+        width: 100%;
+        max-width: 80%;
+        padding: 20px;
+    }
+}
+
 
 
         }
