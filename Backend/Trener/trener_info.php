@@ -37,60 +37,228 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
 
 <!DOCTYPE html>
 <html lang="no">
+
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Trenerinfo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        height: 100vh;
+        width: 260px;
+        background-color: #2c3e50;
+        color: white;
+        padding: 20px;
+        transition: left 0.3s ease;
+        z-index: 1000;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .sidebar h4 {
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    .sidebar a,
+    .accordion-button {
+        display: block;
+        color: white;
+        text-decoration: none;
+        padding: 10px 0;
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover,
+    .accordion-button:hover {
+        color: #1abc9c;
+        text-decoration: underline;
+    }
+
+    .hamburger {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background-color: #2c3e50;
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 5px;
+        z-index: 1101;
+        cursor: pointer;
+    }
+
+    .hamburger.hidden {
+        display: none;
+    }
+
+    .content {
+        transition: margin-left 0.3s ease;
+        padding: 30px;
+        padding-top: 60px;
+        margin-left: 0;
+    }
+
+    .sidebar.active~.content {
+        margin-left: 270px;
+    }
+
+    .section {
+        background-color: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    h2,
+    h3 {
+        text-align: center;
+        font-weight: bold;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        background-color: #e9ecef;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+    }
+
+    .logout-button {
+        display: inline-block;
+        background-color: #c0392b;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 5px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .logout-button:hover {
+        background-color: #e74c3c;
+        color: white;
+    }
+    </style>
 </head>
+
 <body>
-    <h2>Velkommen, <?php echo htmlspecialchars($trener['navn']); ?>!</h2>
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
 
-    <h3>Dine Treningsgrupper</h3>
-    <?php if (count($grupper) > 0): ?>
-        <ul>
-            <?php foreach ($grupper as $gruppe): ?>
+    <div class="sidebar" id="sidebar">
+        <h4>Trenermeny</h4>
+        <a href="add_trener_gruppe.php">Legg til deg selv i gruppe</a>
+        <a href="manage_treningsgrupper.php">Administrer grupper</a>
+        <a href="add_arrangement.php">Opprett arrangement</a>
+        <a href="manage_arrangement.php">Administrer arrangement</a>
+        <a href="add_bootcamp_result.php">Legg til bootcampresultat</a>
+        <a href="manage_bootcamp_result.php">Administrer bootcamp</a>
+        <a href="add_friidrett_result.php">Legg til friidrett</a>
+        <a href="manage_friidrett_result.php">Administrer friidrett</a>
+        <a href="../logout.php" class="btn btn-danger w-100 mt-4">
+            <i class="fas fa-sign-out-alt me-2"></i>Logg ut
+        </a>
+    </div>
+
+    <div class="content">
+
+        <h2>
+            Velkommen,
+            <?php echo htmlspecialchars($trener['navn']); ?>!
+        </h2>
+
+
+        <div class="section">
+            <h3>Dine Treningsgrupper</h3>
+            <?php if (count($grupper) >
+        0): ?>
+            <ul>
+                <?php foreach ($grupper as $gruppe): ?>
                 <li>
-                    <strong>Kull:</strong> <?php echo $gruppe['kull']; ?> |
-                    <strong>Tid:</strong> <?php echo $gruppe['treningsdager']; ?> |
-                    <strong>Beskrivelse:</strong> <?php echo $gruppe['beskrivelse']; ?>
+                    <strong>Kull:</strong>
+                    <?php echo $gruppe['kull']; ?>
+                    | <strong>Tid:</strong>
+                    <?php echo $gruppe['treningsdager']; ?>
+                    | <strong>Beskrivelse:</strong>
+                    <?php echo $gruppe['beskrivelse']; ?>
                 </li>
-            <?php endforeach; ?>
-        </ul>
-    <?php else: ?>
-        <p>Du er ikke registrert i noen treningsgrupper.</p>
-    <?php endif; ?>
+                <?php endforeach; ?>
+            </ul>
+            <?php else: ?>
+            <p>Du er ikke registrert i noen treningsgrupper.</p>
+            <?php endif; ?>
+        </div>
 
-    <h3>Dine Arrangementer</h3>
-    <?php if (count($arrangementer) > 0): ?>
-        <ul>
-            <?php foreach ($arrangementer as $arr): ?>
+        <div class="section">
+            <h3>Dine Arrangementer</h3>
+            <?php if (count($arrangementer) >
+        0): ?>
+            <ul>
+                <?php foreach ($arrangementer as $arr): ?>
                 <li>
-                    <strong>Navn:</strong> <?php echo htmlspecialchars($arr['navn']); ?> |
-                    <strong>Dato:</strong> <?php echo htmlspecialchars($arr['dato']); ?> |
-                    <strong>Tid:</strong> <?php echo htmlspecialchars($arr['tid']); ?> |
-                    <strong>Sted:</strong> <?php echo htmlspecialchars($arr['sted']); ?> |
-                    <strong>Type:</strong> <?php echo htmlspecialchars($arr['type']); ?> |
-                    <strong>Beskrivelse:</strong> <?php echo htmlspecialchars($arr['beskrivelse']); ?>
+                    <strong>Navn:</strong>
+                    <?php echo htmlspecialchars($arr['navn']); ?>
+                    | <strong>Dato:</strong>
+                    <?php echo htmlspecialchars($arr['dato']); ?>
+                    | <strong>Tid:</strong>
+                    <?php echo htmlspecialchars($arr['tid']); ?>
+                    | <strong>Sted:</strong>
+                    <?php echo htmlspecialchars($arr['sted']); ?>
+                    | <strong>Type:</strong>
+                    <?php echo htmlspecialchars($arr['type']); ?>
+                    | <strong>Beskrivelse:</strong>
+                    <?php echo htmlspecialchars($arr['beskrivelse']); ?>
                 </li>
-            <?php endforeach; ?>
-        </ul>
-    <?php else: ?>
-        <p>Du har ingen registrerte arrangementer.</p>
-    <?php endif; ?>
+                <?php endforeach; ?>
+            </ul>
+            <?php else: ?>
+            <p>Du har ingen registrerte arrangementer.</p>
+            <?php endif; ?>
+        </div>
+    </div>
 
-    <h3>Handlinger</h3>
+    <script>
+    const sidebar = document.getElementById("sidebar");
+    const hamburger = document.getElementById("hamburgerBtn");
 
-<ul>
-    <li><a href="add_trener_gruppe.php">Legg til deg selv i en gruppe</a></li>
-    <li><a href="manage_treningsgrupper.php">Administrer dine treningsgrupper</a></li>
-    <li><a href="add_arrangement.php">Opprett nytt arrangement</a></li>
-    <li><a href="manage_arrangement.php">Administrer dine arrangementer</a></li>
-    <li><a href="add_bootcamp_result.php">Legg til bootcampresultat</a></li>
-    <li><a href="manage_bootcamp_result.php">Administrer bootcampresultater</a></li>
-    <li><a href="add_friidrett_result.php">Legg til friidrettsresultat</a></li>
-    <li><a href="manage_friidrett_result.php">Administrer friidrettsresultater</a></li>
-</ul>
+    function toggleSidebar() {
+        sidebar.classList.toggle("active");
+        hamburger.classList.add("hidden");
+    }
 
+    document.addEventListener("click", function(event) {
+        const isClickInsideSidebar = sidebar.contains(event.target);
+        const isClickOnHamburger = hamburger.contains(event.target);
 
-    <p><a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a></p>
+        if (
+            !isClickInsideSidebar &&
+            !isClickOnHamburger &&
+            sidebar.classList.contains("active")
+        ) {
+            sidebar.classList.remove("active");
+            hamburger.classList.remove("hidden");
+        }
+    });
+    </script>
 </body>
+
 </html>
