@@ -180,12 +180,12 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
     </div>
 
     <div class="content">
-        <div class="section">
-            <h2>
-                Velkommen,
-                <?php echo htmlspecialchars($trener['navn']); ?>!
-            </h2>
-        </div>
+
+        <h2>
+            Velkommen,
+            <?php echo htmlspecialchars($trener['navn']); ?>!
+        </h2>
+
 
         <div class="section">
             <h3>Dine Treningsgrupper</h3>
