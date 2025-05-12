@@ -74,17 +74,18 @@
             display: none;
         }
 
-        .content {
-            transition: margin-left 0.3s ease;
-            padding: 30px;
-            margin-left: 0;
-			padding-top: 35px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            flex-direction: column;
-        }
+.content {
+    transition: margin-left 0.3s ease;
+    padding: 30px;
+    margin-left: 0;
+    padding-top: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;     /* ← sentrer vertikalt */
+    min-height: 100vh;       /* ← fyll høyde */
+    flex-direction: column;
+}
+
 		
 		
 
@@ -169,37 +170,41 @@
     }
 
 
- @media (max-width: 768px) {
-        .sidebar {
-            width: 100%;
-            left: -100%;
-            padding-top: 80px;
-        }
-
-        .sidebar.active {
-            left: 0;
-        }
-
-        .hamburger.hidden {
-            display: block;
-        }
-
-        .content {
-            padding: 10px;
-            margin-left: 0 !important;
-        }
-
-        form {
-            width: 100%;
-            max-width: 80%;
-            padding: 20px;
-        }
-
-        /* 👇 Legg til her */
-        .content h2 {
-            margin-top: 60px;
-        }
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        left: -100%;
+        padding-top: 80px;
     }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .hamburger.hidden {
+        display: block;
+    }
+
+    .content {
+        padding: 10px;
+        margin-left: 0 !important;
+        display: block;         /* fjern flex for mobil */
+        min-height: auto;       /* ikke tving 100vh */
+    }
+
+    form {
+        width: 100%;
+        max-width: 90%;
+        padding: 20px;
+        margin: 0 auto;         /* sentrer form på mobil */
+    }
+
+    .content h2 {
+        margin-top: 60px;
+        text-align: center;
+    }
+}
+
 </style>
 </head>
 
