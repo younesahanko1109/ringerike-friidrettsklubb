@@ -10,7 +10,7 @@
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-	    <style>
+    <style>
         * {
             box-sizing: border-box;
             margin: 0;
@@ -172,34 +172,31 @@
 
 
 
-@media (max-width: 768px) {
-    .sidebar {
-        width: 100%;
-        left: -100%;
-        padding-top: 80px;
-    }
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                left: -100%;
+                padding-top: 80px;
+            }
 
-    .sidebar.active {
-        left: 0;
-    }
+            .sidebar.active {
+                left: 0;
+            }
 
-    .hamburger.hidden {
-        display: block;
-    }
+            .hamburger.hidden {
+                display: block;
+            }
 
-    .content {
-        padding: 10px;
-        margin-left: 0 !important;
-    }
+            .content {
+                padding: 10px;
+                margin-left: 0 !important;
+            }
 
-    form {
-        width: 100%;
-        max-width: 80%;
-        padding: 20px;
-    }
-}
-
-
+            form {
+                width: 100%;
+                max-width: 80%;
+                padding: 20px;
+            }
 
         }
     </style>
