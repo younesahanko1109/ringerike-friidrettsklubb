@@ -115,8 +115,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 $headers = [
                     "Content-Type: application/json",
-                    "apikey: $supabaseServiceKey",
-                    "Authorization: Bearer $supabaseServiceKey"
+                    "apikey: $supabaseKey",
+                    "Authorization: Bearer $supabaseKey"
                 ];
 
                 $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
