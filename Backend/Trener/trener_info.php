@@ -117,6 +117,7 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .section {
+        margin-top: 50px;
         background-color: white;
         border-radius: 10px;
         padding: 20px;
