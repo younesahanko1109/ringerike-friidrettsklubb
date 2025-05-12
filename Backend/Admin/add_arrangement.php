@@ -197,7 +197,12 @@
                 padding: 20px;
             }
 
+            .sidebar h4 {
+                margin-top: 20px;
+            }
         }
+    </style>
+
     </style>
 
 </head>
