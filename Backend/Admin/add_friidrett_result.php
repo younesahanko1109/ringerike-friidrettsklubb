@@ -21,19 +21,25 @@ body {
     background-color: #f4f6f9;
 }
 
-/* Sidebar */
-.sidebar {
-    position: fixed;
-    left: -260px;
-    top: 0;
-    height: 100vh;
-    width: 260px;
-    background-color: #2c3e50;
-    color: white;
-    padding: 20px;
-    transition: left 0.3s ease;
-    z-index: 1000;
-}
+        .sidebar {
+            position: fixed;
+            left: -260px;
+            top: 0;
+            height: 100vh;
+            width: 260px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            transition: left 0.3s ease;
+            z-index: 1000;
+           overflow-y: auto;
+        }
+		
+		    .accordion-button:focus {
+        box-shadow: none;
+        outline: none;
+        /* Fjern blå kant når trykket */
+    }
 
 .sidebar.active {
     left: 0;

@@ -10,219 +10,191 @@
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <style>
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
-
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f9;
-    }
-
-    .sidebar {
-        position: fixed;
-        left: -260px;
-        top: 0;
-        height: 100vh;
-        width: 260px;
-        background-color: #2c3e50;
-        color: white;
-        padding: 20px;
-        transition: left 0.3s ease;
-        z-index: 1000;
-    }
-
-    .sidebar.active {
-        left: 0;
-    }
-
-    .sidebar h4 {
-        margin-bottom: 20px;
-        font-weight: bold;
-    }
-
-    .sidebar a,
-    .accordion-button {
-        display: block;
-        color: white;
-        text-decoration: none;
-        padding: 10px 0;
-        transition: 0.3s;
-    }
-
-    .sidebar a:hover,
-    .accordion-button:hover {
-        color: #1abc9c;
-        text-decoration: underline;
-    }
-
-    .accordion-button:focus {
-        box-shadow: none !important;
-    }
-
-    .hamburger {
-        position: fixed;
-        top: 10px;
-        left: 10px;
-        background-color: #2c3e50;
-        color: white;
-        border: none;
-        padding: 10px;
-        border-radius: 5px;
-        z-index: 1101;
-        /* Viktig for mobilvisning */
-        cursor: pointer;
-    }
-
-    .hamburger.hidden {
-        display: none;
-    }
-
-    .content {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        padding: 40px 20px;
-        transition: margin-left 0.3s;
-    }
-
-    form {
-        width: 100%;
-        max-width: 700px;
-        background: white;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    }
-
-    h2 {
-        margin-bottom: 20px;
-    }
-
-    #message {
-        display: none;
-        background: #f1f1f1;
-        color: #000;
-        padding: 15px;
-        margin-top: 10px;
-        border-radius: 5px;
-    }
-
-    #message p {
-        margin: 0;
-        font-size: 0.9em;
-    }
-
-    .valid {
-        color: green;
-    }
-
-    .valid:before {
-        content: "\2714 ";
-    }
-
-    .invalid {
-        color: red;
-    }
-
-    .invalid:before {
-        content: "feil ";
-    }
-
-    form label {
-        font-weight: bold;
-        margin-top: 12px;
-        display: block;
-        text-align: left;
-    }
-
-    form input,
-    form select,
-    form textarea {
-        width: 100%;
-        padding: 12px;
-        margin-top: 6px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        font-size: 15px;
-    }
-
-    form textarea {
-        height: 140px;
-        resize: vertical;
-        font-family: Arial, sans-serif;
-    }
-
-    button {
-        margin-top: 20px;
-        padding: 12px 20px;
-        border: none;
-        background-color: #1abc9c;
-        color: white;
-        font-size: 16px;
-        border-radius: 6px;
-        cursor: pointer;
-    }
-
-    button:hover {
-        background: #17a589;
-    }
-
-    /*ipad*/
-
-    @media (max-width: 1024px) {
-        form {
-            max-width: 100%;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
-        .sidebar.active+.content form {
-            margin-left: 260px;
-            max-width: calc(100% - 280px);
-            /* ekstra luft */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
         }
-    }
 
-    /* Mobiltilpasning */
-    @media (max-width: 768px) {
         .sidebar {
-            width: 100%;
-            left: -100%;
-            padding-top: 80px;
+            position: fixed;
+            left: -260px;
+            top: 0;
+            height: 100vh;
+            width: 260px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            transition: left 0.3s ease;
+            z-index: 1000;
+			        overflow-y: auto;
         }
 
         .sidebar.active {
             left: 0;
         }
 
+        .sidebar h4 {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: #1abc9c;
+            text-decoration: underline;
+        }
+
         .hamburger {
+            position: fixed;
+            top: 10px;
             left: 10px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 1101;
+            cursor: pointer;
         }
 
         .hamburger.hidden {
-            display: block;
+            display: none;
         }
 
         .content {
-            padding: 10px;
-            margin-left: 0 !important;
+            transition: margin-left 0.3s ease;
+            padding: 30px;
+            margin-left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+		
+		
+
+        .sidebar.active ~ .content {
+            margin-left: 270px;
         }
 
         form {
             width: 100%;
-            max-width: 80%;
-            padding: 20px;
+            max-width: 700px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
+
+        form label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+            text-align: left;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            border: none;
+            background-color: #1abc9c;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #17a589;
+        }
+
+        #message {
+            display: none;
+            background: #f1f1f1;
+            color: #000;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        #message p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        .valid {
+            color: green;
+        }
+
+        .valid:before {
+            content: "✔ ";
+        }
+
+        .invalid {
+            color: red;
+        }
+
+        .invalid:before {
+            content: "✖ ";
+        }
+		    .accordion-button:focus {
+        box-shadow: none;
+        outline: none;
+        /* Fjern blå kant når trykket */
     }
 
-    @media (max-width: 576px) {
-        .content .btn {
-            width: 100%;
-            margin-bottom: 10px;
+
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                left: -100%;
+                padding-top: 80px;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .hamburger.hidden {
+                display: block;
+            }
+
+            .content {
+                padding: 10px;
+                margin-left: 0 !important;
+            }
+
+            form {
+                width: 100%;
+                max-width: 80%;
+                padding: 20px;
+            }
         }
-    }
     </style>
 </head>
 
@@ -318,8 +290,8 @@
         </a>
     </div>
     <div class="content">
+	            <h2>Legg til ny trener</h2>
         <form action="process_trener.php" method="POST" enctype="multipart/form-data">
-            <h2>Legg til ny trener</h2>
             <label for="navn">Navn:</label>
             <input type="text" name="navn" pattern="^[A-Za-zÆØÅæøå\s\-]+$"
                 title="Navn kan ikke inneholde tall eller spesialtegn" required />

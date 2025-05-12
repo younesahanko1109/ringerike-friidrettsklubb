@@ -33,7 +33,14 @@
             padding: 20px;
             transition: left 0.3s ease;
             z-index: 1000;
+           overflow-y: auto;
         }
+		
+		    .accordion-button:focus {
+        box-shadow: none;
+        outline: none;
+        /* Fjern blå kant når trykket */
+    }
 
         .sidebar.active {
             left: 0;
