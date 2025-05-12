@@ -1,40 +1,3 @@
-<?php
-session_start();
-require '../supabase_connect.php';
-
-// Sjekk om trener er innlogget
-if (!isset($_SESSION['trener_id'])) {
-    header("Location: ../bruker_login.php");
-    exit();
-}
-
-$trener_id = $_SESSION['trener_id'];
-
-// Hent trenerens navn
-$sql_trener = "SELECT navn FROM Trenere WHERE trener_id = :trener_id";
-$stmt_trener = $pdo->prepare($sql_trener);
-$stmt_trener->execute([':trener_id' => $trener_id]);
-$trener = $stmt_trener->fetch(PDO::FETCH_ASSOC);
-
-// Hent trenerens treningsgrupper
-$sql_grupper = "SELECT g.kull, g.treningsdager, g.beskrivelse
-                FROM Trener_Gruppe tg
-                JOIN Treningsgrupper g ON tg.gruppe_id = g.gruppe_id
-                WHERE tg.trener_id = :trener_id";
-$stmt_grupper = $pdo->prepare($sql_grupper);
-$stmt_grupper->execute([':trener_id' => $trener_id]);
-$grupper = $stmt_grupper->fetchAll(PDO::FETCH_ASSOC);
-
-// Hent trenerens arrangementer
-$sql_arrangement = "SELECT navn, dato, tid, sted, type, beskrivelse
-                    FROM arrangement
-                    WHERE trener_id = :trener_id
-                    ORDER BY dato ASC";
-$stmt_arrangement = $pdo->prepare($sql_arrangement);
-$stmt_arrangement->execute([':trener_id' => $trener_id]);
-$arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
-?>
-
 <!DOCTYPE html>
 <html lang="no">
 
@@ -74,8 +37,7 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
         font-weight: bold;
     }
 
-    .sidebar a,
-    .accordion-button {
+    .sidebar a {
         display: block;
         color: white;
         text-decoration: none;
@@ -83,8 +45,7 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
         transition: 0.3s;
     }
 
-    .sidebar a:hover,
-    .accordion-button:hover {
+    .sidebar a:hover {
         color: #1abc9c;
         text-decoration: underline;
     }
@@ -118,8 +79,8 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .section {
-        margin-top: 50px;
-        background-color: white;
+        margin-top: 20px;
+
         border-radius: 10px;
         padding: 20px;
         margin-bottom: 20px;
@@ -159,7 +120,26 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
         color: white;
     }
 
-    /*ipad*/
+    .card-tile {
+        background-color: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        transition: 0.3s;
+        height: 100%;
+    }
+
+    .card-tile:hover {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transform: translateY(-3px);
+    }
+
+    .card-tile i {
+        font-size: 30px;
+        color: #1abc9c;
+        margin-bottom: 10px;
+    }
 
     @media (max-width: 1024px) {
         form {
@@ -239,85 +219,138 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
     </div>
 
     <div class="content">
-
         <h2>
             Velkommen,
             <?php echo htmlspecialchars($trener['navn']); ?>!
         </h2>
 
-
         <div class="section">
-            <h3>Dine Treningsgrupper</h3>
-            <?php if (count($grupper) >
-        0): ?>
-            <ul>
-                <?php foreach ($grupper as $gruppe): ?>
-                <li>
-                    <strong>Kull:</strong>
-                    <?php echo $gruppe['kull']; ?>
-                    | <strong>Tid:</strong>
-                    <?php echo $gruppe['treningsdager']; ?>
-                    | <strong>Beskrivelse:</strong>
-                    <?php echo $gruppe['beskrivelse']; ?>
-                </li>
-                <?php endforeach; ?>
-            </ul>
+            <h3 class="mb-4">Hurtigtilgang</h3>
+            <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+                <div class="col">
+                    <a href="add_trener_gruppe.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-users"></i>
+                            <h5>Legg til deg selv i gruppe</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="add_arrangement.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-calendar-plus"></i>
+                            <h5>Opprett nytt arrangement</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="add_bootcamp_result.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-dumbbell"></i>
+                            <h5>Legg til bootcampresultat</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="add_friidrett_result.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-running"></i>
+                            <h5>Legg til friidrettsresultat</h5>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <!-- Dine Treningsgrupper -->
+        <div class="section">
+            <h3 class="mb-4">Dine Treningsgrupper</h3>
+            <?php if (count($grupper) > 0): ?>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-success text-center">
+                        <tr>
+                            <th>Kull</th>
+                            <th>Tid</th>
+                            <th>Beskrivelse</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($grupper as $gruppe): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($gruppe['kull']) ?></td>
+                            <td><?= htmlspecialchars($gruppe['treningsdager']) ?></td>
+                            <td><?= htmlspecialchars($gruppe['beskrivelse']) ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
             <?php else: ?>
             <p>Du er ikke registrert i noen treningsgrupper.</p>
             <?php endif; ?>
         </div>
 
+        <!-- Dine Arrangementer -->
         <div class="section">
-            <h3>Dine Arrangementer</h3>
-            <?php if (count($arrangementer) >
-        0): ?>
-            <ul>
-                <?php foreach ($arrangementer as $arr): ?>
-                <li>
-                    <strong>Navn:</strong>
-                    <?php echo htmlspecialchars($arr['navn']); ?>
-                    | <strong>Dato:</strong>
-                    <?php echo htmlspecialchars($arr['dato']); ?>
-                    | <strong>Tid:</strong>
-                    <?php echo htmlspecialchars($arr['tid']); ?>
-                    | <strong>Sted:</strong>
-                    <?php echo htmlspecialchars($arr['sted']); ?>
-                    | <strong>Type:</strong>
-                    <?php echo htmlspecialchars($arr['type']); ?>
-                    | <strong>Beskrivelse:</strong>
-                    <?php echo htmlspecialchars($arr['beskrivelse']); ?>
-                </li>
-                <?php endforeach; ?>
-            </ul>
+            <h3 class="mb-4">Dine Arrangementer</h3>
+            <?php if (count($arrangementer) > 0): ?>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-success text-center">
+                        <tr>
+                            <th>Navn</th>
+                            <th>Dato</th>
+                            <th>Tid</th>
+                            <th>Sted</th>
+                            <th>Type</th>
+                            <th>Beskrivelse</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($arrangementer as $arr): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($arr['navn']) ?></td>
+                            <td><?= htmlspecialchars($arr['dato']) ?></td>
+                            <td><?= htmlspecialchars($arr['tid']) ?></td>
+                            <td><?= htmlspecialchars($arr['sted']) ?></td>
+                            <td><?= htmlspecialchars($arr['type']) ?></td>
+                            <td><?= htmlspecialchars($arr['beskrivelse']) ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
             <?php else: ?>
             <p>Du har ingen registrerte arrangementer.</p>
             <?php endif; ?>
         </div>
-    </div>
 
-    <script>
-    const sidebar = document.getElementById("sidebar");
-    const hamburger = document.getElementById("hamburgerBtn");
 
-    function toggleSidebar() {
-        sidebar.classList.toggle("active");
-        hamburger.classList.add("hidden");
-    }
+        <script>
+        const sidebar = document.getElementById("sidebar");
+        const hamburger = document.getElementById("hamburgerBtn");
 
-    document.addEventListener("click", function(event) {
-        const isClickInsideSidebar = sidebar.contains(event.target);
-        const isClickOnHamburger = hamburger.contains(event.target);
-
-        if (
-            !isClickInsideSidebar &&
-            !isClickOnHamburger &&
-            sidebar.classList.contains("active")
-        ) {
-            sidebar.classList.remove("active");
-            hamburger.classList.remove("hidden");
+        function toggleSidebar() {
+            sidebar.classList.toggle("active");
+            hamburger.classList.add("hidden");
         }
-    });
-    </script>
+
+        document.addEventListener("click", function(event) {
+            const isClickInsideSidebar = sidebar.contains(event.target);
+            const isClickOnHamburger = hamburger.contains(event.target);
+
+            if (
+                !isClickInsideSidebar &&
+                !isClickOnHamburger &&
+                sidebar.classList.contains("active")
+            ) {
+                sidebar.classList.remove("active");
+                hamburger.classList.remove("hidden");
+            }
+        });
+        </script>
 </body>
 
 </html>
