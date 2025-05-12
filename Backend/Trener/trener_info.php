@@ -117,6 +117,7 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .section {
+        margin-top: 50px;
         background-color: white;
         border-radius: 10px;
         padding: 20px;
@@ -155,6 +156,63 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
     .logout-button:hover {
         background-color: #e74c3c;
         color: white;
+    }
+
+    /*ipad*/
+
+    @media (max-width: 1024px) {
+        form {
+            max-width: 80%;
+        }
+
+        .sidebar.active+.content form {
+            margin-left: 260px;
+            max-width: calc(100% - 280px);
+            /* ekstra luft */
+        }
+    }
+
+    /* Mobiltilpasning */
+    @media (max-width: 768px) {
+        .sidebar {
+            width: 100%;
+            left: -100%;
+            padding-top: 80px;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .dashboard-header {
+            padding-top: 40px;
+        }
+
+        .hamburger {
+            left: 10px;
+        }
+
+        .hamburger.hidden {
+            display: block;
+        }
+
+        .content {
+            padding: 10px;
+            margin-left: 0 !important;
+        }
+
+        form {
+            width: 100%;
+            max-width: 80%;
+            padding: 20px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .content .btn {
+            width: 100%;
+            margin-bottom: 10px;
+        }
     }
     </style>
 </head>
