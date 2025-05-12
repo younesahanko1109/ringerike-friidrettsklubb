@@ -8,16 +8,26 @@ if (!isset($_SESSION['admin_id'])) {
 require_once __DIR__ . '/../supabase_connect.php';
 
 $foresporselMottatt = false;
+$avsluttetMedlem = false;
 
 try {
+    // Ventende
     $stmt = $pdo->query("SELECT COUNT(*) FROM medlemmer WHERE status = 'ventende'");
     $antall = $stmt->fetchColumn();
     if ($antall > 0) {
         $foresporselMottatt = true;
     }
+
+    // Avsluttet
+    $stmt = $pdo->query("SELECT COUNT(*) FROM medlemmer WHERE status = 'uaktiv'");
+    $avsluttetAntall = $stmt->fetchColumn();
+    if ($avsluttetAntall > 0) {
+        $avsluttetMedlem = true;
+    }
 } catch (PDOException $e) {
     echo "<div class='alert alert-danger'>Feil ved henting av medlemsdata: " . htmlspecialchars($e->getMessage()) . "</div>";
 }
+
 ?>
 
 
@@ -82,20 +92,21 @@ try {
         box-shadow: none !important;
     }
 
-    .hamburger {
-        position: fixed;
-        top: 20px;
-        /* endret fra 10px */
-        left: 20px;
-        /* endret fra 10px */
-        background-color: #2c3e50;
-        color: white;
-        border: none;
-        padding: 10px;
-        border-radius: 5px;
-        z-index: 1101;
-        cursor: pointer;
-    }
+.hamburger {
+    position: absolute; /* Endret fra fixed */
+    top: 20px;
+    left: 20px;
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1101;
+    cursor: pointer;
+}
+
+
+
 
 
     .hamburger.hidden {
@@ -106,7 +117,7 @@ try {
         transition: margin-left 0.3s ease;
         padding: 30px;
         padding-top: 60px;
-        /* 👈 Dette er nytt */
+       
         margin-left: 0;
     }
 
@@ -115,14 +126,15 @@ try {
         margin-left: 270px;
     }
 
-    .dashboard-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 30px;
-        padding-top: 20px;
-        /* lagt til */
-    }
+.dashboard-header {
+    display: flex;
+    justify-content: center; /* Midtstill overskriften */
+    align-items: center;
+    margin-bottom: 20px;
+    padding-top: 20px;
+}
+
+
 
 
     .dashboard-header h2 {
@@ -349,16 +361,23 @@ try {
         <div class="dashboard-header">
             <h2>Velkommen til Admin-panelet</h2>
         </div>
-        <?php if ($foresporselMottatt): ?>
-        <div class="alert alert-warning">
-            <strong>Varsel:</strong>
-            <?php
-                echo $antall === 1
-                    ? "Et medlemsforespørsel har blitt mottatt."
-                    : "Flere medlemsforespørsler har blitt mottatt.";
-                ?>
-        </div>
-        <?php endif; ?>
+<div class="d-flex flex-wrap gap-3 justify-content-center mb-4">
+    <?php if ($foresporselMottatt): ?>
+    <div class="alert alert-warning m-0">
+        <strong>Varsel:</strong>
+        Et medlemsforespørsel har blitt mottatt.
+    </div>
+    <?php endif; ?>
+
+    <?php if ($avsluttetMedlem): ?>
+    <div class="alert alert-danger m-0">
+        <strong>Varsel:</strong>
+        Et medlem har avsluttet sitt medlemskap.
+    </div>
+    <?php endif; ?>
+</div>
+
+
         <div class="row g-4">
             <div class="col-md-4">
                 <a href="add_members.php" class="text-decoration-none text-dark">
