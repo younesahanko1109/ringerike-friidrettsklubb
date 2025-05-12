@@ -7,7 +7,8 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <style>
+
+	    <style>
         * {
             box-sizing: border-box;
             margin: 0;
@@ -30,14 +31,8 @@
             padding: 20px;
             transition: left 0.3s ease;
             z-index: 1000;
-           overflow-y: auto;
+			        overflow-y: auto;
         }
-		
-		    .accordion-button:focus {
-        box-shadow: none;
-        outline: none;
-        /* Fjern blå kant når trykket */
-    }
 
         .sidebar.active {
             left: 0;
@@ -61,18 +56,19 @@
             text-decoration: underline;
         }
 
-        .hamburger {
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            background-color: #2c3e50;
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 5px;
-            z-index: 1101;
-            cursor: pointer;
-        }
+.hamburger {
+    position: absolute; /* Ikke fixed! */
+    top: 20px;           /* Mellomrom fra toppen */
+    left: 20px;          /* Litt inn fra venstre */
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1101;
+    cursor: pointer;
+}
+
 
         .hamburger.hidden {
             display: none;
@@ -82,12 +78,15 @@
             transition: margin-left 0.3s ease;
             padding: 30px;
             margin-left: 0;
+			padding-top: 35px;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             flex-direction: column;
         }
+		
+		
 
         .sidebar.active ~ .content {
             margin-left: 270px;
@@ -163,6 +162,13 @@
         .invalid:before {
             content: "✖ ";
         }
+		    .accordion-button:focus {
+        box-shadow: none;
+        outline: none;
+        /* Fjern blå kant når trykket */
+    }
+
+
 
         @media (max-width: 768px) {
             .sidebar {
@@ -189,20 +195,7 @@
                 max-width: 80%;
                 padding: 20px;
             }
-
-.trenere-scrollbox {
-    max-height: 160px;
-    overflow-y: auto;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    padding: 10px;
-    background-color: #fff;
-    width: 100%;
-    margin-top: 5px;
-    margin-bottom: 20px;
-}
-
-
+			
 
 
         }
@@ -304,7 +297,7 @@
         </a>
     </div>
 	    <div class="content">
-    <h2>Legg til ny treningsgruppe</h2>
+    <h2 style="margin-bottom: 35px;">Legg til ny Treningsgruppe</h2>
 
     <form action="process_treningsgruppe.php" method="POST">
         <input type="hidden" name="action" value="add">

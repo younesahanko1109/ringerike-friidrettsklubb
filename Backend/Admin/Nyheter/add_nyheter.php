@@ -9,7 +9,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <style>
+	    <style>
         * {
             box-sizing: border-box;
             margin: 0;
@@ -57,18 +57,19 @@
             text-decoration: underline;
         }
 
-        .hamburger {
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            background-color: #2c3e50;
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 5px;
-            z-index: 1101;
-            cursor: pointer;
-        }
+.hamburger {
+    position: absolute; /* Ikke fixed! */
+    top: 20px;           /* Mellomrom fra toppen */
+    left: 20px;          /* Litt inn fra venstre */
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1101;
+    cursor: pointer;
+}
+
 
         .hamburger.hidden {
             display: none;
@@ -78,6 +79,7 @@
             transition: margin-left 0.3s ease;
             padding: 30px;
             margin-left: 0;
+			padding-top: 35px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -194,6 +196,9 @@
                 max-width: 80%;
                 padding: 20px;
             }
+			
+
+
         }
     </style>
 </head>
@@ -290,7 +295,7 @@
         </a>
     </div>
     <div class="content">
-        <h2>Legg til Nyhet</h2>
+        <h2 style="margin-bottom: 35px;">Legg til Nyhet</h2>
         <form action="process_nyheter.php" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="action" value="add">
 

@@ -9,19 +9,18 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
-}
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
 
-/* Sidebar */
         .sidebar {
             position: fixed;
             left: -260px;
@@ -33,48 +32,35 @@ body {
             padding: 20px;
             transition: left 0.3s ease;
             z-index: 1000;
-           overflow-y: auto;
+			        overflow-y: auto;
         }
-		
-		    .accordion-button:focus {
-        box-shadow: none;
-        outline: none;
-        /* Fjern blå kant når trykket */
-    }
 
-.sidebar.active {
-    left: 0;
-}
+        .sidebar.active {
+            left: 0;
+        }
 
-.sidebar h4 {
-    margin-bottom: 20px;
-    font-weight: bold;
-}
+        .sidebar h4 {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
 
-.sidebar a,
-.accordion-button {
-    display: block;
-    color: white;
-    text-decoration: none;
-    padding: 10px 0;
-    transition: 0.3s;
-}
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            transition: 0.3s;
+        }
 
-.sidebar a:hover,
-.accordion-button:hover {
-    color: #1abc9c;
-    text-decoration: underline;
-}
+        .sidebar a:hover {
+            color: #1abc9c;
+            text-decoration: underline;
+        }
 
-.accordion-button:focus {
-    box-shadow: none !important;
-}
-
-/* Hamburger */
 .hamburger {
-    position: fixed;
-    top: 10px;
-    left: 10px;
+    position: absolute; /* Ikke fixed! */
+    top: 20px;           /* Mellomrom fra toppen */
+    left: 20px;          /* Litt inn fra venstre */
     background-color: #2c3e50;
     color: white;
     border: none;
@@ -84,109 +70,135 @@ body {
     cursor: pointer;
 }
 
-.hamburger.hidden {
-    display: none;
-}
 
-/* Innhold */
-.content {
-    transition: margin-left 0.3s ease;
-    padding: 30px;
-    margin-left: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    flex-direction: column;
-    text-align: center;
-}
+        .hamburger.hidden {
+            display: none;
+        }
 
-.sidebar.active ~ .content {
-    margin-left: 270px;
-}
+        .content {
+            transition: margin-left 0.3s ease;
+            padding: 30px;
+            margin-left: 0;
+			padding-top: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+		
+		
 
-/* Skjema */
-form {
-    width: 100%;
-    max-width: 600px;
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
+        .sidebar.active ~ .content {
+            margin-left: 270px;
+        }
 
-form label {
-    font-weight: bold;
-    margin-top: 10px;
-    display: block;
-    text-align: left;
-}
+        form {
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
 
-form input,
-form select,
-form textarea {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
+        form label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+            text-align: left;
+        }
 
-/* Knapp */
-button {
-    margin-top: 15px;
-    padding: 10px 15px;
-    border: none;
-    background-color: #1abc9c;
-    color: white;
-    font-size: 16px;
-    border-radius: 5px;
-    cursor: pointer;
-}
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
 
-button:hover {
-    background: #17a589;
-}
+        button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            border: none;
+            background-color: #1abc9c;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
 
-/* Responsivitet */
-@media (max-width: 1024px) {
-    .sidebar.active + .content form {
-        margin-left: 260px;
-        max-width: calc(100% - 280px);
+        button:hover {
+            background: #17a589;
+        }
+
+        #message {
+            display: none;
+            background: #f1f1f1;
+            color: #000;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        #message p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        .valid {
+            color: green;
+        }
+
+        .valid:before {
+            content: "✔ ";
+        }
+
+        .invalid {
+            color: red;
+        }
+
+        .invalid:before {
+            content: "✖ ";
+        }
+		    .accordion-button:focus {
+        box-shadow: none;
+        outline: none;
+        /* Fjern blå kant når trykket */
     }
-}
 
-@media (max-width: 768px) {
-    .sidebar {
-        width: 100%;
-        left: -100%;
-        padding-top: 80px;
-    }
 
-    .sidebar.active {
-        left: 0;
-    }
 
-    .hamburger {
-        left: 10px;
-    }
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                left: -100%;
+                padding-top: 80px;
+            }
 
-    .hamburger.hidden {
-        display: block;
-    }
+            .sidebar.active {
+                left: 0;
+            }
 
-    .content {
-        padding: 10px;
-        margin-left: 0 !important;
-    }
+            .hamburger.hidden {
+                display: block;
+            }
 
-    form {
-        width: 100%;
-        max-width: 80%;
-        padding: 20px;
-    }
-}
-</style>
+            .content {
+                padding: 10px;
+                margin-left: 0 !important;
+            }
+
+            form {
+                width: 100%;
+                max-width: 80%;
+                padding: 20px;
+            }
+
+        }
+    </style>
 
 </head>
 
@@ -287,7 +299,8 @@ button:hover {
     </div>
 
     <div class="content">
-        <h2>Legg til nytt arrangement</h2>
+        <h2 style="margin-bottom: 35px;">Legg til nytt Arrangement</h2>
+
 
         <form action="process_arrangement.php" method="POST">
             <input type="hidden" name="action" value="add">

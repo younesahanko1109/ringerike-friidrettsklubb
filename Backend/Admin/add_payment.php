@@ -31,14 +31,8 @@
             padding: 20px;
             transition: left 0.3s ease;
             z-index: 1000;
-           overflow-y: auto;
+			        overflow-y: auto;
         }
-		
-		    .accordion-button:focus {
-        box-shadow: none;
-        outline: none;
-        /* Fjern blå kant når trykket */
-    }
 
         .sidebar.active {
             left: 0;
@@ -62,18 +56,19 @@
             text-decoration: underline;
         }
 
-        .hamburger {
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            background-color: #2c3e50;
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 5px;
-            z-index: 1101;
-            cursor: pointer;
-        }
+.hamburger {
+    position: absolute; /* Ikke fixed! */
+    top: 20px;           /* Mellomrom fra toppen */
+    left: 20px;          /* Litt inn fra venstre */
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1101;
+    cursor: pointer;
+}
+
 
         .hamburger.hidden {
             display: none;
@@ -83,12 +78,15 @@
             transition: margin-left 0.3s ease;
             padding: 30px;
             margin-left: 0;
+			padding-top: 35px;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             flex-direction: column;
         }
+		
+		
 
         .sidebar.active ~ .content {
             margin-left: 270px;
@@ -164,6 +162,13 @@
         .invalid:before {
             content: "✖ ";
         }
+		    .accordion-button:focus {
+        box-shadow: none;
+        outline: none;
+        /* Fjern blå kant når trykket */
+    }
+
+
 
         @media (max-width: 768px) {
             .sidebar {
@@ -291,7 +296,7 @@
     </div>
 
     <div class="content">
-        <h2>Legg til ny betaling</h2>
+        <h2 style="margin-bottom: 35px;">Legg til ny Betaling</h2>
 
         <form action="process_payment.php" method="POST">
             <input type="hidden" name="action" value="add">

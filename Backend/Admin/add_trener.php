@@ -57,18 +57,19 @@
             text-decoration: underline;
         }
 
-        .hamburger {
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            background-color: #2c3e50;
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 5px;
-            z-index: 1101;
-            cursor: pointer;
-        }
+.hamburger {
+    position: absolute; /* Ikke fixed! */
+    top: 20px;           /* Mellomrom fra toppen */
+    left: 20px;          /* Litt inn fra venstre */
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1101;
+    cursor: pointer;
+}
+
 
         .hamburger.hidden {
             display: none;
@@ -78,6 +79,7 @@
             transition: margin-left 0.3s ease;
             padding: 30px;
             margin-left: 0;
+			padding-top: 35px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -290,7 +292,7 @@
         </a>
     </div>
     <div class="content">
-	            <h2>Legg til ny trener</h2>
+	            <h2 style="margin-bottom: 35px;">Legg til ny Trener</h2>
         <form action="process_trener.php" method="POST" enctype="multipart/form-data">
             <label for="navn">Navn:</label>
             <input type="text" name="navn" pattern="^[A-Za-zÆØÅæøå\s\-]+$"

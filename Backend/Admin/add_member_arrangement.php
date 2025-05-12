@@ -33,14 +33,8 @@
             padding: 20px;
             transition: left 0.3s ease;
             z-index: 1000;
-           overflow-y: auto;
+			        overflow-y: auto;
         }
-		
-		    .accordion-button:focus {
-        box-shadow: none;
-        outline: none;
-        /* Fjern blå kant når trykket */
-    }
 
         .sidebar.active {
             left: 0;
@@ -51,8 +45,7 @@
             font-weight: bold;
         }
 
-        .sidebar a,
-        .accordion-button {
+        .sidebar a {
             display: block;
             color: white;
             text-decoration: none;
@@ -60,28 +53,24 @@
             transition: 0.3s;
         }
 
-        .sidebar a:hover,
-        .accordion-button:hover {
+        .sidebar a:hover {
             color: #1abc9c;
             text-decoration: underline;
         }
 
-        .accordion-button:focus {
-            box-shadow: none !important;
-        }
+.hamburger {
+    position: absolute; /* Ikke fixed! */
+    top: 20px;           /* Mellomrom fra toppen */
+    left: 20px;          /* Litt inn fra venstre */
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1101;
+    cursor: pointer;
+}
 
-        .hamburger {
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            background-color: #2c3e50;
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 5px;
-            z-index: 1101;
-            cursor: pointer;
-        }
 
         .hamburger.hidden {
             display: none;
@@ -91,25 +80,27 @@
             transition: margin-left 0.3s ease;
             padding: 30px;
             margin-left: 0;
+			padding-top: 35px;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             flex-direction: column;
-            text-align: center;
         }
+		
+		
 
-        .sidebar.active~.content {
+        .sidebar.active ~ .content {
             margin-left: 270px;
         }
 
         form {
             width: 100%;
-            max-width: 600px;
+            max-width: 700px;
             background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
         form label {
@@ -120,7 +111,8 @@
         }
 
         form input,
-        form select {
+        form select,
+        form textarea {
             width: 100%;
             padding: 10px;
             margin-top: 5px;
@@ -143,6 +135,43 @@
             background: #17a589;
         }
 
+        #message {
+            display: none;
+            background: #f1f1f1;
+            color: #000;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        #message p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        .valid {
+            color: green;
+        }
+
+        .valid:before {
+            content: "✔ ";
+        }
+
+        .invalid {
+            color: red;
+        }
+
+        .invalid:before {
+            content: "✖ ";
+        }
+		    .accordion-button:focus {
+        box-shadow: none;
+        outline: none;
+        /* Fjern blå kant når trykket */
+    }
+
+
+
         @media (max-width: 768px) {
             .sidebar {
                 width: 100%;
@@ -152,10 +181,6 @@
 
             .sidebar.active {
                 left: 0;
-            }
-
-            .hamburger {
-                left: 10px;
             }
 
             .hamburger.hidden {
@@ -272,7 +297,7 @@
         </a>
     </div>
   <div class="content">
-        <h2>Legg til Medlem i Arrangement</h2>
+        <h2 style="margin-bottom: 35px;">Legg til Medlem i Arrangement</h2>
 
         <form action="process_member_arrangement.php" method="POST">
             <input type="hidden" name="action" value="add">
