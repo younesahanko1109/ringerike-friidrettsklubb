@@ -212,19 +212,8 @@ $stmt->execute();
 
     /*ipad*/
 
-    @media (max-width: 1024px) {
-        form {
-            max-width: 80%;
-        }
 
-        .sidebar.active+.content form {
-            margin-left: 260px;
-            max-width: calc(100% - 280px);
-            /* ekstra luft */
-        }
-    }
-
-    @media (max-width: 768px) {
+ @media (max-width: 768px) {
         .sidebar {
             width: 100%;
             left: -100%;
@@ -233,10 +222,6 @@ $stmt->execute();
 
         .sidebar.active {
             left: 0;
-        }
-
-        .hamburger {
-            left: 10px;
         }
 
         .hamburger.hidden {
@@ -253,14 +238,19 @@ $stmt->execute();
             max-width: 80%;
             padding: 20px;
         }
-    }
+				  .content {
+    /* bytt ut justify-content: center slik at innholdet ikke lenger er vertikalt sentrert */
+    justify-content: flex-start !important;
+    /* gi mer topp-padding for å skyve alt ned */
+    padding-top: 50px !important;
+  }
 
-    @media (max-width: 576px) {
-        .content .btn {
-            width: 100%;
-            margin-bottom: 10px;
+        /* 👇 Legg til her */
+        .content h2 {
+            margin-top: 60px;
         }
     }
+</style>
     </style>
 </head>
 

@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Legg til Betaling</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
@@ -74,18 +76,17 @@
             display: none;
         }
 
-.content {
-    transition: margin-left 0.3s ease;
-    padding: 30px;
-    margin-left: 0;
-    padding-top: 35px;
-    display: flex;
-    justify-content: center;
-    align-items: center;     /* ← sentrer vertikalt */
-    min-height: 100vh;       /* ← fyll høyde */
-    flex-direction: column;
-}
-
+        .content {
+            transition: margin-left 0.3s ease;
+            padding: 30px;
+            margin-left: 0;
+			padding-top: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+        }
 		
 		
 
@@ -170,40 +171,49 @@
     }
 
 
-@media (max-width: 768px) {
-    .sidebar {
-        width: 100%;
-        left: -100%;
-        padding-top: 80px;
-    }
 
-    .sidebar.active {
-        left: 0;
-    }
 
-    .hamburger.hidden {
-        display: block;
-    }
+ @media (max-width: 768px) {
+        .sidebar {
+            width: 100%;
+            left: -100%;
+            padding-top: 100px;
+        }
 
-    .content {
-        padding: 10px;
-        margin-left: 0 !important;
-        display: block;         /* fjern flex for mobil */
-        min-height: auto;       /* ikke tving 100vh */
-    }
+        .sidebar.active {
+            left: 0;
+        }
 
-    form {
-        width: 100%;
-        max-width: 90%;
-        padding: 20px;
-        margin: 0 auto;         /* sentrer form på mobil */
-    }
+        .hamburger.hidden {
+            display: block;
+        }
 
-    .content h2 {
-        margin-top: 60px;
-        text-align: center;
+        .content {
+            padding: 10px;
+            margin-left: 0 !important;
+        }
+
+        form {
+            width: 100%;
+            max-width: 80%;
+            padding: 20px;
+        }
+				  .content {
+    /* bytt ut justify-content: center slik at innholdet ikke lenger er vertikalt sentrert */
+    justify-content: flex-start !important;
+    /* gi mer topp-padding for å skyve alt ned */
+    padding-top: 50px !important;
+  }
+
+        /* 👇 Legg til her */
+        .content h2 {
+            margin-top: 60px;
+        }
     }
-}
+</style>
+    </style>
+
+
 
 </style>
 </head>

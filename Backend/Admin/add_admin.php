@@ -171,33 +171,45 @@
 
 
 
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 100%;
-                left: -100%;
-                padding-top: 80px;
-            }
 
-            .sidebar.active {
-                left: 0;
-            }
-
-            .hamburger.hidden {
-                display: block;
-            }
-
-            .content {
-                padding: 10px;
-                margin-left: 0 !important;
-            }
-
-            form {
-                width: 100%;
-                max-width: 80%;
-                padding: 20px;
-            }
-
+ @media (max-width: 768px) {
+        .sidebar {
+            width: 100%;
+            left: -100%;
+            padding-top: 100px;
         }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .hamburger.hidden {
+            display: block;
+        }
+
+        .content {
+            padding: 10px;
+            margin-left: 0 !important;
+        }
+
+        form {
+            width: 100%;
+            max-width: 80%;
+            padding: 20px;
+        }
+				  .content {
+    /* bytt ut justify-content: center slik at innholdet ikke lenger er vertikalt sentrert */
+    justify-content: flex-start !important;
+    /* gi mer topp-padding for å skyve alt ned */
+    padding-top: 50px !important;
+  }
+
+        /* 👇 Legg til her */
+        .content h2 {
+            margin-top: 60px;
+        }
+    }
+</style>
     </style>
 
 </head>

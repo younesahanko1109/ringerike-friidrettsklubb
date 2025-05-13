@@ -212,24 +212,15 @@ try {
         }
     }
 
-    /* Mobiltilpasning */
-    @media (max-width: 768px) {
+ @media (max-width: 768px) {
         .sidebar {
             width: 100%;
             left: -100%;
-            padding-top: 80px;
+            padding-top: 100px;
         }
 
         .sidebar.active {
             left: 0;
-        }
-
-        .dashboard-header {
-            padding-top: 40px;
-        }
-
-        .hamburger {
-            left: 10px;
         }
 
         .hamburger.hidden {
@@ -246,12 +237,16 @@ try {
             max-width: 80%;
             padding: 20px;
         }
-    }
+				  .content {
+    /* bytt ut justify-content: center slik at innholdet ikke lenger er vertikalt sentrert */
+    justify-content: flex-start !important;
+    /* gi mer topp-padding for å skyve alt ned */
+    padding-top: 50px !important;
+  }
 
-    @media (max-width: 576px) {
-        .content .btn {
-            width: 100%;
-            margin-bottom: 10px;
+        /* 👇 Legg til her */
+        .content h2 {
+            margin-top: 60px;
         }
     }
     </style>

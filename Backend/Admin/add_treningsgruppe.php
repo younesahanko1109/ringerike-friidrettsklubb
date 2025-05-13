@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Legg til Treningsgruppe</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
@@ -170,11 +171,12 @@
 
 
 
+
  @media (max-width: 768px) {
         .sidebar {
             width: 100%;
             left: -100%;
-            padding-top: 80px;
+            padding-top: 100px;
         }
 
         .sidebar.active {
@@ -195,12 +197,19 @@
             max-width: 80%;
             padding: 20px;
         }
+				  .content {
+    /* bytt ut justify-content: center slik at innholdet ikke lenger er vertikalt sentrert */
+    justify-content: flex-start !important;
+    /* gi mer topp-padding for å skyve alt ned */
+    padding-top: 50px !important;
+  }
 
         /* 👇 Legg til her */
         .content h2 {
             margin-top: 60px;
         }
     }
+</style>
 </style>
 </head>
 <body>

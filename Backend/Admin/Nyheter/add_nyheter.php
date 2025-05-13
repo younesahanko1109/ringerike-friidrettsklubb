@@ -175,7 +175,7 @@
         .sidebar {
             width: 100%;
             left: -100%;
-            padding-top: 80px;
+            padding-top: 100px;
         }
 
         .sidebar.active {
@@ -196,12 +196,19 @@
             max-width: 80%;
             padding: 20px;
         }
+				  .content {
+    /* bytt ut justify-content: center slik at innholdet ikke lenger er vertikalt sentrert */
+    justify-content: flex-start !important;
+    /* gi mer topp-padding for å skyve alt ned */
+    padding-top: 50px !important;
+  }
 
         /* 👇 Legg til her */
         .content h2 {
             margin-top: 60px;
         }
     }
+</style>
 </style>
 </head>
 
