@@ -74,8 +74,7 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
         font-weight: bold;
     }
 
-    .sidebar a,
-    .accordion-button {
+    .sidebar a {
         display: block;
         color: white;
         text-decoration: none;
@@ -83,8 +82,7 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
         transition: 0.3s;
     }
 
-    .sidebar a:hover,
-    .accordion-button:hover {
+    .sidebar a:hover {
         color: #1abc9c;
         text-decoration: underline;
     }
@@ -118,8 +116,8 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .section {
-        margin-top: 50px;
-        background-color: white;
+        margin-top: 20px;
+
         border-radius: 10px;
         padding: 20px;
         margin-bottom: 20px;
@@ -159,7 +157,26 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
         color: white;
     }
 
-    /*ipad*/
+    .card-tile {
+        background-color: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        transition: 0.3s;
+        height: 100%;
+    }
+
+    .card-tile:hover {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transform: translateY(-3px);
+    }
+
+    .card-tile i {
+        font-size: 30px;
+        color: #1abc9c;
+        margin-bottom: 10px;
+    }
 
     @media (max-width: 1024px) {
         form {
@@ -239,60 +256,97 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
     </div>
 
     <div class="content">
-
         <h2>
             Velkommen,
             <?php echo htmlspecialchars($trener['navn']); ?>!
         </h2>
 
-
         <div class="section">
-            <h3>Dine Treningsgrupper</h3>
-            <?php if (count($grupper) >
-        0): ?>
-            <ul>
-                <?php foreach ($grupper as $gruppe): ?>
-                <li>
-                    <strong>Kull:</strong>
-                    <?php echo $gruppe['kull']; ?>
-                    | <strong>Tid:</strong>
-                    <?php echo $gruppe['treningsdager']; ?>
-                    | <strong>Beskrivelse:</strong>
-                    <?php echo $gruppe['beskrivelse']; ?>
-                </li>
-                <?php endforeach; ?>
-            </ul>
-            <?php else: ?>
-            <p>Du er ikke registrert i noen treningsgrupper.</p>
-            <?php endif; ?>
+            <h3 class="mb-4">Hurtigtilgang</h3>
+            <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+                <div class="col">
+                    <a href="add_trener_gruppe.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-users"></i>
+                            <h5>Legg til deg selv i gruppe</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="add_arrangement.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-calendar-plus"></i>
+                            <h5>Opprett nytt arrangement</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="add_bootcamp_result.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-dumbbell"></i>
+                            <h5>Legg til bootcampresultat</h5>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="add_friidrett_result.php" class="text-decoration-none text-dark">
+                        <div class="card-tile">
+                            <i class="fas fa-running"></i>
+                            <h5>Legg til friidrettsresultat</h5>
+                        </div>
+                    </a>
+                </div>
+            </div>
         </div>
+    </div>
 
-        <div class="section">
-            <h3>Dine Arrangementer</h3>
-            <?php if (count($arrangementer) >
+    <div class="section">
+        <h3>Dine Treningsgrupper</h3>
+        <?php if (count($grupper) >
         0): ?>
-            <ul>
-                <?php foreach ($arrangementer as $arr): ?>
-                <li>
-                    <strong>Navn:</strong>
-                    <?php echo htmlspecialchars($arr['navn']); ?>
-                    | <strong>Dato:</strong>
-                    <?php echo htmlspecialchars($arr['dato']); ?>
-                    | <strong>Tid:</strong>
-                    <?php echo htmlspecialchars($arr['tid']); ?>
-                    | <strong>Sted:</strong>
-                    <?php echo htmlspecialchars($arr['sted']); ?>
-                    | <strong>Type:</strong>
-                    <?php echo htmlspecialchars($arr['type']); ?>
-                    | <strong>Beskrivelse:</strong>
-                    <?php echo htmlspecialchars($arr['beskrivelse']); ?>
-                </li>
-                <?php endforeach; ?>
-            </ul>
-            <?php else: ?>
-            <p>Du har ingen registrerte arrangementer.</p>
-            <?php endif; ?>
-        </div>
+        <ul>
+            <?php foreach ($grupper as $gruppe): ?>
+            <li>
+                <strong>Kull:</strong>
+                <?php echo $gruppe['kull']; ?>
+                | <strong>Tid:</strong>
+                <?php echo $gruppe['treningsdager']; ?>
+                | <strong>Beskrivelse:</strong>
+                <?php echo $gruppe['beskrivelse']; ?>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+        <?php else: ?>
+        <p>Du er ikke registrert i noen treningsgrupper.</p>
+        <?php endif; ?>
+    </div>
+
+    <div class="section">
+        <h3>Dine Arrangementer</h3>
+        <?php if (count($arrangementer) >
+        0): ?>
+        <ul>
+            <?php foreach ($arrangementer as $arr): ?>
+            <li>
+                <strong>Navn:</strong>
+                <?php echo htmlspecialchars($arr['navn']); ?>
+                | <strong>Dato:</strong>
+                <?php echo htmlspecialchars($arr['dato']); ?>
+                | <strong>Tid:</strong>
+                <?php echo htmlspecialchars($arr['tid']); ?>
+                | <strong>Sted:</strong>
+                <?php echo htmlspecialchars($arr['sted']); ?>
+                | <strong>Type:</strong>
+                <?php echo htmlspecialchars($arr['type']); ?>
+                | <strong>Beskrivelse:</strong>
+                <?php echo htmlspecialchars($arr['beskrivelse']); ?>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+        <?php else: ?>
+        <p>Du har ingen registrerte arrangementer.</p>
+        <?php endif; ?>
+    </div>
     </div>
 
     <script>
