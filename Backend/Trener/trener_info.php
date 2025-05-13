@@ -35,43 +35,6 @@ $stmt_arrangement->execute([':trener_id' => $trener_id]);
 $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<?php
-session_start();
-require '../supabase_connect.php';
-
-// Sjekk om trener er innlogget
-if (!isset($_SESSION['trener_id'])) {
-    header("Location: ../bruker_login.php");
-    exit();
-}
-
-$trener_id = $_SESSION['trener_id'];
-
-// Hent trenerens navn
-$sql_trener = "SELECT navn FROM Trenere WHERE trener_id = :trener_id";
-$stmt_trener = $pdo->prepare($sql_trener);
-$stmt_trener->execute([':trener_id' => $trener_id]);
-$trener = $stmt_trener->fetch(PDO::FETCH_ASSOC);
-
-// Hent trenerens treningsgrupper
-$sql_grupper = "SELECT g.kull, g.treningsdager, g.beskrivelse
-                FROM Trener_Gruppe tg
-                JOIN Treningsgrupper g ON tg.gruppe_id = g.gruppe_id
-                WHERE tg.trener_id = :trener_id";
-$stmt_grupper = $pdo->prepare($sql_grupper);
-$stmt_grupper->execute([':trener_id' => $trener_id]);
-$grupper = $stmt_grupper->fetchAll(PDO::FETCH_ASSOC);
-
-// Hent trenerens arrangementer
-$sql_arrangement = "SELECT navn, dato, tid, sted, type, beskrivelse
-                    FROM arrangement
-                    WHERE trener_id = :trener_id
-                    ORDER BY dato ASC";
-$stmt_arrangement = $pdo->prepare($sql_arrangement);
-$stmt_arrangement->execute([':trener_id' => $trener_id]);
-$arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
-?>
-
 <!DOCTYPE html>
 <html lang="no">
 
