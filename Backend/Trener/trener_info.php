@@ -35,6 +35,43 @@ $stmt_arrangement->execute([':trener_id' => $trener_id]);
 $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
+<?php
+session_start();
+require '../supabase_connect.php';
+
+// Sjekk om trener er innlogget
+if (!isset($_SESSION['trener_id'])) {
+    header("Location: ../bruker_login.php");
+    exit();
+}
+
+$trener_id = $_SESSION['trener_id'];
+
+// Hent trenerens navn
+$sql_trener = "SELECT navn FROM Trenere WHERE trener_id = :trener_id";
+$stmt_trener = $pdo->prepare($sql_trener);
+$stmt_trener->execute([':trener_id' => $trener_id]);
+$trener = $stmt_trener->fetch(PDO::FETCH_ASSOC);
+
+// Hent trenerens treningsgrupper
+$sql_grupper = "SELECT g.kull, g.treningsdager, g.beskrivelse
+                FROM Trener_Gruppe tg
+                JOIN Treningsgrupper g ON tg.gruppe_id = g.gruppe_id
+                WHERE tg.trener_id = :trener_id";
+$stmt_grupper = $pdo->prepare($sql_grupper);
+$stmt_grupper->execute([':trener_id' => $trener_id]);
+$grupper = $stmt_grupper->fetchAll(PDO::FETCH_ASSOC);
+
+// Hent trenerens arrangementer
+$sql_arrangement = "SELECT navn, dato, tid, sted, type, beskrivelse
+                    FROM arrangement
+                    WHERE trener_id = :trener_id
+                    ORDER BY dato ASC";
+$stmt_arrangement = $pdo->prepare($sql_arrangement);
+$stmt_arrangement->execute([':trener_id' => $trener_id]);
+$arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
+?>
+
 <!DOCTYPE html>
 <html lang="no">
 
@@ -300,53 +337,72 @@ $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </div>
 
-    <div class="section">
-        <h3>Dine Treningsgrupper</h3>
-        <?php if (count($grupper) >
+    <div class="content">
+        <div class="section">
+            <h3 class="mb-4">Dine Treningsgrupper</h3>
+            <?php if (count($grupper) >
         0): ?>
-        <ul>
-            <?php foreach ($grupper as $gruppe): ?>
-            <li>
-                <strong>Kull:</strong>
-                <?php echo $gruppe['kull']; ?>
-                | <strong>Tid:</strong>
-                <?php echo $gruppe['treningsdager']; ?>
-                | <strong>Beskrivelse:</strong>
-                <?php echo $gruppe['beskrivelse']; ?>
-            </li>
-            <?php endforeach; ?>
-        </ul>
-        <?php else: ?>
-        <p>Du er ikke registrert i noen treningsgrupper.</p>
-        <?php endif; ?>
-    </div>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-success text-center">
+                        <tr>
+                            <th>Kull</th>
+                            <th>Treningsdager</th>
+                            <th>Beskrivelse</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($grupper as $gruppe): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($gruppe['kull']); ?></td>
+                            <td>
+                                <?php echo htmlspecialchars($gruppe['treningsdager']); ?>
+                            </td>
+                            <td><?php echo htmlspecialchars($gruppe['beskrivelse']); ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <?php else: ?>
+            <p>Du er ikke registrert i noen treningsgrupper.</p>
+            <?php endif; ?>
+        </div>
 
-    <div class="section">
-        <h3>Dine Arrangementer</h3>
-        <?php if (count($arrangementer) >
+        <div class="section">
+            <h3 class="mb-4">Dine Arrangementer</h3>
+            <?php if (count($arrangementer) >
         0): ?>
-        <ul>
-            <?php foreach ($arrangementer as $arr): ?>
-            <li>
-                <strong>Navn:</strong>
-                <?php echo htmlspecialchars($arr['navn']); ?>
-                | <strong>Dato:</strong>
-                <?php echo htmlspecialchars($arr['dato']); ?>
-                | <strong>Tid:</strong>
-                <?php echo htmlspecialchars($arr['tid']); ?>
-                | <strong>Sted:</strong>
-                <?php echo htmlspecialchars($arr['sted']); ?>
-                | <strong>Type:</strong>
-                <?php echo htmlspecialchars($arr['type']); ?>
-                | <strong>Beskrivelse:</strong>
-                <?php echo htmlspecialchars($arr['beskrivelse']); ?>
-            </li>
-            <?php endforeach; ?>
-        </ul>
-        <?php else: ?>
-        <p>Du har ingen registrerte arrangementer.</p>
-        <?php endif; ?>
-    </div>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-success text-center">
+                        <tr>
+                            <th>Navn</th>
+                            <th>Dato</th>
+                            <th>Tid</th>
+                            <th>Sted</th>
+                            <th>Type</th>
+                            <th>Beskrivelse</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($arrangementer as $arr): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($arr['navn']); ?></td>
+                            <td><?php echo htmlspecialchars($arr['dato']); ?></td>
+                            <td><?php echo htmlspecialchars($arr['tid']); ?></td>
+                            <td><?php echo htmlspecialchars($arr['sted']); ?></td>
+                            <td><?php echo htmlspecialchars($arr['type']); ?></td>
+                            <td><?php echo htmlspecialchars($arr['beskrivelse']); ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <?php else: ?>
+            <p>Du har ingen registrerte arrangementer.</p>
+            <?php endif; ?>
+        </div>
     </div>
 
     <script>
