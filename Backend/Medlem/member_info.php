@@ -90,7 +90,7 @@ try {
 <html lang="no">
 
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <title>Medlemsinformasjon</title>
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <style>
@@ -116,6 +116,37 @@ try {
         font-weight: bold;
     }
 
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 25px;
+        background-color: white;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    th,
+    td {
+        padding: 12px 15px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #d8f0de;
+        /* lys grønn lignende bilde 2 */
+        color: #333;
+        font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    tr:hover {
+        background-color: #eef8f1;
+    }
+
     .status-ventende {
         color: orange;
         font-weight: bold;
@@ -133,16 +164,17 @@ try {
         font-weight: bold;
     }
 
-    table {
-        border-collapse: collapse;
-        margin-top: 15px;
+    .section-box {
+        background-color: white;
+        padding: 20px;
+        margin-top: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
 
-    table,
-    th,
-    td {
-        border: 1px solid #999;
-        padding: 8px;
+    .section-box h3 {
+        margin-top: 0;
+        color: #2c3e50;
     }
 
     .logout-link {
@@ -153,44 +185,76 @@ try {
 </head>
 
 <body>
-    <h2>Velkommen, <?php echo htmlspecialchars($navn); ?>!</h2>
+    <h2>
+        Velkommen,
+        <?php echo htmlspecialchars($navn); ?>!
+    </h2>
 
-    <?php if (!empty($melding)): ?><p class="melding"><?php echo htmlspecialchars($melding); ?></p><?php endif; ?>
-    <?php if (!empty($feilmelding)): ?><p class="melding"><?php echo htmlspecialchars($feilmelding); ?></p>
+    <?php if (!empty($melding)): ?>
+    <p class="melding"><?php echo htmlspecialchars($melding); ?></p>
+    <?php endif; ?>
+    <?php if (!empty($feilmelding)): ?>
+    <p class="melding"><?php echo htmlspecialchars($feilmelding); ?></p>
     <?php endif; ?>
 
-    <h3>Din Treningsgruppe</h3>
-    <?php if ($treningsgruppe): ?>
-    <p><strong>Gruppenavn:</strong> <?php echo $treningsgruppe['kull']; ?></p>
-    <p><strong>Treningstider:</strong> <?php echo $treningsgruppe['treningsdager']; ?></p>
-    <p><strong>Beskrivelse:</strong> <?php echo $treningsgruppe['beskrivelse']; ?></p>
-    <?php else: ?>
-    <p>Du er ikke registrert i en treningsgruppe.</p>
-    <?php endif; ?>
+    <div class="section-box">
+        <h3>Din Treningsgruppe</h3>
+        <?php if ($treningsgruppe): ?>
+        <p>
+            <strong>Gruppenavn:</strong>
+            <?php echo $treningsgruppe['kull']; ?>
+        </p>
+        <p>
+            <strong>Treningstider:</strong>
+            <?php echo $treningsgruppe['treningsdager']; ?>
+        </p>
+        <p>
+            <strong>Beskrivelse:</strong>
+            <?php echo $treningsgruppe['beskrivelse']; ?>
+        </p>
+        <?php else: ?>
+        <p>Du er ikke registrert i en treningsgruppe.</p>
+        <?php endif; ?>
+    </div>
 
-    <h3>Dine Kommende Arrangementer</h3>
-    <ul>
+    <div class="section-box">
+        <h3>Dine Kommende Arrangementer</h3>
+        <?php if (!empty($arrangementer)): ?>
         <?php foreach ($arrangementer as $arr): ?>
-        <li><?php echo "{$arr['dato']} {$arr['tid']} - {$arr['navn']} - Sted: {$arr['sted']} - Type: {$arr['type']} - Beskrivelse: {$arr['beskrivelse']}"; ?>
-        </li>
+        <p>
+            <?php echo "{$arr['dato']} {$arr['tid']} - {$arr['navn']} - Sted: {$arr['sted']} - Type: {$arr['type']} - Beskrivelse: {$arr['beskrivelse']}"; ?>
+        </p>
         <?php endforeach; ?>
-    </ul>
+        <?php else: ?>
+        <p>Du har ingen registrerte arrangementer.</p>
+        <?php endif; ?>
+    </div>
 
-    <h3>Dine Friidrettsresultater</h3>
-    <ul>
+    <div class="section-box">
+        <h3>Dine Friidrettsresultater</h3>
+        <?php if (!empty($friidrett_resultater)): ?>
         <?php foreach ($friidrett_resultater as $resultat): ?>
-        <li><?php echo "{$resultat['dato']} - {$resultat['ovelse']} - Sted: {$resultat['sted']} - Distanse: {$resultat['distanse']}m - Startnummer: {$resultat['startnummer']} - Resultat: {$resultat['resultat']} sek - Plassering: {$resultat['plassering']}"; ?>
-        </li>
+        <p>
+            <?php echo "{$resultat['dato']} - {$resultat['ovelse']} - Sted: {$resultat['sted']} - Distanse: {$resultat['distanse']}m - Startnummer: {$resultat['startnummer']} - Resultat: {$resultat['resultat']} sek - Plassering: {$resultat['plassering']}"; ?>
+        </p>
         <?php endforeach; ?>
-    </ul>
+        <?php else: ?>
+        <p>Du har ingen registrerte friidrettsresultater.</p>
+        <?php endif; ?>
+    </div>
 
-    <h3>Dine Bootcamp-resultater</h3>
-    <ul>
+    <div class="section-box">
+        <h3>Dine Bootcamp-resultater</h3>
+        <?php if (!empty($bootcamp_resultater)): ?>
         <?php foreach ($bootcamp_resultater as $resultat): ?>
-        <li><?php echo "{$resultat['dato']} - {$resultat['ovelse']} - Sted: {$resultat['sted']} - Intensitet: {$resultat['intensitet']} - Prestasjon: {$resultat['prestasjon']}"; ?>
-        </li>
+        <p>
+            <?php echo "{$resultat['dato']} - {$resultat['ovelse']} - Sted: {$resultat['sted']} - Intensitet: {$resultat['intensitet']} - Prestasjon: {$resultat['prestasjon']}"; ?>
+        </p>
         <?php endforeach; ?>
-    </ul>
+        <?php else: ?>
+        <p>Du har ingen registrerte bootcamp-resultater.</p>
+        <?php endif; ?>
+    </div>
 
     <h3>Dine Betalinger</h3>
     <?php if (!empty($betalinger)): ?>
@@ -206,16 +270,19 @@ try {
         </tr>
         <?php foreach ($betalinger as $betaling): ?>
         <?php $status_klasse = match ($betaling['status']) {
-            'ventende' => 'status-ventende',
-            'fullført', 'betalt' => 'status-betalt',
-            'avbrutt', 'uaktiv' => 'status-avbrutt',
-            default => '',
-        }; ?>
+            'ventende' =>
+      'status-ventende', 'fullført', 'betalt' => 'status-betalt', 'avbrutt',
+      'uaktiv' => 'status-avbrutt', default => '', }; ?>
         <tr>
             <td><?php echo htmlspecialchars($betaling['betaling_id']); ?></td>
-            <td><?php echo htmlspecialchars($betaling['belop']); ?> kr</td>
+            <td>
+                <?php echo htmlspecialchars($betaling['belop']); ?>
+                kr
+            </td>
             <td><?php echo htmlspecialchars($betaling['betalingsfrist']); ?></td>
-            <td class="<?php echo $status_klasse; ?>"><?php echo htmlspecialchars($betaling['status']); ?></td>
+            <td class="<?php echo $status_klasse; ?>">
+                <?php echo htmlspecialchars($betaling['status']); ?>
+            </td>
             <td><?php echo htmlspecialchars($betaling['kontonummer']); ?></td>
             <td><?php echo htmlspecialchars($betaling['kid_nr']); ?></td>
             <td><?php echo substr($betaling['fakturadato'], 0, 10); ?></td>
@@ -227,7 +294,7 @@ try {
     <?php endif; ?>
 
     <form method="POST" onsubmit="return confirm('Er du sikker på at du vil avslutte medlemskapet ditt?');">
-        <input type="hidden" name="avslutt_medlemskap" value="1">
+        <input type="hidden" name="avslutt_medlemskap" value="1" />
         <button type="submit" class="avslutt-btn">Avslutt medlemskap</button>
     </form>
 
