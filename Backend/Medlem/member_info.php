@@ -177,6 +177,27 @@ try {
         color: #2c3e50;
     }
 
+    .center-text {
+        text-align: center;
+    }
+
+    .logout-btn {
+        background-color: #c0392b;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        text-decoration: none;
+        font-weight: bold;
+        display: inline-block;
+        transition: background-color 0.3s ease;
+    }
+
+    .logout-btn:hover {
+        background-color: #e74c3c;
+    }
+
     .logout-link {
         margin-top: 30px;
         display: inline-block;
@@ -185,7 +206,7 @@ try {
 </head>
 
 <body>
-    <h2>
+    <h2 class="center-text">
         Velkommen,
         <?php echo htmlspecialchars($navn); ?>!
     </h2>
@@ -298,7 +319,9 @@ try {
         <button type="submit" class="avslutt-btn">Avslutt medlemskap</button>
     </form>
 
-    <p class="logout-link"><a href="../logout.php">Logg ut</a></p>
+    <div style="margin-top: 15px">
+        <a href="../logout.php" class="logout-btn">Logg ut</a>
+    </div>
 </body>
 
 </html>
