@@ -2,18 +2,23 @@
 session_start();
 require __DIR__ . '/../supabase_connect.php';
 
+// 1) Hent søk og sidetall
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
-$limit  = 20;
-$page   = isset($_GET['page']) ? max((int)$_GET['page'], 1) : 1;
+$page   = isset($_GET['page'])   ? max((int)$_GET['page'], 1) : 1;
+
+// 2) Sett limit = 10, regn ut offset
+$limit  = 10;
 $offset = ($page - 1) * $limit;
 
+// 3) Bygg WHERE‐bit om søk er utført
 $where  = '';
 $params = [];
 if ($search !== '') {
-    $where            = "WHERE CAST(trener_id AS TEXT) LIKE :f OR navn ILIKE :f";
-    $params[':f']     = "%{$search}%";
+    $where        = "WHERE CAST(trener_id AS TEXT) LIKE :f OR navn ILIKE :f";
+    $params[':f'] = "%{$search}%";
 }
 
+// 4) Tell opp totalen (for å finne antall sider)
 $countStmt = $pdo->prepare("SELECT COUNT(*) FROM Trenere $where");
 foreach ($params as $k => $v) {
     $countStmt->bindValue($k, $v, PDO::PARAM_STR);
@@ -22,6 +27,7 @@ $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
 $totalPages = (int)ceil($totalCount / $limit);
 
+// 5) Hent de 10 radene for aktuell side
 $stmt = $pdo->prepare("
     SELECT *
       FROM Trenere
@@ -37,6 +43,7 @@ $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 ?>
+
 <!DOCTYPE html>
 <html lang="no">
 
@@ -358,6 +365,21 @@ form {
     width: 100%;
     margin-bottom: 10px;
   }
+  /* Sikrer at både aktive og inaktive side-linker får lik størrelse */
+.pagination .page-item .page-link {
+  /* Juster disse etter ønsket størrelse */
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  /* Sentrerer tallet horisontalt og vertikalt */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Fjerner evt. ulik høyde fra padding */
+  line-height: 1;
+  font-size: 0.9rem;
+}
+
 
   .pagination .page-link {
     padding: 0.25rem 0.5rem;
