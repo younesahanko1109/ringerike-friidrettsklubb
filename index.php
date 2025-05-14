@@ -149,9 +149,9 @@
 
     .trainer-card {
         text-align: center;
+        transition: transform 0.3s ease;
+        position: relative;
     }
-
-
 
     .trainer-card img {
         width: 250px;
@@ -159,15 +159,23 @@
         object-fit: cover;
         border-radius: 50%;
         margin-bottom: 10px;
-        animation: popUp 1s ease-out forwards;
-        opacity: 0;
-        transform: translateY(30px) scale(0.8);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     }
 
     .trainer-card:hover img {
-        transform: scale(1.1);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        transform: scale(1.15);
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.9), 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .trainer-card p {
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    .trainer-card:hover p {
+        color: #0056b3;
+        text-decoration: underline;
     }
 
 
