@@ -338,36 +338,35 @@
 
         <div class="content-wrapper">
             <section class="content-section">
-                <h2>Om Hopp</h2>
-                <p>Hopp er en spennende og mangfoldig del av friidretten og inkluderer øvelser som lengdehopp,
-                    høydehopp, tresteg og stavsprang. Hoppøvelsene utfordrer både spenst, teknikk, styrke og
-                    koordinasjon.</p>
-                <p>I Ringerike Friidrettsklubb legger vi vekt på å skape et trygt og inkluderende miljø der barn, unge
-                    og voksne kan utvikle seg i sitt eget tempo og mestre nye ferdigheter innen de ulike
-                    hoppdisiplinene.</p>
-                <img src="Bilder/Hopp.jpg" alt="Utøver i hoppøvelse">
+                <h2>Om Hekkeløp</h2>
+                <p>Hekkeløp er en spennende gren innen friidrett som kombinerer hurtighet, rytme og koordinasjon.
+                    Utøverne løper over en rekke hekker plassert med jevne mellomrom, noe som stiller krav til både
+                    teknikk og eksplosivitet.</p>
+                <p>I Ringerike Friidrettsklubb legger vi vekt på et trygt og inkluderende miljø der barn, ungdom og
+                    voksne kan utforske hekkedistansene i sitt eget tempo og oppleve mestring og utvikling.</p>
+                <img src="Bilder/hekk_bilde.jpg" alt="Utøver i hekkeløp">
             </section>
 
             <section class="content-section">
                 <h2>Vårt Tilbud</h2>
-                <p>Vi tilbyr treningstilbud for alle nivåer – fra nybegynnere til erfarne hoppere. Våre trenere gir
-                    veiledning i både teknikk, styrke, spenst og skadeforebygging.</p>
+                <p>Vi har treningstilbud for både nybegynnere og erfarne hekkere. Våre trenere gir veiledning i teknikk,
+                    rytme, styrke og skadeforebygging – alt tilpasset utøverens nivå.</p>
                 <ul>
-                    <li>Lengdehopp, tresteg, høydehopp og stavsprang</li>
-                    <li>Tilpassede treningsgrupper etter alder og nivå</li>
-                    <li>Deltakelse i lokale og nasjonale konkurranser</li>
-                    <li>Individuell oppfølging og teknisk veiledning</li>
+                    <li>Trening i ulike hekkeløpsdistanser som 60m, 80m, 100m og 300m hekk</li>
+                    <li>Grupper tilpasset alder og ferdighetsnivå</li>
+                    <li>Mulighet for deltakelse i lokale og nasjonale stevner</li>
+                    <li>Fokus på trygg teknikk og individuell oppfølging</li>
                 </ul>
-                <img src="Bilder/Hoppe.jpg" alt="Utøver som hopper">
+                <img src="Bilder/barnehekk.jpg" alt="Barn som deltar i hekk">
             </section>
 
             <section class="content-section">
                 <h2>Hvorfor velge oss?</h2>
-                <p>Ringerike Friidrettsklubb har et sterkt fagmiljø innen hoppøvelser og tilbyr et inspirerende
-                    treningsmiljø. Vi ønsker å gi barn og ungdom en meningsfull fritid og utvikle ferdigheter som
-                    spenst, teknikk og selvtillit.</p>
-                <p>Med moderne fasiliteter og kompetente trenere legger vi til rette for at alle utøvere skal kunne nå
-                    sitt potensial – uansett om målet er å konkurrere eller å ha det gøy med friidrett.</p>
+                <p>Ringerike Friidrettsklubb har dyktige trenere med erfaring innen hekkeløp og et inkluderende
+                    treningsmiljø. Vi ønsker å skape glede, mestring og utvikling for alle våre utøvere – uavhengig av
+                    ambisjonsnivå.</p>
+                <p>Gjennom moderne fasiliteter og godt tilrettelagte treninger får alle muligheten til å utvikle
+                    teknikk, hurtighet og selvtillit – og ikke minst ha det gøy med friidrett!</p>
             </section>
         </div>
 

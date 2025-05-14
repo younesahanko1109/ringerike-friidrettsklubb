@@ -369,7 +369,7 @@
                 <p>Løping</p>
             </div>
             <div class="trainer-card" onclick="window.location.href='Frontend/hekk.php'">
-                <img src="Frontend/Bilder/om_oss.jpg" alt="Kulestøt" />
+                <img src="Frontend/Bilder/hekk.jpg" alt="Kulestøt" />
                 <p>Hekk</p>
             </div>
             <div class="trainer-card" onclick="window.location.href='Frontend/hopp.php'">
