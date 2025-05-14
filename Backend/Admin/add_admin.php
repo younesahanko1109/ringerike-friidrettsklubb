@@ -210,7 +210,7 @@
         }
     }
 </style>
-    </style>
+
 
 </head>
 
