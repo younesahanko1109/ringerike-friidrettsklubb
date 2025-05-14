@@ -358,7 +358,7 @@
                     <li>Deltakelse i lokale og nasjonale konkurranser</li>
                     <li>Individuell oppfølging og teknisk veiledning</li>
                 </ul>
-                <img src="Bilder/Hoppe.jpg" alt="Utøver som hopper">
+                <img src="Bilder/om_oss.jpg" alt="Utøver som hopper">
             </section>
 
             <section class="content-section">
