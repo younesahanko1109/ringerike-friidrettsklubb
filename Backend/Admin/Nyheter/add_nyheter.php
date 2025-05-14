@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
-    <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
+    <link rel="icon" type="image/png" href="../../../Frontend/Bilder/logo.png" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 	    <style>
         * {
@@ -299,6 +299,10 @@
                 </div>
             </div>
         </div>
+<a href="../start_side.php" class="d-block text-white px-3 mt-3">
+    <i class="fas fa-user-shield me-2"></i>Tilbake til Panel
+</a>
+
         <a href="../logout.php" class="btn btn-danger w-100 mt-4">
             <i class="fas fa-sign-out-alt me-2"></i>Logg ut
         </a>
