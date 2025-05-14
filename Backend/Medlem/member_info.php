@@ -182,7 +182,7 @@ try {
     }
 
     .logout-btn {
-        background-color: #c0392b;
+        background-color: #0056b3;
         color: white;
         padding: 10px 20px;
         border: none;
@@ -195,7 +195,8 @@ try {
     }
 
     .logout-btn:hover {
-        background-color: #e74c3c;
+        color: #0056b3;
+        background-color: #ffcc00;
     }
 
     .logout-link {
