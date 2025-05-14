@@ -229,11 +229,11 @@
                 </h2>
                 <div id="collapseMedlemmer" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
-                        <a href="add_members.php" class="d-block text-white mb-1">Legg til medlem</a>
-                        <a href="add_payment.php" class="d-block text-white mb-1">Legg til betaling</a>
-                        <a href="manage_members.php" class="d-block text-white mb-1">Administrer medlemmer</a>
-                        <a href="manage_medlem_soknad.php" class="d-block text-white mb-1">Medlemsforespørsler</a>
-                        <a href="manage_payments.php" class="d-block text-white">Administrer betalinger</a>
+                        <a href="../add_members.php" class="d-block text-white mb-1">Legg til medlem</a>
+                        <a href="../add_payment.php" class="d-block text-white mb-1">Legg til betaling</a>
+                        <a href="../manage_members.php" class="d-block text-white mb-1">Administrer medlemmer</a>
+                        <a href="../manage_medlem_soknad.php" class="d-block text-white mb-1">Medlemsforespørsler</a>
+                        <a href="../manage_payments.php" class="d-block text-white">Administrer betalinger</a>
                     </div>
                 </div>
             </div>
@@ -247,18 +247,18 @@
                 </h2>
                 <div id="collapseArrangementer" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
-                        <a href="add_arrangement.php" class="d-block text-white mb-1">Legg til arrangement</a>
-                        <a href="add_bootcamp_result.php" class="d-block text-white mb-1">Legg til Bootcamp-resultat</a>
-                        <a href="add_friidrett_result.php" class="d-block text-white mb-1">Legg til
+                        <a href="../add_arrangement.php" class="d-block text-white mb-1">Legg til arrangement</a>
+                        <a href="../add_bootcamp_result.php" class="d-block text-white mb-1">Legg til Bootcamp-resultat</a>
+                        <a href="../add_friidrett_result.php" class="d-block text-white mb-1">Legg til
                             friidrettsresultat</a>
-                        <a href="add_member_arrangement.php" class="d-block text-white mb-1">Legg til medlem i
+                        <a href="../add_member_arrangement.php" class="d-block text-white mb-1">Legg til medlem i
                             arrangement</a>
-                        <a href="manage_arrangement.php" class="d-block text-white mb-1">Administrer arrangement</a>
-                        <a href="manage_bootcamp_result.php" class="d-block text-white mb-1">Administrer
+                        <a href="../manage_arrangement.php" class="d-block text-white mb-1">Administrer arrangement</a>
+                        <a href="../manage_bootcamp_result.php" class="d-block text-white mb-1">Administrer
                             Bootcamp-resultat</a>
-                        <a href="manage_friidrett_result.php" class="d-block text-white mb-1">Administrer
+                        <a href="../manage_friidrett_result.php" class="d-block text-white mb-1">Administrer
                             friidrettsresultat</a>
-                        <a href="manage_member_arrangement.php" class="d-block text-white">Administrer deltakere</a>
+                        <a href="../manage_member_arrangement.php" class="d-block text-white">Administrer deltakere</a>
                     </div>
                 </div>
             </div>
@@ -272,12 +272,12 @@
                 </h2>
                 <div id="collapseGrupper" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
-                        <a href="add_trener.php" class="d-block text-white mb-1">Legg til trener</a>
-                        <a href="add_treningsgruppe.php" class="d-block text-white mb-1">Legg til treningsgruppe</a>
-                        <a href="manage_trenere.php" class="d-block text-white mb-1">Administrer trenere</a>
-                        <a href="manage_treningsgrupper_oversikt.php"
+                        <a href="../add_trener.php" class="d-block text-white mb-1">Legg til trener</a>
+                        <a href="../add_treningsgruppe.php" class="d-block text-white mb-1">Legg til treningsgruppe</a>
+                        <a href="../manage_trenere.php" class="d-block text-white mb-1">Administrer trenere</a>
+                        <a href="../manage_treningsgrupper_oversikt.php"
                             class="d-block text-white mb-1">Treningsgruppeoversikt</a>
-                        <a href="manage_treningsgrupper.php" class="d-block text-white">Administrer treningsgrupper</a>
+                        <a href="../manage_treningsgrupper.php" class="d-block text-white">Administrer treningsgrupper</a>
                     </div>
                 </div>
             </div>
@@ -291,10 +291,10 @@
                 </h2>
                 <div id="collapseAdmin" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
-                        <a href="add_admin.php" class="d-block text-white mb-1">Legg til admin</a>
-                        <a href="Nyheter/add_nyheter.php" class="d-block text-white mb-1">Legg til nyhet</a>
-                        <a href="manage_admin.php" class="d-block text-white mb-1">Administrer admin</a>
-                        <a href="Nyheter/manage_nyheter.php" class="d-block text-white">Administrer nyheter</a>
+                        <a href="../add_admin.php" class="d-block text-white mb-1">Legg til admin</a>
+                        <a href="add_nyheter.php" class="d-block text-white mb-1">Legg til nyhet</a>
+                        <a href="../manage_admin.php" class="d-block text-white mb-1">Administrer admin</a>
+                        <a href="manage_nyheter.php" class="d-block text-white">Administrer nyheter</a>
                     </div>
                 </div>
             </div>
