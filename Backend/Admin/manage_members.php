@@ -11,14 +11,20 @@ $limit  = 10;
 $offset = ($page - 1) * $limit;
 
 // 3) Bygg WHERE‐bit om søk er utført
-$where  = '';
+// Alltid kun aktive medlemmer
+$whereParts = ["Medlemmer.status = 'aktiv'"];
 $params = [];
+
 if ($search !== '') {
-    $where        = "WHERE CAST(medlem_id AS TEXT) LIKE :f OR navn ILIKE :f";
-    $params[':f'] = "%{$search}%";
+    $whereParts[]       = "(CAST(Medlemmer.medlem_id AS TEXT) LIKE :f OR Medlemmer.navn ILIKE :f)";
+    $params[':f']       = "%{$search}%";
 }
 
-// 4) Tell opp totalen (for å finne antall sider)
+// Slå sammen til én WHERE-streng
+$where = 'WHERE ' . implode(' AND ', $whereParts);
+
+
+// Tell opp totalen (for å finne antall sider)
 $countStmt = $pdo->prepare("SELECT COUNT(*) FROM Medlemmer $where");
 foreach ($params as $k => $v) {
     $countStmt->bindValue($k, $v, PDO::PARAM_STR);
@@ -27,12 +33,13 @@ $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
 $totalPages = (int)ceil($totalCount / $limit);
 
-// 5) Hent de 10 radene for aktuell side
+// Hent ut radene for siden
 $stmt = $pdo->prepare("
-    SELECT *
+    SELECT Medlemmer.*, Treningsgrupper.kull
       FROM Medlemmer
+      LEFT JOIN Treningsgrupper USING(gruppe_id)
     $where
-  ORDER BY medlem_id ASC
+    ORDER BY Medlemmer.medlem_id ASC
     LIMIT :limit
    OFFSET :offset
 ");
@@ -42,6 +49,7 @@ foreach ($params as $k => $v) {
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
+
 ?>
 <!DOCTYPE html>
 <html lang="no">
