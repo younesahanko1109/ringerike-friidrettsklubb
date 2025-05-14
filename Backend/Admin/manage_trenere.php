@@ -2,20 +2,38 @@
 session_start();
 require __DIR__ . '/../supabase_connect.php';
 
-// Paginering
-$limit = 20;
-$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-$page = max($page, 1); // Sikre gyldig side
+$search = isset($_GET['search']) ? trim($_GET['search']) : '';
+$limit  = 20;
+$page   = isset($_GET['page']) ? max((int)$_GET['page'], 1) : 1;
 $offset = ($page - 1) * $limit;
 
-// Tell totalt antall trenere
-$totalCount = $pdo->query("SELECT COUNT(*) FROM Trenere")->fetchColumn();
-$totalPages = ceil($totalCount / $limit);
+$where  = '';
+$params = [];
+if ($search !== '') {
+    $where            = "WHERE CAST(trener_id AS TEXT) LIKE :f OR navn ILIKE :f";
+    $params[':f']     = "%{$search}%";
+}
 
-// Hent trenere for gjeldende side
-$sql = "SELECT * FROM Trenere ORDER BY trener_id ASC LIMIT :limit OFFSET :offset";
-$stmt = $pdo->prepare($sql);
-$stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+$countStmt = $pdo->prepare("SELECT COUNT(*) FROM Trenere $where");
+foreach ($params as $k => $v) {
+    $countStmt->bindValue($k, $v, PDO::PARAM_STR);
+}
+$countStmt->execute();
+$totalCount = (int)$countStmt->fetchColumn();
+$totalPages = (int)ceil($totalCount / $limit);
+
+$stmt = $pdo->prepare("
+    SELECT *
+      FROM Trenere
+    $where
+  ORDER BY trener_id ASC
+    LIMIT :limit
+   OFFSET :offset
+");
+foreach ($params as $k => $v) {
+    $stmt->bindValue($k, $v, PDO::PARAM_STR);
+}
+$stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 ?>
@@ -30,228 +48,330 @@ $stmt->execute();
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png">
-    <style>
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
+<style>
+/* Reset og grunnleggende styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f9;
-    }
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+}
 
-    body.sidebar-open .content {
-        margin-left: 260px;
-    }
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    height: 100vh;
+    width: 260px;
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px;
+    transition: left 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+}
 
-    .sidebar {
-        position: fixed;
-        left: -260px;
-        top: 0;
-        height: 100vh;
-        width: 260px;
-        background-color: #2c3e50;
-        color: white;
-        padding: 20px;
-        transition: left 0.3s ease;
-        z-index: 1000;
-        overflow-y: auto;
-        /* Scrollbar når innholdet blir for langt */
-    }
+.sidebar.active {
+    left: 0;
+}
 
-    .accordion-button:focus {
-        box-shadow: none;
-        outline: none;
-        /* Fjern blå kant når trykket */
-    }
+.sidebar h4 {
+    margin-bottom: 20px;
+    font-weight: bold;
+}
 
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 10px 0;
+    transition: color 0.3s;
+}
 
-    .sidebar {
-        position: fixed;
-        left: -260px;
-        top: 0;
-        height: 100vh;
-        width: 260px;
-        background-color: #2c3e50;
-        color: white;
-        padding: 20px;
-        transition: left 0.3s ease;
-        z-index: 1000;
-    }
+.sidebar a:hover {
+    color: #1abc9c;
+    text-decoration: underline;
+}
 
-    .sidebar.active {
-        left: 0;
-    }
+.accordion-button:focus {
+    box-shadow: none;
+    outline: none;
+}
 
-    .sidebar h4 {
-        margin-bottom: 20px;
-        font-weight: bold;
-    }
+/* HAMBURGER */
+.hamburger {
+    position: absolute;
+    top: 50px;
+    left: 20px;
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1101;
+    cursor: pointer;
+}
 
-    .sidebar a {
-        display: block;
-        color: white;
-        text-decoration: none;
-        padding: 10px 0;
-        transition: 0.3s;
-    }
+.hamburger.hidden {
+    display: none;
+}
 
-    .sidebar a:hover {
-        color: #1abc9c;
-        text-decoration: underline;
-    }
+/* FLYTT INNHOLD NÅR SIDEBAR ÅPNES */
+.sidebar.active ~ .content {
+    margin-left: 260px;
+}
 
-    .hamburger {
-        position: fixed;
-        top: 10px;
-        left: 10px;
-        background-color: #2c3e50;
-        color: white;
-        border: none;
-        padding: 10px;
-        border-radius: 5px;
-        z-index: 1101;
-        /* Viktig for mobilvisning */
-        cursor: pointer;
-    }
+/* INNHOLD */
+.content {
+    margin-left: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    transition: margin-left 0.3s ease;
+}
 
-    .hamburger.hidden {
-        display: none;
-    }
+/* TABELLSTYLING */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+}
 
-    .content {
-        margin-left: 0;
-        padding: 20px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        flex-direction: column;
-        text-align: center;
-        transition: margin-left 0.3s ease;
-    }
+th {
+    background-color: #1abc9c;
+    color: white;
+    padding: 12px 15px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+}
 
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        background-color: white;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        border-radius: 8px;
-        overflow: hidden;
-        margin-top: 20px;
-    }
+td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
 
-    .table-wrapper {
-        width: 100%;
-        overflow-x: auto;
-    }
+td:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
 
-    th {
-        background-color: #1abc9c;
-        color: white;
-        text-align: left;
-        padding: 12px 15px;
-        font-size: 16px;
-        font-weight: bold;
-    }
+td:last-child button {
+    width: 100%;
+}
 
-    td {
-        padding: 10px 15px;
-        border-bottom: 1px solid #ddd;
-        font-size: 14px;
-    }
+/* INPUT, SELECT, BUTTON */
+input, select {
+    padding: 6px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%;
+    min-width: 160px;
+    max-width: 220px;
+    box-sizing: border-box;
+}
 
-    td:last-child {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-    }
+.button-group .btn {
+  background-color: #1abc9c !important; /* samme grønn som tabellhodet */
+  color: white !important;
+  border: none;
+  box-shadow: none;
+}
 
-    td:last-child button {
-        width: 100%;
-    }
+.button-group .btn:hover,
+.button-group .btn:focus {
+  background-color: #17a589 !important; /* litt mørkere på hover, som tabellen */
+}
 
-    input,
-    select {
-        padding: 6px;
-        margin-top: 4px;
-        border: 1px solid #ccc;
-        border-radius: 4px;
-        font-size: 14px;
-        width: 100%;
-        min-width: 160px;
-        max-width: 220px;
-        box-sizing: border-box;
-    }
+/* Legger knappene side om side */
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;        /* avstand mellom knappene */
+    margin-top: 1rem; /* litt luft over */
+}
 
-    form {
-        max-width: 600px;
-        min-width: 600px;
-        background: white;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    }
+.button-group .btn {
+    margin: 0;        /* fjerner evt. margin-top fra global knapp-styling */
+}
+/* Gjør paginerings-knappene mindre */
+.pagination .page-link {
+  padding: 0.25rem 0.5rem;  /* mindre vertikal og horisontal padding */
+  font-size: 0.875rem;      /* litt mindre tekst */
+  border-radius: 0.25rem;   /* litt slankere hjørner */
+}
 
-    button {
-        margin-top: 20px;
-        padding: 12px 20px;
-        border: none;
-        background-color: #1abc9c;
-        color: white;
-        font-size: 16px;
-        border-radius: 6px;
-        cursor: pointer;
-    }
-
-    button:hover {
-        background: #17a589;
-    }
-
-    /*ipad*/
+/* Juster også aktiv knapp om ønskelig */
+.pagination .page-item.active .page-link {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
 
 
- @media (max-width: 768px) {
-        .sidebar {
-            width: 100%;
-            left: -100%;
-            padding-top: 80px;
-        }
+/* SKJEMA */
+form {
+    max-width: 600px;
+    min-width: 600px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
 
-        .sidebar.active {
-            left: 0;
-        }
+/* SØKEFELT OG TABLE-WRAPPER */
+.table-wrapper {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+    padding-top: 1rem;
+}
 
-        .hamburger.hidden {
-            display: block;
-        }
+.table-wrapper .search-form {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0;
+    margin-bottom: 0;
+    z-index: 10;
+}
 
-        .content {
-            padding: 10px;
-            margin-left: 0 !important;
-        }
+.table-wrapper .search-form input.form-control {
+  flex: 1;                          
+  width: 40% /* overstyr faste bredder */
+  max-width: none !important;
 
-        form {
-            width: 100%;
-            max-width: 80%;
-            padding: 20px;
-        }
-				  .content {
-    /* bytt ut justify-content: center slik at innholdet ikke lenger er vertikalt sentrert */
-    justify-content: flex-start !important;
-    /* gi mer topp-padding for å skyve alt ned */
-    padding-top: 50px !important;
+    border-radius: 4px;
+    background: white;
+}
+
+.table-wrapper .search-form button,
+.table-wrapper .search-form .btn {
+    margin-top: 0;
+}
+/* RESPONSIVE BRYTPUNKTER */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 
-        /* 👇 Legg til her */
-        .content h2 {
-            margin-top: 60px;
-        }
-    }
+  /* === SIDEBAR & HAMBURGER === */
+  .sidebar {
+    width: 100%;
+    left: -100%;
+    padding-top: 100px; /* fra bilde 1 */
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .hamburger {
+    top: 35px;
+    left: 16px; /* 👈 NYTT: for å kontrollere horisontal plassering */
+  }
+
+  .hamburger.hidden {
+    display: block;
+  }
+
+  /* === INNHOLD === */
+  .content {
+    padding: 10px;
+    margin-left: 0 !important;
+    justify-content: flex-start !important;  /* fra bilde 1 */
+    padding-top: 50px !important;            /* fra bilde 1 */
+  }
+
+  .content h2 {
+    margin-top: 60px; /* fra bilde 1 */
+  }
+
+  form {
+    width: 100%;
+    max-width: 90%;
+    padding: 20px;
+  }
+
+  /* === SØKEFELT UNDER TITTEL === */
+  .table-wrapper {
+    padding-top: 0.5rem;
+    overflow-x: auto;
+  }
+
+  .table-wrapper .search-form {
+    position: static !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    margin: 1rem 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .table-wrapper .search-form.d-flex {
+    justify-content: flex-start !important;
+  }
+
+  .table-wrapper .search-form input.form-control {
+    flex: none;
+    width: 200px !important;
+    max-width: 60% !important;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+.table-wrapper .search-form .btn {
+  flex: none;
+  width: auto !important;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.9rem;
+  margin-top: 12px; /* 👈 dytt knappen litt ned */
+  white-space: nowrap;
+}
+
+  .content .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .pagination .page-link {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+
+
 </style>
-    </style>
+
+
+
+   
 </head>
 
 <body>
@@ -348,16 +468,30 @@ $stmt->execute();
 
     <div class="content">
         <h2>Administrer Trenere</h2>
+<div class="table-wrapper">
+  <form method="get" class="search-form d-flex justify-content-end">
+    <input
+      type="text"
+      name="search"
+      value="<?= htmlspecialchars($search) ?>"
+      placeholder="Søk på ID eller navn…"
+      class="form-control form-control-sm"
+    >
+    <button type="submit" class="btn btn-sm btn-primary">Søk</button>
+    <?php if ($search !== ''): ?>
+      <a href="manage_trenere.php" class="btn btn-sm btn-secondary">Vis alle</a>
+    <?php endif; ?>
+  </form>
+
+<div class="table-wrapper">
+
         <?php
         if (isset($_SESSION['error'])) {
             echo "<p style='color:red; font-weight:bold;'>" . htmlspecialchars($_SESSION['error']) . "</p>";
             unset($_SESSION['error']);
         }
 
-        require __DIR__ . '/../supabase_connect.php';
 
-        $sql = "SELECT * FROM Trenere ORDER BY trener_id ASC";
-        $stmt = $pdo->query($sql);
         ?>
 
         <div class="table-wrapper">
@@ -440,11 +574,13 @@ $stmt->execute();
 
 
 
-        <br>
-        <a href="add_trener.php"><button>Tilbake til Legg til Trener</button></a>
-        <br>
-        <a href="start_side.php"><button>Tilbake til forsiden</button></a>
-    </div>
+
+<div class="button-group">
+  <a href="add_trener.php" class="btn btn-primary">Tilbake til Legg til Trener</a>
+  <a href="start_side.php" class="btn btn-primary">Tilbake til forsiden</a>
+</div>
+
+
 
     <script>
     const sidebar = document.getElementById("sidebar");
