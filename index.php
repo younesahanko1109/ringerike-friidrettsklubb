@@ -151,6 +151,8 @@
         text-align: center;
     }
 
+
+
     .trainer-card img {
         width: 250px;
         height: 250px;
@@ -160,7 +162,14 @@
         animation: popUp 1s ease-out forwards;
         opacity: 0;
         transform: translateY(30px) scale(0.8);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
+
+    .trainer-card:hover img {
+        transform: scale(1.1);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
 
     .trainer-card:nth-child(1) img {
         animation-delay: 0.5s;
