@@ -330,9 +330,6 @@
     ?>
             </select>
 
-            <label for="navn">Navn:</label>
-            <input type="text" name="navn" id="navn" readonly required>
-
 
             <label for="dato">Dato:</label>
             <input type="date" name="dato" required>
