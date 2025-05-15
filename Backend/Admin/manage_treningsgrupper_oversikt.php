@@ -159,23 +159,25 @@ session_start();
       border-radius: 5px;
   }
 
-  button {
-      margin-top: 15px;
-      padding: 10px 15px;
-      border: none;
-      background-color: #1abc9c;
-      color: white;
-      font-size: 16px;
-      border-radius: 5px;
-      cursor: pointer;
-  }
-
-  button:hover {
-      background: #17a589;
-  }
-  .content h2 {
-  margin-bottom: 0.5rem;
+.button-group {
+  display: flex;
+  justify-content: center;   /* sentrerer knappen */
+  gap: 1rem;                 /* om du legger til flere knapper */
+  margin-top: 1rem;          /* litt luft over */
 }
+
+.button-group .btn {
+  background-color: #1abc9c !important;
+  color: white !important;
+  border: none;
+  box-shadow: none;
+}
+
+.button-group .btn:hover,
+.button-group .btn:focus {
+  background-color: #17a589 !important;
+}
+
 
 /* --- Innholdscontainer --- */
 .content {
@@ -193,7 +195,7 @@ session_start();
 .content .table-wrapper {
   width: 100%;
   /* mer luft over/below */
-  margin: 1.5rem auto 3rem;
+  margin: 0.5rem auto 5rem;
   overflow-x: auto;
 }
 
@@ -217,29 +219,145 @@ session_start();
   text-align: center;  
 }
 
-
-/* --- Mobil: gjør tabellene scrollbare --- */
+/* Mobil */
 @media (max-width: 768px) {
-  .table-wrapper {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Flytende knappbredde */
+  .button-group .btn,
+  .btn-back {
+    width: auto !important;      /* fjern 100%-tvang */
+    max-width: 200px;             /* begrens bredden */
+    margin: 1rem auto !important; /* vertikale marger og auto-sentrering */
+    display: block;               /* la auto-margin fungere */
+    padding: 0.75rem 1.25rem !important; /* litt mer padding */
+    border-radius: 0.375rem !important;  /* rundere hjørner */
+  }
+
+  /* === SIDEBAR & HAMBURGER === */
+  .sidebar {
     width: 100%;
+    left: -100%;
+    padding-top: 100px;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .hamburger {
+    top: 35px;
+    left: 16px;
+  }
+
+  .hamburger.hidden {
+    display: block;
+  }
+
+  /* === INNHOLD === */
+  .content {
+    padding: 10px;
+    margin-left: 0 !important;
+    justify-content: flex-start !important;
+    padding-top: 50px !important;
+  }
+
+  .content h2 {
+    margin-top: 60px;
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* === SØKEFELT UNDER TITTEL === */
+  .table-wrapper {
+    padding-top: 0.5rem;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch; /* smooth på iOS */
     margin-bottom: 1.5rem;
   }
 
-  /* Sikre at cellene ikke blir altfor trange */
+  .table-wrapper .search-form {
+    position: static !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    margin: 1rem 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .table-wrapper .search-form.d-flex {
+    justify-content: flex-start !important;
+  }
+
+  .table-wrapper .search-form input.form-control {
+    flex: none;
+    width: 200px !important;
+    max-width: 60% !important;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .table-wrapper .search-form .btn {
+    flex: none;
+    width: auto !important;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.9rem;
+    margin-top: 12px;
+    white-space: nowrap;
+  }
+
+  .content .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  /* Pagination mindre */
+  .pagination .page-item .page-link {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    font-size: 0.9rem;
+  }
+
+  .pagination .page-link {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  /* Avstand mellom tabell og neste overskrift */
+  .content .table-wrapper:first-of-type {
+    margin-bottom: 1rem;
+  }
+  .content .table-wrapper + h2 {
+    margin-top: 3rem;
+  }
+
+  /* Scrollbare tabeller */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .table-wrapper table {
     width: 100%;
-    min-width: 600px;  /* juster etter antall kolonner */
+    min-width: 600px;
     border-collapse: collapse;
   }
 
   .table-wrapper th,
   .table-wrapper td {
     white-space: nowrap;
-    min-width: 120px;  /* gir litt pust mellom cellene */
+    min-width: 120px;
   }
 }
+
 
 </style>
 
@@ -417,9 +535,9 @@ session_start();
 		    </div>
 
 
-<!-- Knapp tilbake -->
-<a href="start_side.php" class="btn btn-primary btn-back">Tilbake til forsiden</a>
-
+<div class="button-group">
+  <a href="start_side.php" class="btn btn-primary">Tilbake til forsiden</a>
+</div>
     </div>
 	    <script>
     const sidebar = document.getElementById("sidebar");
