@@ -499,7 +499,7 @@ form {
           type="text"
           name="search"
           value="<?= htmlspecialchars($search) ?>"
-          placeholder="Søk på ID eller navn…"
+          placeholder="Søk etter ID"
           class="form-control form-control-sm"
           style="max-width:200px;"
         >
