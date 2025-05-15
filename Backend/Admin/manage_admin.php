@@ -58,338 +58,202 @@ $stmt->execute();
 <style>
 /* Reset og grunnleggende styling */
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
 }
 
 /* SIDEBAR */
 .sidebar {
-    position: fixed;
-    left: -260px;
-    top: 0;
-    height: 100vh;
-    width: 260px;
-    background-color: #2c3e50;
-    color: white;
-    padding: 20px;
-    transition: left 0.3s ease;
-    z-index: 1000;
-    overflow-y: auto;
+  position: fixed;
+  left: -260px;
+  top: 0;
+  height: 100vh;
+  width: 260px;
+  background-color: #2c3e50;
+  color: white;
+  padding: 20px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
 }
-
-.sidebar.active {
-    left: 0;
-}
-
-.sidebar h4 {
-    margin-bottom: 20px;
-    font-weight: bold;
-}
-
-.sidebar a {
-    display: block;
-    color: white;
-    text-decoration: none;
-    padding: 10px 0;
-    transition: color 0.3s;
-}
-
-.sidebar a:hover {
-    color: #1abc9c;
-    text-decoration: underline;
-}
-
-.accordion-button:focus {
-    box-shadow: none;
-    outline: none;
-}
+.sidebar.active { left: 0; }
+.sidebar h4 { margin-bottom: 20px; font-weight: bold; }
+.sidebar a { display: block; color: white; text-decoration: none; padding: 10px 0; transition: color 0.3s; }
+.sidebar a:hover { color: #1abc9c; text-decoration: underline; }
+.accordion-button:focus { box-shadow: none; outline: none; }
 
 /* HAMBURGER */
 .hamburger {
-    position: absolute;
-    top: 50px;
-    left: 20px;
-    background-color: #2c3e50;
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: 5px;
-    z-index: 1101;
-    cursor: pointer;
+  position: absolute;
+  top: 50px;
+  left: 20px;
+  background-color: #2c3e50;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  z-index: 1101;
+  cursor: pointer;
 }
+.hamburger.hidden { display: none; }
 
-.hamburger.hidden {
-    display: none;
-}
-
-/* FLYTT INNHOLD NÅR SIDEBAR ÅPNES */
+/* PUSH CONTENT */
 .sidebar.active ~ .content {
-    margin-left: 260px;
+  margin-left: 260px;
 }
 
-/* INNHOLD */
+/* PAGE CONTENT */
 .content {
-    margin-left: 0;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    flex-direction: column;
-    text-align: center;
-    transition: margin-left 0.3s ease;
+  margin-left: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: margin-left 0.3s ease;
+}
+.content h2 {
+  margin-bottom: 1.5rem;
 }
 
-/* TABELLSTYLING */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: white;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    border-radius: 8px;
-    overflow: hidden;
-    margin-top: 20px;
+/* TABLE WRAPPER */
+.table-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow-x: auto;
+  padding-top: 1rem;
+}
+
+/* SEARCH FORM */
+.table-wrapper .search-form {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0;
+  margin-bottom: 2rem; /* mer luft under søk */
+  z-index: 10;
+}
+
+/* TABLE STYLES */
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 2.5rem; /* flyttet ned under søk */
 }
 
 th {
-    background-color: #1abc9c;
-    color: white;
-    padding: 12px 15px;
-    font-size: 16px;
-    font-weight: bold;
-    text-align: left;
+  background-color: #1abc9c;
+  color: white;
+  padding: 12px 15px;
+  font-size: 16px;
+  text-align: left;
 }
 
 td {
-    padding: 10px 15px;
-    border-bottom: 1px solid #ddd;
-    font-size: 14px;
+  padding: 10px 15px;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
 }
 
-td:last-child {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
+/* HANDLING BUTTONS IN TABLE */
+.table-wrapper td:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.table-wrapper td:last-child .btn {
+  width: 80%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  margin-left: 20%;
 }
 
-td:last-child button {
-    width: 100%;
+/* PAGINATION */
+.pagination {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.pagination .page-link {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
 }
 
-/* INPUT, SELECT, BUTTON */
-input, select {
-    padding: 6px;
-    margin-top: 4px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-    width: 100%;
-    min-width: 160px;
-    max-width: 220px;
-    box-sizing: border-box;
+/* GLOBAL BUTTON GROUP */
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
 }
 
+/* --- Her legger vi til farge-og stil-overstyring for knappene --- */
 .button-group .btn {
-  background-color: #1abc9c !important; /* samme grønn som tabellhodet */
-  color: white !important;
+  background-color: #1abc9c !important;
+  color: white        !important;
   border: none;
   box-shadow: none;
 }
-
 .button-group .btn:hover,
 .button-group .btn:focus {
-  background-color: #17a589 !important; /* litt mørkere på hover, som tabellen */
+  background-color: #17a589 !important;
 }
 
-/* Legger knappene side om side */
-.button-group {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;        /* avstand mellom knappene */
-    margin-top: 1rem; /* litt luft over */
-}
-
-.button-group .btn {
-    margin: 0;        /* fjerner evt. margin-top fra global knapp-styling */
-}
-/* Gjør paginerings-knappene mindre */
-.pagination .page-link {
-  padding: 0.25rem 0.5rem;  /* mindre vertikal og horisontal padding */
-  font-size: 0.875rem;      /* litt mindre tekst */
-  border-radius: 0.25rem;   /* litt slankere hjørner */
-}
-
-/* Juster også aktiv knapp om ønskelig */
-.pagination .page-item.active .page-link {
-  padding: 0.25rem 0.5rem;
-  font-size: 0.875rem;
-}
-
-
-/* SKJEMA */
-form {
-    max-width: 600px;
-    min-width: 600px;
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-}
-
-/* SØKEFELT OG TABLE-WRAPPER */
-.table-wrapper {
-    position: relative;
-    width: 100%;
-    overflow-x: auto;
-    padding-top: 1rem;
-}
-
-.table-wrapper .search-form {
-    position: absolute;
-    top: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: none !important;
-    box-shadow: none !important;
-    border: none !important;
-    padding: 0;
-    margin-bottom: 0;
-    z-index: 10;
-}
-
-.table-wrapper .search-form input.form-control {
-  flex: 1;                          
-  width: 40% /* overstyr faste bredder */
-  max-width: none !important;
-
-    border-radius: 4px;
-    background: white;
-}
-
-.table-wrapper .search-form button,
-.table-wrapper .search-form .btn {
-    margin-top: 0;
-}
-/* RESPONSIVE BRYTPUNKTER */
+/* RESPONSIVE */
 @media (max-width: 768px) {
-  html, body {
-    overflow-x: hidden;
-    max-width: 100vw;
-  }
+  html, body { overflow-x: hidden; max-width: 100vw; }
 
-  /* === SIDEBAR & HAMBURGER === */
   .sidebar {
-    width: 100%;
-    left: -100%;
-    padding-top: 100px; /* fra bilde 1 */
+    width: 100%; left: -100%; padding-top: 100px;
   }
+  .sidebar.active { left: 0; }
+  .hamburger { top: 35px; left: 16px; }
+  .hamburger.hidden { display: block; }
 
-  .sidebar.active {
-    left: 0;
-  }
-
-  .hamburger {
-    top: 35px;
-    left: 16px; /* 👈 NYTT: for å kontrollere horisontal plassering */
-  }
-
-  .hamburger.hidden {
-    display: block;
-  }
-
-  /* === INNHOLD === */
   .content {
     padding: 10px;
     margin-left: 0 !important;
-    justify-content: flex-start !important;  /* fra bilde 1 */
-    padding-top: 50px !important;            /* fra bilde 1 */
+    padding-top: 50px !important;
   }
+  .content h2 { margin-bottom: 1rem; }
 
-  .content h2 {
-    margin-top: 60px; /* fra bilde 1 */
-  }
-
-  form {
-    width: 100%;
-    max-width: 90%;
-    padding: 20px;
-  }
-
-  /* === SØKEFELT UNDER TITTEL === */
   .table-wrapper {
-    padding-top: 0.5rem;
-    overflow-x: auto;
+    padding-top: 2rem;
   }
-
   .table-wrapper .search-form {
     position: static !important;
     width: 100% !important;
-    display: flex !important;
-    flex-wrap: wrap;
-    justify-content: flex-start !important;
     margin: 1rem 0;
-    background: none;
-    box-shadow: none;
   }
-
-  .table-wrapper .search-form.d-flex {
-    justify-content: flex-start !important;
+  .table-wrapper table {
+    margin-top: 1rem;
   }
-
-  .table-wrapper .search-form input.form-control {
-    flex: none;
-    width: 200px !important;
-    max-width: 60% !important;
-    padding: 0.375rem 0.75rem;
-    font-size: 0.9rem;
-  }
-
-.table-wrapper .search-form .btn {
-  flex: none;
-  width: auto !important;
-  padding: 0.375rem 0.75rem;
-  font-size: 0.9rem;
-  margin-top: 12px; /* 👈 dytt knappen litt ned */
-  white-space: nowrap;
-}
-
-  .content .btn {
+  .table-wrapper td:last-child .btn {
     width: 100%;
-    margin-bottom: 10px;
-  }
-  /* Sikrer at både aktive og inaktive side-linker får lik størrelse */
-.pagination .page-item .page-link {
-  /* Juster disse etter ønsket størrelse */
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  /* Sentrerer tallet horisontalt og vertikalt */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Fjerner evt. ulik høyde fra padding */
-  line-height: 1;
-  font-size: 0.9rem;
-}
-
-
-  .pagination .page-link {
-    padding: 0.25rem 0.5rem;
-    font-size: 0.75rem;
+    margin-left: 0;
   }
 }
-
-
-
 </style>
+
 
 
 
@@ -413,11 +277,11 @@ form {
                 </h2>
                 <div id="collapseMedlemmer" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
-                        <a href="add_members.php" class="d-block text-white mb-1">Legg til medlem</a>
-                        <a href="add_payment.php" class="d-block text-white mb-1">Legg til betaling</a>
-                        <a href="manage_members.php" class="d-block text-white mb-1">Administrer medlemmer</a>
+                        <a href="add_members.php" class="d-block text-white mb-1">Legg til Medlem</a>
+                        <a href="add_payment.php" class="d-block text-white mb-1">Legg til Betaling</a>
+                        <a href="manage_members.php" class="d-block text-white mb-1">Administrer Medlemmer</a>
                         <a href="manage_medlem_soknad.php" class="d-block text-white mb-1">Medlemsforespørsler</a>
-                        <a href="manage_payments.php" class="d-block text-white">Administrer betalinger</a>
+                        <a href="manage_payments.php" class="d-block text-white">Administrer Betalinger</a>
                     </div>
                 </div>
             </div>
@@ -431,17 +295,17 @@ form {
                 </h2>
                 <div id="collapseArrangementer" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
-                        <a href="add_arrangement.php" class="d-block text-white mb-1">Legg til arrangement</a>
+                        <a href="add_arrangement.php" class="d-block text-white mb-1">Legg til Arrangement</a>
                         <a href="add_bootcamp_result.php" class="d-block text-white mb-1">Legg til Bootcamp-resultat</a>
                         <a href="add_friidrett_result.php" class="d-block text-white mb-1">Legg til
-                            friidrettsresultat</a>
-                        <a href="add_member_arrangement.php" class="d-block text-white mb-1">Legg til medlem i
-                            arrangement</a>
-                        <a href="manage_arrangement.php" class="d-block text-white mb-1">Administrer arrangement</a>
+                            Friidrett-resultat</a>
+                        <a href="add_member_arrangement.php" class="d-block text-white mb-1">Legg til Medlem i
+                            Arrangement</a>
+                        <a href="manage_arrangement.php" class="d-block text-white mb-1">Administrer Arrangement</a>
                         <a href="manage_bootcamp_result.php" class="d-block text-white mb-1">Administrer
                             Bootcamp-resultat</a>
                         <a href="manage_friidrett_result.php" class="d-block text-white mb-1">Administrer
-                            friidrettsresultat</a>
+                            Friidrett-resultat</a>
                         <a href="manage_member_arrangement.php" class="d-block text-white">Administrer deltakere</a>
                     </div>
                 </div>
@@ -456,12 +320,12 @@ form {
                 </h2>
                 <div id="collapseGrupper" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
-                        <a href="add_trener.php" class="d-block text-white mb-1">Legg til trener</a>
-                        <a href="add_treningsgruppe.php" class="d-block text-white mb-1">Legg til treningsgruppe</a>
-                        <a href="manage_trenere.php" class="d-block text-white mb-1">Administrer trenere</a>
+                        <a href="add_trener.php" class="d-block text-white mb-1">Legg til Trener</a>
+                        <a href="add_treningsgruppe.php" class="d-block text-white mb-1">Legg til Treningsgruppe</a>
+                        <a href="manage_trenere.php" class="d-block text-white mb-1">Administrer Trenere</a>
                         <a href="manage_treningsgrupper_oversikt.php"
                             class="d-block text-white mb-1">Treningsgruppeoversikt</a>
-                        <a href="manage_treningsgrupper.php" class="d-block text-white">Administrer treningsgrupper</a>
+                        <a href="manage_treningsgrupper.php" class="d-block text-white">Administrer Treningsgrupper</a>
                     </div>
                 </div>
             </div>
@@ -475,10 +339,10 @@ form {
                 </h2>
                 <div id="collapseAdmin" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
-                        <a href="add_admin.php" class="d-block text-white mb-1">Legg til admin</a>
-                        <a href="Nyheter/add_nyheter.php" class="d-block text-white mb-1">Legg til nyhet</a>
-                        <a href="manage_admin.php" class="d-block text-white mb-1">Administrer admin</a>
-                        <a href="Nyheter/manage_nyheter.php" class="d-block text-white">Administrer nyheter</a>
+                        <a href="add_admin.php" class="d-block text-white mb-1">Legg til Admin</a>
+                        <a href="Nyheter/add_nyheter.php" class="d-block text-white mb-1">Legg til Nyhet</a>
+                        <a href="manage_admin.php" class="d-block text-white mb-1">Administrer Admin</a>
+                        <a href="Nyheter/manage_nyheter.php" class="d-block text-white">Administrer Nyheter</a>
                     </div>
                 </div>
             </div>
@@ -489,62 +353,55 @@ form {
     </div>
 
 
-   <div class="content">
-    <h2>Administrer Administratorer</h2>
 
-    <div class="table-wrapper">
-      <form method="get" class="search-form d-flex justify-content-end mb-3">
-        <input
-          type="text"
-          name="search"
-          value="<?= htmlspecialchars($search) ?>"
-          placeholder="Søk på ID, brukernavn eller e-post…"
-          class="form-control form-control-sm"
-          style="max-width:200px;"
-        >
-        <button type="submit" class="btn btn-sm btn-primary ms-2">Søk</button>
-        <?php if ($search !== ''): ?>
-          <a href="manage_administratorer.php" class="btn btn-sm btn-secondary ms-2">Vis alle</a>
-        <?php endif; ?>
-      </form>
+<div class="content">
+  <h2>Administrer Administratorer</h2>
 
-    <div class="table-wrapper">
-
-      <?php if (isset($_SESSION['error'])): ?>
-        <p style="color:red; font-weight:bold;"><?= htmlspecialchars($_SESSION['error']) ?></p>
-        <?php unset($_SESSION['error']); ?>
+  <div class="table-wrapper">
+    <!-- Søkefelt -->
+    <form method="get" class="search-form d-flex justify-content-end">
+      <input
+        type="text"
+        name="search"
+        value="<?= htmlspecialchars($search) ?>"
+        placeholder="Søk på ID, brukernavn eller e-post…"
+        class="form-control form-control-sm"
+        style="max-width:200px;"
+      >
+      <button type="submit" class="btn btn-sm btn-primary">Søk</button>
+      <?php if ($search !== ''): ?>
+        <a href="manage_administratorer.php" class="btn btn-sm btn-secondary">Vis alle</a>
       <?php endif; ?>
+    </form>
 
-    <div class="table-wrapper">
+    <!-- Feilmelding -->
+    <?php if (isset($_SESSION['error'])): ?>
+      <p style="color:red; font-weight:bold;"><?= htmlspecialchars($_SESSION['error']) ?></p>
+      <?php unset($_SESSION['error']); ?>
+    <?php endif; ?>
 
-      <table border="1">
+    <!-- Tabell -->
+    <table>
+      <thead>
         <tr>
           <th>ID</th>
           <th>Brukernavn</th>
-          <th>Passord</th>
           <th>E-post</th>
           <th>Rolle</th>
           <th>Sist innlogget</th>
           <th>Handling</th>
         </tr>
-        <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
+      </thead>
+      <tbody>
+        <?php while($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
         <tr>
-          <form action="process_administrator.php" method="POST">
-            <td><?= $row['admin_id'] ?></td>
+          <form action="process_administrator.php" method="POST" class="d-flex">
+            <td class="align-middle"><?= $row['admin_id'] ?></td>
             <td>
               <input
                 type="text"
                 name="brukernavn"
                 value="<?= htmlspecialchars($row['brukernavn']) ?>"
-                required
-                class="form-control form-control-sm"
-              >
-            </td>
-            <td>
-              <input
-                type="password"
-                name="passord"
-                value="<?= htmlspecialchars($row['passord']) ?>"
                 required
                 class="form-control form-control-sm"
               >
@@ -564,57 +421,43 @@ form {
                 <option value="super"    <?= $row['rolle']==='super'   ?'selected':'' ?>>Super</option>
               </select>
             </td>
-            <td><?= htmlspecialchars($row['sist_innlogget']) ?></td>
-            <td>
+            <td class="align-middle"><?= htmlspecialchars($row['sist_innlogget']) ?></td>
+            <td class="d-flex gap-2">
               <input type="hidden" name="admin_id" value="<?= $row['admin_id'] ?>">
-              <button
-                type="submit"
-                name="action"
-                value="update"
-                class="btn btn-warning w-100 py-2 rounded"
-                style="font-size:1rem"
-              >
-                Oppdater
-              </button>
-              <button
-                type="submit"
-                name="action"
-                value="delete"
-                class="btn btn-danger w-100 py-2 rounded mt-1"
-                style="font-size:1rem"
-                onclick="return confirm('Er du sikker på at du vil slette denne administratoren?')"
-              >
-                Slett
-              </button>
+              <button type="submit" name="action" value="update" class="btn btn-warning">Oppdater</button>
+              <button type="submit" name="action" value="delete" class="btn btn-danger" onclick="return confirm('Er du sikker?')">Slett</button>
             </td>
           </form>
         </tr>
         <?php endwhile; ?>
-      </table>
-    </div>
+      </tbody>
+    </table>
 
-    <!-- Paginering nederst -->
-    <nav aria-label="Sidepaginering" class="mt-4 w-100 d-flex justify-content-end">
+    <!-- Paginering -->
+    <nav aria-label="Sidepaginering">
       <ul class="pagination">
-        <li class="page-item <?= $page <= 1 ? 'disabled' : '' ?>">
-          <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= max(1,$page-1) ?>">Forrige</a>
+        <li class="page-item <?= $page<=1?'disabled':'' ?>">
+          <a class="page-link" href="?search=<?=urlencode($search)?>&page=<?=max(1,$page-1)?>">Forrige</a>
         </li>
-        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-        <li class="page-item <?= $i === $page ? 'active' : '' ?>">
-          <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= $i ?>"><?= $i ?></a>
+        <?php for($i=1;$i<=$totalPages;$i++): ?>
+        <li class="page-item <?=$i=== $page?'active':''?>">
+          <a class="page-link" href="?search=<?=urlencode($search)?>&page=<?=$i?>"><?=$i?></a>
         </li>
         <?php endfor; ?>
-        <li class="page-item <?= $page >= $totalPages ? 'disabled' : '' ?>">
-          <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= min($totalPages,$page+1) ?>">Neste</a>
+        <li class="page-item <?=$page>=$totalPages?'disabled':''?>">
+          <a class="page-link" href="?search=<?=urlencode($search)?>&page=<?=min($totalPages,$page+1)?>">Neste</a>
         </li>
       </ul>
     </nav>
+  </div>
+
+  <!-- Handlingsknapper -->
 
     <div class="button-group mt-4">
-      <a href="add_administrator.php" class="btn btn-primary me-2">Legg til ny administrator</a>
-      <a href="start_side.php" class="btn btn-secondary">Tilbake til forsiden</a>
-    </div>
+    <a href="add_administrator.php" class="btn btn-primary me-2">Legg til Administrator</a>
+    <a href="start_side.php" class="btn btn-secondary">Tilbake til forsiden</a>
   </div>
+</div>
   
     <script>
     const sidebar = document.getElementById("sidebar");
