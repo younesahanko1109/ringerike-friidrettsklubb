@@ -448,7 +448,7 @@ form {
                             Bootcamp-resultat</a>
                         <a href="manage_friidrett_result.php" class="d-block text-white mb-1">Administrer
                             Friidrett-resultat</a>
-                        <a href="manage_member_arrangement.php" class="d-block text-white">Administrer deltakere</a>
+                        <a href="manage_member_arrangement.php" class="d-block text-white">Administrer Deltakere</a>
                     </div>
                 </div>
             </div>

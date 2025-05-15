@@ -130,9 +130,6 @@
             cursor: pointer;
         }
 
-        button:hover {
-            background: #17a589;
-        }
 
         #message {
             display: none;
@@ -259,7 +256,7 @@
                             Bootcamp-resultat</a>
                         <a href="manage_friidrett_result.php" class="d-block text-white mb-1">Administrer
                             Friidrett-resultat</a>
-                        <a href="manage_member_arrangement.php" class="d-block text-white">Administrer deltakere</a>
+                        <a href="manage_member_arrangement.php" class="d-block text-white">Administrer Deltakere</a>
                     </div>
                 </div>
             </div>
@@ -296,23 +293,6 @@
                         <a href="Nyheter/add_nyheter.php" class="d-block text-white mb-1">Legg til Nyhet</a>
                         <a href="manage_admin.php" class="d-block text-white mb-1">Administrer Admin</a>
                         <a href="Nyheter/manage_nyheter.php" class="d-block text-white">Administrer Nyheter</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Administrator -->
-            <div class="accordion-item bg-transparent border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-white px-0" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseAdmin">
-                        Administrator
-                    </button>
-                </h2>
-                <div id="collapseAdmin" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
-                    <div class="accordion-body px-3">
-                        <a href="add_admin.php" class="d-block text-white mb-1">Legg til admin</a>
-                        <a href="Nyheter/add_nyheter.php" class="d-block text-white mb-1">Legg til nyhet</a>
-                        <a href="manage_admin.php" class="d-block text-white mb-1">Administrer admin</a>
-                        <a href="Nyheter/manage_nyheter.php" class="d-block text-white">Administrer nyheter</a>
                     </div>
                 </div>
             </div>
