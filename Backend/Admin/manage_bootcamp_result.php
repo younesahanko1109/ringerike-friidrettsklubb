@@ -14,14 +14,24 @@ $offset = ($page - 1) * $limit;
 $where  = '';
 $params = [];
 if ($search !== '') {
-    $where        = "WHERE CAST(resultat_b_id AS TEXT) LIKE :f OR navn ILIKE :f";
+    $clauses = [];
+    // Hvis kun siffer, match eksakt ID
+    if (ctype_digit($search)) {
+        $clauses[] = 'resultat_b_id = :idExact';
+        $params[':idExact'] = (int)$search;
+    }
+    // Alltid tekstsøk i navn
+    $clauses[] = 'navn ILIKE :f';
     $params[':f'] = "%{$search}%";
+
+    $where = 'WHERE ' . implode(' OR ', $clauses);
 }
 
 // 4) Tell opp totalen (for å finne antall sider)
 $countStmt = $pdo->prepare("SELECT COUNT(*) FROM Bootcampresultater $where");
 foreach ($params as $k => $v) {
-    $countStmt->bindValue($k, $v, PDO::PARAM_STR);
+    $type = $k === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR;
+    $countStmt->bindValue($k, $v, $type);
 }
 $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
@@ -37,12 +47,14 @@ $stmt = $pdo->prepare("
    OFFSET :offset
 ");
 foreach ($params as $k => $v) {
-    $stmt->bindValue($k, $v, PDO::PARAM_STR);
+    $type = $k === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR;
+    $stmt->bindValue($k, $v, $type);
 }
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 ?>
+
 <!DOCTYPE html>
 <html lang="no">
 

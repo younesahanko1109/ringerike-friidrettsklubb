@@ -10,43 +10,58 @@ $page   = isset($_GET['page'])   ? max((int)$_GET['page'], 1) : 1;
 $limit  = 10;
 $offset = ($page - 1) * $limit;
 
-// 3) Bygg WHERE-bit hvis søk er utført
+// 3) Bygg WHERE‐bit hvis søk er utført
 $whereParts = [];
 $params     = [];
+
 if ($search !== '') {
-    $whereParts[]       = "CAST(id AS TEXT) LIKE :f";
-    $params[':f']       = "%{$search}%";
+    if (ctype_digit($search)) {
+        // Eksakt ID‐match når kun tall
+        $whereParts[]        = 'id = :idExact';
+        $params[':idExact']  = (int)$search;
+    } else {
+        // Partielt søk på ID (f.eks. når man taster tekst)
+        $whereParts[]       = 'CAST(id AS TEXT) LIKE :f';
+        $params[':f']       = "%{$search}%";
+    }
 }
-$where = count($whereParts) ? 'WHERE ' . implode(' AND ', $whereParts) : '';
+
+$where = $whereParts
+    ? 'WHERE ' . implode(' AND ', $whereParts)
+    : '';
 
 // 4) Tell totalt antall treff (for å regne ut totalPages)
 $countStmt = $pdo->prepare("SELECT COUNT(*) FROM medlem_arrangement $where");
 foreach ($params as $k => $v) {
-    $countStmt->bindValue($k, $v, PDO::PARAM_STR);
+    // :idExact som INT, ellers STR
+    $type = $k === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR;
+    $countStmt->bindValue($k, $v, $type);
 }
 $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
 $totalPages = (int)ceil($totalCount / $limit);
 
 // 5) Hent radene for gjeldende side
-$stmt = $pdo->prepare("
+$sql = "
     SELECT *
       FROM medlem_arrangement
     $where
     ORDER BY id ASC
     LIMIT :limit
    OFFSET :offset
-");
+";
+$stmt = $pdo->prepare($sql);
 foreach ($params as $k => $v) {
-    $stmt->bindValue($k, $v, PDO::PARAM_STR);
+    $type = $k === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR;
+    $stmt->bindValue($k, $v, $type);
 }
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 
 // 6) Lag oppslag for dropdowns
-$medlemmer    = [];
-$mstmt         = $pdo->query("SELECT medlem_id, navn FROM medlemmer ORDER BY medlem_id");
+$medlemmer = [];
+$mstmt      = $pdo->query("SELECT medlem_id, navn FROM medlemmer ORDER BY medlem_id");
 while ($r = $mstmt->fetch(PDO::FETCH_ASSOC)) {
     $medlemmer[$r['medlem_id']] = $r['navn'];
 }
@@ -57,6 +72,7 @@ while ($r = $astmt->fetch(PDO::FETCH_ASSOC)) {
     $arrangementer[$r['arrangement_id']] = $r['type'];
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="no">
 

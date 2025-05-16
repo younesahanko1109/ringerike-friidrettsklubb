@@ -10,26 +10,39 @@ $page   = isset($_GET['page'])   ? max((int)$_GET['page'], 1) : 1;
 $limit  = 10;
 $offset = ($page - 1) * $limit;
 
-// 3) Bygg WHERE-bit hvis søk er utført
+// 3) Bygg WHERE-bit om søk er utført
 $whereParts = [];
 $params     = [];
+
 if ($search !== '') {
-    $whereParts[] = "CAST(id AS TEXT) LIKE :f";
-    $params[':f'] = "%{$search}%";
+    if (ctype_digit($search)) {
+        // Rent tall: eksakt ID-match
+        $whereParts[]        = 'tg.id = :idExact';
+        $params[':idExact']  = (int)$search;
+    } else {
+        // Tekstsøk: delvis match på trener_id eller gruppe_id
+        $whereParts[]       = '(CAST(tg.trener_id AS TEXT) LIKE :f OR CAST(tg.gruppe_id AS TEXT) LIKE :f)';
+        $params[':f']       = "%{$search}%";
+    }
 }
-$where = count($whereParts) ? 'WHERE ' . implode(' AND ', $whereParts) : '';
+
+$where = $whereParts
+    ? 'WHERE ' . implode(' AND ', $whereParts)
+    : '';
 
 // 4) Tell totalt antall treff (for å regne ut totalPages)
-$countStmt = $pdo->prepare("SELECT COUNT(*) FROM trener_gruppe $where");
+$countStmt = $pdo->prepare("SELECT COUNT(*) FROM trener_gruppe tg $where");
 foreach ($params as $k => $v) {
-    $countStmt->bindValue($k, $v, PDO::PARAM_STR);
+    // :idExact som int, :f som string
+    $type = ($k === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR);
+    $countStmt->bindValue($k, $v, $type);
 }
 $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
 $totalPages = (int)ceil($totalCount / $limit);
 
 // 5) Hent radene for gjeldende side
-$stmt = $pdo->prepare("
+$sql = "
     SELECT tg.id,
            tg.trener_id,
            tg.gruppe_id
@@ -38,9 +51,11 @@ $stmt = $pdo->prepare("
     ORDER BY tg.id ASC
     LIMIT :limit
    OFFSET :offset
-");
+";
+$stmt = $pdo->prepare($sql);
 foreach ($params as $k => $v) {
-    $stmt->bindValue($k, $v, PDO::PARAM_STR);
+    $type = ($k === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR);
+    $stmt->bindValue($k, $v, $type);
 }
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
@@ -59,6 +74,7 @@ while ($r = $gstmt->fetch(PDO::FETCH_ASSOC)) {
     $grupper[$r['gruppe_id']] = $r['kull'];
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="no">
 

@@ -11,38 +11,54 @@ $limit  = 10;
 $offset = ($page - 1) * $limit;
 
 // 3) Bygg WHERE‐bit om søk er utført
-$where  = '';
-$params = [];
+$whereParts = [];
+$params     = [];
+
 if ($search !== '') {
-    $where        = "WHERE CAST(trener_id AS TEXT) LIKE :f OR navn ILIKE :f";
-    $params[':f'] = "%{$search}%";
+    if (ctype_digit($search)) {
+        // Eksakt ID-match
+        $whereParts[]       = 'trener_id = :idExact';
+        $params[':idExact'] = (int)$search;
+    } else {
+        // Partielt søk på navn eller ID i tekst‐form
+        $whereParts[]       = 'CAST(trener_id AS TEXT) LIKE :f OR navn ILIKE :f';
+        $params[':f']       = "%{$search}%";
+    }
 }
+
+$where = $whereParts
+    ? 'WHERE ' . implode(' AND ', $whereParts)
+    : '';
 
 // 4) Tell opp totalen (for å finne antall sider)
 $countStmt = $pdo->prepare("SELECT COUNT(*) FROM Trenere $where");
 foreach ($params as $k => $v) {
-    $countStmt->bindValue($k, $v, PDO::PARAM_STR);
+    $type = $k === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR;
+    $countStmt->bindValue($k, $v, $type);
 }
 $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
 $totalPages = (int)ceil($totalCount / $limit);
 
 // 5) Hent de 10 radene for aktuell side
-$stmt = $pdo->prepare("
+$sql = "
     SELECT *
       FROM Trenere
     $where
-  ORDER BY trener_id ASC
+    ORDER BY trener_id ASC
     LIMIT :limit
    OFFSET :offset
-");
+";
+$stmt = $pdo->prepare($sql);
 foreach ($params as $k => $v) {
-    $stmt->bindValue($k, $v, PDO::PARAM_STR);
+    $type = $k === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR;
+    $stmt->bindValue($k, $v, $type);
 }
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 ?>
+
 
 <!DOCTYPE html>
 <html lang="no">

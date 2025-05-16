@@ -10,34 +10,37 @@ $page   = isset($_GET['page'])   ? max((int)$_GET['page'], 1) : 1;
 $limit  = 10;
 $offset = ($page - 1) * $limit;
 
-// 3) Bygg WHERE‐bit om søk er utført
+// 3) Bygg WHERE‐bit om søk er utført (kun eksakt betaling_id)
 $where  = '';
 $params = [];
-if ($search !== '') {
-    $where        = "WHERE CAST(betaling_id AS TEXT) LIKE :f OR CAST(medlem_id AS TEXT) LIKE :f";
-    $params[':f'] = "%{$search}%";
+if ($search !== '' && ctype_digit($search)) {
+    $where         = 'WHERE betaling_id = :idExact';
+    $params[':idExact'] = (int)$search;
 }
 
 // 4) Tell opp totalen (for å finne antall sider)
-$countStmt = $pdo->prepare("SELECT COUNT(*) FROM betalinger $where");
+$countSql = "SELECT COUNT(*) FROM betalinger $where";
+$countStmt = $pdo->prepare($countSql);
 foreach ($params as $k => $v) {
-    $countStmt->bindValue($k, $v, PDO::PARAM_STR);
+    // idExact er INT
+    $countStmt->bindValue($k, $v, PDO::PARAM_INT);
 }
 $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
 $totalPages = (int)ceil($totalCount / $limit);
 
 // 5) Hent de 10 radene for aktuell side
-$stmt = $pdo->prepare("
+$dataSql = "
     SELECT *
       FROM betalinger
     $where
     ORDER BY betaling_id ASC
     LIMIT :limit
    OFFSET :offset
-");
+";
+$stmt = $pdo->prepare($dataSql);
 foreach ($params as $k => $v) {
-    $stmt->bindValue($k, $v, PDO::PARAM_STR);
+    $stmt->bindValue($k, $v, PDO::PARAM_INT);
 }
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);

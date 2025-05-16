@@ -14,14 +14,25 @@ $offset = ($page - 1) * $limit;
 $where  = '';
 $params = [];
 if ($search !== '') {
-    $where        = "WHERE CAST(nyhet_id AS TEXT) LIKE :f OR tittel ILIKE :f";
+    $clauses = [];
+    // Dersom heltall, matcher vi eksakt ID
+    if (ctype_digit($search)) {
+        $clauses[] = 'nyhet_id = :idExact';
+        $params[':idExact'] = (int)$search;
+    }
+    // Alltid tekstsøk i tittel
+    $clauses[] = 'tittel ILIKE :f';
     $params[':f'] = "%{$search}%";
+
+    $where = 'WHERE ' . implode(' OR ', $clauses);
 }
 
 // 4) Tell opp totalen (for å finne antall sider)
 $countStmt = $pdo->prepare("SELECT COUNT(*) FROM nyheter $where");
 foreach ($params as $k => $v) {
-    $countStmt->bindValue($k, $v, PDO::PARAM_STR);
+    // :idExact bindes som int, :f som string
+    $type = ($k === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR);
+    $countStmt->bindValue($k, $v, $type);
 }
 $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
@@ -37,19 +48,21 @@ $stmt = $pdo->prepare("
    OFFSET :offset
 ");
 foreach ($params as $k => $v) {
-    $stmt->bindValue($k, $v, PDO::PARAM_STR);
+    $type = ($k === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR);
+    $stmt->bindValue($k, $v, $type);
 }
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 
-// 6) Lag oppslag for admin-dropdown
+// 6) Oppslag for admin-dropdown
 $admins = [];
 $admStmt = $pdo->query("SELECT admin_id, brukernavn FROM administratorer ORDER BY admin_id");
 while ($a = $admStmt->fetch(PDO::FETCH_ASSOC)) {
     $admins[$a['admin_id']] = $a['brukernavn'];
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="no">
 

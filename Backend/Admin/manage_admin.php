@@ -141,7 +141,7 @@ body {
 .table-wrapper {
   position: relative;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   overflow-x: auto;
   padding-top: 1rem;
@@ -363,6 +363,10 @@ td {
                 </div>
             </div>
         </div>
+				<a href="start_side.php" class="d-block text-white px-3 mt-3">
+    <i class="fas fa-user-shield me-2"></i>Tilbake til Panel
+</a>
+
         <a href="../logout.php" class="btn btn-danger w-100 mt-4">
             <i class="fas fa-sign-out-alt me-2"></i>Logg ut
         </a>
@@ -430,13 +434,14 @@ td {
                 class="form-control form-control-sm"
               >
             </td>
-            <td>
-              <select name="rolle" class="form-select form-select-sm">
-                <option value="standard" <?= $row['rolle']==='standard'?'selected':'' ?>>Standard</option>
-                <option value="admin"    <?= $row['rolle']==='admin'   ?'selected':'' ?>>Admin</option>
-                <option value="super"    <?= $row['rolle']==='super'   ?'selected':'' ?>>Daglig leder</option>
-              </select>
-            </td>
+    <td>
+      <input
+        type="text"
+        name="rolle"
+        value="<?= htmlspecialchars($row['rolle']) ?>"
+        class="form-control form-control-sm"
+      >
+    </td>
             <td class="align-middle"><?= htmlspecialchars($row['sist_innlogget']) ?></td>
             <td class="d-flex gap-2">
               <input type="hidden" name="admin_id" value="<?= $row['admin_id'] ?>">

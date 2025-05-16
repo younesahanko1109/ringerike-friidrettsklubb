@@ -11,44 +11,59 @@ $limit  = 10;
 $offset = ($page - 1) * $limit;
 
 // 3) Bygg WHERE‐bit om søk er utført
-// Alltid kun ventende eller uaktive medlemmer
 $whereParts = ["Medlemmer.status IN ('ventende','uaktiv')"];
-$params = [];
+$params     = [];
 
 if ($search !== '') {
-    $whereParts[] = "(CAST(Medlemmer.medlem_id AS TEXT) LIKE :f OR Medlemmer.navn ILIKE :f)";
+    $clauses = [];
+
+    // Hvis søket er helt tall, bruk eksakt likhet på ID
+    if (ctype_digit($search)) {
+        $clauses[]          = 'Medlemmer.medlem_id = :idExact';
+        $params[':idExact'] = (int)$search;
+    }
+
+    // Alltid søk på navn med ILIKE
+    $clauses[]    = 'Medlemmer.navn ILIKE :f';
     $params[':f'] = "%{$search}%";
+
+    // Pakk inn i parentes
+    $whereParts[] = '(' . implode(' OR ', $clauses) . ')';
 }
 
-// Slå sammen til én WHERE-streng
 $where = 'WHERE ' . implode(' AND ', $whereParts);
 
 // 4) Tell opp totalen (for å finne antall sider)
-$countStmt = $pdo->prepare("SELECT COUNT(*) FROM Medlemmer $where");
-foreach ($params as $k => $v) {
-    $countStmt->bindValue($k, $v, PDO::PARAM_STR);
+$countSql = "SELECT COUNT(*) FROM Medlemmer $where";
+$countStmt = $pdo->prepare($countSql);
+foreach ($params as $key => $val) {
+    $type = $key === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR;
+    $countStmt->bindValue($key, $val, $type);
 }
 $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
 $totalPages = (int)ceil($totalCount / $limit);
 
 // 5) Hent ut radene for siden
-$stmt = $pdo->prepare("
+$sql = "
     SELECT Medlemmer.*, Treningsgrupper.kull
       FROM Medlemmer
-      LEFT JOIN Treningsgrupper USING(gruppe_id)
+      LEFT JOIN Treningsgrupper ON Medlemmer.gruppe_id = Treningsgrupper.gruppe_id
     $where
     ORDER BY Medlemmer.medlem_id ASC
     LIMIT :limit
    OFFSET :offset
-");
-foreach ($params as $k => $v) {
-    $stmt->bindValue($k, $v, PDO::PARAM_STR);
+";
+$stmt = $pdo->prepare($sql);
+foreach ($params as $key => $val) {
+    $type = $key === ':idExact' ? PDO::PARAM_INT : PDO::PARAM_STR;
+    $stmt->bindValue($key, $val, $type);
 }
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 ?>
+
 
 <!DOCTYPE html>
 <html lang="no">

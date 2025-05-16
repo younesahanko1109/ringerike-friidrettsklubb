@@ -11,30 +11,36 @@ $limit  = 10;
 $offset = ($page - 1) * $limit;
 
 // 3) Bygg WHERE‐bit om søk er utført
-// Alltid kun aktive medlemmer
 $whereParts = ["Medlemmer.status = 'aktiv'"];
-$params = [];
+$params     = [];
 
 if ($search !== '') {
-    $whereParts[]       = "(CAST(Medlemmer.medlem_id AS TEXT) LIKE :f OR Medlemmer.navn ILIKE :f)";
-    $params[':f']       = "%{$search}%";
+    if (ctype_digit($search)) {
+        // Rene tall -> eksakt match på ID
+        $whereParts[]     = "Medlemmer.medlem_id = :exact_id";
+        $params[':exact_id'] = (int)$search;
+    } else {
+        // Tekst-søk -> delvis match på navn
+        $whereParts[]      = "Medlemmer.navn ILIKE :f";
+        $params[':f']      = "%{$search}%";
+    }
 }
 
-// Slå sammen til én WHERE-streng
 $where = 'WHERE ' . implode(' AND ', $whereParts);
 
-
-// Tell opp totalen (for å finne antall sider)
-$countStmt = $pdo->prepare("SELECT COUNT(*) FROM Medlemmer $where");
+// 4) Tell opp totalen
+$countSql  = "SELECT COUNT(*) FROM Medlemmer $where";
+$countStmt = $pdo->prepare($countSql);
 foreach ($params as $k => $v) {
-    $countStmt->bindValue($k, $v, PDO::PARAM_STR);
+    $type = ($k === ':exact_id' ? PDO::PARAM_INT : PDO::PARAM_STR);
+    $countStmt->bindValue($k, $v, $type);
 }
 $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
 $totalPages = (int)ceil($totalCount / $limit);
 
-// Hent ut radene for siden
-$stmt = $pdo->prepare("
+// 5) Hent ut radene for siden
+$dataSql = "
     SELECT Medlemmer.*, Treningsgrupper.kull
       FROM Medlemmer
       LEFT JOIN Treningsgrupper USING(gruppe_id)
@@ -42,15 +48,19 @@ $stmt = $pdo->prepare("
     ORDER BY Medlemmer.medlem_id ASC
     LIMIT :limit
    OFFSET :offset
-");
+";
+$stmt = $pdo->prepare($dataSql);
 foreach ($params as $k => $v) {
-    $stmt->bindValue($k, $v, PDO::PARAM_STR);
+    $type = ($k === ':exact_id' ? PDO::PARAM_INT : PDO::PARAM_STR);
+    $stmt->bindValue($k, $v, $type);
 }
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 
+// Deretter bygger du tabellen og pagineringen videre…
 ?>
+
 <!DOCTYPE html>
 <html lang="no">
 
@@ -491,6 +501,10 @@ form {
                 </div>
             </div>
         </div>
+				<a href="start_side.php" class="d-block text-white px-3 mt-3">
+    <i class="fas fa-user-shield me-2"></i>Tilbake til Panel
+</a>
+
         <a href="../logout.php" class="btn btn-danger w-100 mt-4">
             <i class="fas fa-sign-out-alt me-2"></i>Logg ut
         </a>
