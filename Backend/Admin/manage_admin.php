@@ -14,35 +14,51 @@ $offset = ($page - 1) * $limit;
 $where  = '';
 $params = [];
 if ($search !== '') {
-    $where        = "WHERE CAST(admin_id AS TEXT) LIKE :f OR brukernavn ILIKE :f OR epost ILIKE :f";
-    $params[':f'] = "%{$search}%";
+    if (ctype_digit($search)) {
+        // Ren tall-søk -> eksakt ID
+        $where        = "WHERE admin_id = :id";
+        $params[':id'] = (int)$search;
+    } else {
+        // Tekst-søk -> delvis match på brukernavn eller epost
+        $where         = "WHERE brukernavn ILIKE :f OR epost ILIKE :f";
+        $params[':f']  = "%{$search}%";
+    }
 }
 
 // 4) Tell opp totalen (for å finne antall sider)
-$countStmt = $pdo->prepare("SELECT COUNT(*) FROM administratorer $where");
+$countSql = "SELECT COUNT(*) FROM administratorer $where";
+$countStmt = $pdo->prepare($countSql);
 foreach ($params as $k => $v) {
-    $countStmt->bindValue($k, $v, PDO::PARAM_STR);
+    // :id bindes som INT, :f som STR
+    $type = ($k === ':id' ? PDO::PARAM_INT : PDO::PARAM_STR);
+    $countStmt->bindValue($k, $v, $type);
 }
 $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
 $totalPages = (int)ceil($totalCount / $limit);
 
 // 5) Hent 10 rader for aktuell side
-$stmt = $pdo->prepare("
+$dataSql = "
     SELECT *
       FROM administratorer
     $where
     ORDER BY admin_id ASC
     LIMIT :limit
    OFFSET :offset
-");
+";
+$stmt = $pdo->prepare($dataSql);
 foreach ($params as $k => $v) {
-    $stmt->bindValue($k, $v, PDO::PARAM_STR);
+    $type = ($k === ':id' ? PDO::PARAM_INT : PDO::PARAM_STR);
+    $stmt->bindValue($k, $v, $type);
 }
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
+
+// ... så bygger du tabellen og pagineringen videre som før ...
 ?>
+
+
 <!DOCTYPE html>
 <html lang="no">
 
@@ -370,7 +386,7 @@ td {
       >
       <button type="submit" class="btn btn-sm btn-primary">Søk</button>
       <?php if ($search !== ''): ?>
-        <a href="manage_administratorer.php" class="btn btn-sm btn-secondary">Vis alle</a>
+        <a href="manage_admin.php" class="btn btn-sm btn-secondary">Vis alle</a>
       <?php endif; ?>
     </form>
 
@@ -418,7 +434,7 @@ td {
               <select name="rolle" class="form-select form-select-sm">
                 <option value="standard" <?= $row['rolle']==='standard'?'selected':'' ?>>Standard</option>
                 <option value="admin"    <?= $row['rolle']==='admin'   ?'selected':'' ?>>Admin</option>
-                <option value="super"    <?= $row['rolle']==='super'   ?'selected':'' ?>>Super</option>
+                <option value="super"    <?= $row['rolle']==='super'   ?'selected':'' ?>>Daglig leder</option>
               </select>
             </td>
             <td class="align-middle"><?= htmlspecialchars($row['sist_innlogget']) ?></td>
@@ -454,7 +470,7 @@ td {
   <!-- Handlingsknapper -->
 
     <div class="button-group mt-4">
-    <a href="add_administrator.php" class="btn btn-primary me-2">Legg til Administrator</a>
+    <a href="add_admin.php" class="btn btn-primary me-2">Legg til Administrator</a>
     <a href="start_side.php" class="btn btn-secondary">Tilbake til forsiden</a>
   </div>
 </div>

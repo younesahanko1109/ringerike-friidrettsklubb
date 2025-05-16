@@ -14,37 +14,59 @@ $offset = ($page - 1) * $limit;
 $where  = '';
 $params = [];
 if ($search !== '') {
-    $where        = "WHERE CAST(arrangement_id AS TEXT) LIKE :f";
-    $params[':f'] = "%{$search}%";
+    if (ctype_digit($search)) {
+        // Eksakt match på ID
+        $where        = "WHERE a.arrangement_id = :id";
+        $params[':id'] = (int)$search;
+    } else {
+        // Delvis match på trenernavn
+        $where        = "WHERE t.navn ILIKE :f";
+        $params[':f'] = "%{$search}%";
+    }
 }
 
 // 4) Tell opp totalen (for å finne antall sider)
-$countStmt = $pdo->prepare("SELECT COUNT(*) FROM arrangement $where");
+// Må telle med samme JOIN for at WHERE på t.navn gir korrekt antall
+$countSql = "
+    SELECT COUNT(*)
+      FROM arrangement a
+      JOIN trenere t USING (trener_id)
+    $where
+";
+$countStmt = $pdo->prepare($countSql);
 foreach ($params as $k => $v) {
-    $countStmt->bindValue($k, $v, PDO::PARAM_STR);
+    // ID hhv NAME søker vi som tekst eller int?
+    $type = ($k === ':id' ? PDO::PARAM_INT : PDO::PARAM_STR);
+    $countStmt->bindValue($k, $v, $type);
 }
 $countStmt->execute();
 $totalCount = (int)$countStmt->fetchColumn();
 $totalPages = (int)ceil($totalCount / $limit);
 
-// 5) Hent 10 rader for aktuell side
-$stmt = $pdo->prepare("
-    SELECT *
-      FROM arrangement
+// 5) Hent 10 rader for aktuell side, med JOIN for å få med trenernavn
+$dataSql = "
+    SELECT a.*,
+           t.navn AS trenernavn
+      FROM arrangement a
+      JOIN trenere t USING (trener_id)
     $where
-    ORDER BY arrangement_id ASC
+    ORDER BY a.arrangement_id ASC
     LIMIT :limit
    OFFSET :offset
-");
+";
+$stmt = $pdo->prepare($dataSql);
 foreach ($params as $k => $v) {
-    $stmt->bindValue($k, $v, PDO::PARAM_STR);
+    $type = ($k === ':id' ? PDO::PARAM_INT : PDO::PARAM_STR);
+    $stmt->bindValue($k, $v, $type);
 }
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 
-// 6) Oppslag for trener-dropdown
-$trenere = $pdo->query("SELECT trener_id, navn FROM trenere ORDER BY trener_id")->fetchAll(PDO::FETCH_ASSOC);
+// 6) Oppslag for trener-dropdown (uendret)
+$trenere = $pdo
+    ->query("SELECT trener_id, navn FROM trenere ORDER BY trener_id")
+    ->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="no">

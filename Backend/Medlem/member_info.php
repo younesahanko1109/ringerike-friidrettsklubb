@@ -2,88 +2,131 @@
 session_start();
 require '../supabase_connect.php';
 
+// 1) Tving PDO til å kaste unntak ved feil
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+// 2) Sjekk at brukeren er logget inn
 if (!isset($_SESSION['medlem_id'])) {
     header("Location: ../bruker_login.php");
     exit();
 }
-
 $medlem_id = $_SESSION['medlem_id'];
 
+// For å vise eventuelle feilmeldinger i toppen
+$feilmelding = null;
+$melding     = null;
+
+// --- HENT NAVN + STATUS ---
 try {
-    $status_sql = "SELECT navn, status FROM Medlemmer WHERE medlem_id = :medlem_id";
-    $stmt_status = $pdo->prepare($status_sql);
-    $stmt_status->execute([':medlem_id' => $medlem_id]);
-    $medlemsdata = $stmt_status->fetch(PDO::FETCH_ASSOC);
-    $status = $medlemsdata['status'] ?? null;
-    $navn = $medlemsdata['navn'] ?? 'ukjent medlem';
+    $stmt = $pdo->prepare("
+        SELECT navn, status 
+          FROM Medlemmer 
+         WHERE medlem_id = :medlem_id
+    ");
+    $stmt->execute([':medlem_id' => $medlem_id]);
+    $md = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$md) {
+        throw new Exception("Fant ingen rad i Medlemmer for medlem_id=$medlem_id");
+    }
+    $navn   = $md['navn'];
+    $status = $md['status'];
 } catch (Exception $e) {
-    $status = null;
-    $navn = 'ukjent medlem';
-    $feilmelding = "Kunne ikke hente medlemsstatus og navn.";
+    echo "<h2 style='color:red;'>Feil ved henting av medlemsdata:</h2>"
+       . "<pre>{$e->getMessage()}\n"
+       . print_r($pdo->errorInfo(), true)
+       . "</pre>";
+    exit;
 }
 
-$melding = null;
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['avslutt_medlemskap'])) {
+// --- HÅNDTER EVENTUELL AVSLUTT-MEDLEMSKAP ---
+if ($_SERVER['REQUEST_METHOD']==='POST' && isset($_POST['avslutt_medlemskap'])) {
     try {
         if ($status === 'uaktiv') {
             $melding = "Medlemskapet ditt er allerede avsluttet.";
         } else {
-            $update_sql = "UPDATE Medlemmer SET status = 'uaktiv' WHERE medlem_id = :medlem_id";
-            $stmt = $pdo->prepare($update_sql);
-            $stmt->execute([':medlem_id' => $medlem_id]);
+            $stmt = $pdo->prepare("UPDATE Medlemmer SET status='uaktiv' WHERE medlem_id=:mid");
+            $stmt->execute([':mid'=>$medlem_id]);
             $status = 'uaktiv';
             $melding = "Medlemskapet ditt er nå avsluttet.";
         }
     } catch (Exception $e) {
-        $melding = "Noe gikk galt under avslutning av medlemskap.";
+        $melding = "Noe gikk galt under avslutning av medlemskap: " . $e->getMessage();
     }
 }
 
+// --- HENT TRENINGSGRUPPE ---
 try {
-    $sql_friidrett = "SELECT dato, sted, ovelse, distanse, startnummer, resultat, plassering FROM FriidrettResultater WHERE medlem_id = :medlem_id";
-    $stmt_friidrett = $pdo->prepare($sql_friidrett);
-    $stmt_friidrett->execute([':medlem_id' => $medlem_id]);
-    $friidrett_resultater = $stmt_friidrett->fetchAll(PDO::FETCH_ASSOC);
-
-    $sql_bootcamp = "SELECT dato, sted, intensitet, ovelse, prestasjon FROM BootcampResultater WHERE medlem_id = :medlem_id";
-    $stmt_bootcamp = $pdo->prepare($sql_bootcamp);
-    $stmt_bootcamp->execute([':medlem_id' => $medlem_id]);
-    $bootcamp_resultater = $stmt_bootcamp->fetchAll(PDO::FETCH_ASSOC);
-
-    $sql_treningsgruppe = "SELECT Treningsgrupper.kull, Treningsgrupper.treningsdager, Treningsgrupper.beskrivelse 
-                           FROM Medlemmer 
-                           JOIN Treningsgrupper ON Medlemmer.gruppe_id = Treningsgrupper.gruppe_id 
-                           WHERE Medlemmer.medlem_id = :medlem_id";
-    $stmt_treningsgruppe = $pdo->prepare($sql_treningsgruppe);
-    $stmt_treningsgruppe->execute([':medlem_id' => $medlem_id]);
-    $treningsgruppe = $stmt_treningsgruppe->fetch(PDO::FETCH_ASSOC);
-
-    $sql_arrangement = "SELECT a.navn, a.dato, a.tid, a.sted, a.type, a.beskrivelse
-                        FROM arrangement a
-                        JOIN medlem_arrangement ma ON a.arrangement_id = ma.arrangement_id
-                        WHERE ma.medlem_id = :medlem_id
-                        ORDER BY a.dato ASC";
-    $stmt_arrangement = $pdo->prepare($sql_arrangement);
-    $stmt_arrangement->execute([':medlem_id' => $medlem_id]);
-    $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
-
+    $stmt = $pdo->prepare("
+        SELECT g.kull, g.treningsdager, g.beskrivelse
+          FROM Medlemmer m
+          JOIN Treningsgrupper g ON m.gruppe_id=g.gruppe_id
+         WHERE m.medlem_id=:mid
+    ");
+    $stmt->execute([':mid'=>$medlem_id]);
+    $treningsgruppe = $stmt->fetch(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
-    $friidrett_resultater = [];
-    $bootcamp_resultater = [];
+    $feilmelding = "Feil under henting av treningsgruppe: " . $e->getMessage();
     $treningsgruppe = null;
-    $arrangementer = [];
-    $feilmelding = "Feil under henting av resultater.";
 }
 
+// --- HENT ARRANGEMENTER ---
+// fjernet a.navn fra SELECT-listen
 try {
-    $sql_betalinger = "SELECT * FROM betalinger WHERE medlem_id = :medlem_id ORDER BY betalingsfrist DESC";
-    $stmt_betalinger = $pdo->prepare($sql_betalinger);
-    $stmt_betalinger->execute([':medlem_id' => $medlem_id]);
-    $betalinger = $stmt_betalinger->fetchAll(PDO::FETCH_ASSOC);
+    $stmt = $pdo->prepare("
+        SELECT a.dato, a.tid, a.sted, a.type, a.beskrivelse
+          FROM arrangement a
+          JOIN medlem_arrangement ma ON a.arrangement_id=ma.arrangement_id
+         WHERE ma.medlem_id=:mid
+         ORDER BY a.dato ASC
+    ");
+    $stmt->execute([':mid'=>$medlem_id]);
+    $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
+    $feilmelding = "Feil under henting av arrangementer: " . $e->getMessage();
+    $arrangementer = [];
+}
+
+// --- HENT FRIIDRETT ---
+try {
+    $stmt = $pdo->prepare("
+        SELECT dato, sted, ovelse, distanse, startnummer, resultat, plassering
+          FROM FriidrettResultater
+         WHERE medlem_id=:mid
+    ");
+    $stmt->execute([':mid'=>$medlem_id]);
+    $friidrett_resultater = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (Exception $e) {
+    $feilmelding = "Feil under henting av friidrettsresultater: " . $e->getMessage();
+    $friidrett_resultater = [];
+}
+
+// --- HENT BOOTCAMP ---
+try {
+    $stmt = $pdo->prepare("
+        SELECT dato, sted, intensitet, ovelse, prestasjon
+          FROM BootcampResultater
+         WHERE medlem_id=:mid
+    ");
+    $stmt->execute([':mid'=>$medlem_id]);
+    $bootcamp_resultater = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (Exception $e) {
+    $feilmelding = "Feil under henting av bootcamp-resultater: " . $e->getMessage();
+    $bootcamp_resultater = [];
+}
+
+// --- HENT BETALINGER ---
+try {
+    $stmt = $pdo->prepare("
+        SELECT * 
+          FROM betalinger 
+         WHERE medlem_id=:mid
+         ORDER BY betalingsfrist DESC
+    ");
+    $stmt->execute([':mid'=>$medlem_id]);
+    $betalinger = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (Exception $e) {
+    $feilmelding = "Feil under henting av betalinger: " . $e->getMessage();
     $betalinger = [];
-    $feilmelding = "Kunne ikke hente betalingsinformasjon.";
 }
 ?>
 <!DOCTYPE html>
@@ -207,122 +250,96 @@ try {
 </head>
 
 <body>
-    <h2 class="center-text">
-        Velkommen,
-        <?php echo htmlspecialchars($navn); ?>!
-    </h2>
+  <h2>Velkommen, <?= htmlspecialchars($navn) ?>!</h2>
 
-    <?php if (!empty($melding)): ?>
-    <p class="melding"><?php echo htmlspecialchars($melding); ?></p>
-    <?php endif; ?>
-    <?php if (!empty($feilmelding)): ?>
-    <p class="melding"><?php echo htmlspecialchars($feilmelding); ?></p>
-    <?php endif; ?>
+  <?php if ($melding): ?>
+    <p class="melding"><?= htmlspecialchars($melding) ?></p>
+  <?php endif; ?>
+  <?php if ($feilmelding): ?>
+    <p class="melding"><?= htmlspecialchars($feilmelding) ?></p>
+  <?php endif; ?>
 
-    <div class="section-box">
-        <h3>Din Treningsgruppe</h3>
-        <?php if ($treningsgruppe): ?>
-        <p>
-            <strong>Gruppenavn:</strong>
-            <?php echo $treningsgruppe['kull']; ?>
-        </p>
-        <p>
-            <strong>Treningstider:</strong>
-            <?php echo $treningsgruppe['treningsdager']; ?>
-        </p>
-        <p>
-            <strong>Beskrivelse:</strong>
-            <?php echo $treningsgruppe['beskrivelse']; ?>
-        </p>
-        <?php else: ?>
-        <p>Du er ikke registrert i en treningsgruppe.</p>
-        <?php endif; ?>
-    </div>
-
-    <div class="section-box">
-        <h3>Dine Kommende Arrangementer</h3>
-        <?php if (!empty($arrangementer)): ?>
-        <?php foreach ($arrangementer as $arr): ?>
-        <p>
-            <?php echo "{$arr['dato']} {$arr['tid']} - {$arr['navn']} - Sted: {$arr['sted']} - Type: {$arr['type']} - Beskrivelse: {$arr['beskrivelse']}"; ?>
-        </p>
-        <?php endforeach; ?>
-        <?php else: ?>
-        <p>Du har ingen registrerte arrangementer.</p>
-        <?php endif; ?>
-    </div>
-
-    <div class="section-box">
-        <h3>Dine Friidrettsresultater</h3>
-        <?php if (!empty($friidrett_resultater)): ?>
-        <?php foreach ($friidrett_resultater as $resultat): ?>
-        <p>
-            <?php echo "{$resultat['dato']} - {$resultat['ovelse']} - Sted: {$resultat['sted']} - Distanse: {$resultat['distanse']}m - Startnummer: {$resultat['startnummer']} - Resultat: {$resultat['resultat']} sek - Plassering: {$resultat['plassering']}"; ?>
-        </p>
-        <?php endforeach; ?>
-        <?php else: ?>
-        <p>Du har ingen registrerte friidrettsresultater.</p>
-        <?php endif; ?>
-    </div>
-
-    <div class="section-box">
-        <h3>Dine Bootcamp-resultater</h3>
-        <?php if (!empty($bootcamp_resultater)): ?>
-        <?php foreach ($bootcamp_resultater as $resultat): ?>
-        <p>
-            <?php echo "{$resultat['dato']} - {$resultat['ovelse']} - Sted: {$resultat['sted']} - Intensitet: {$resultat['intensitet']} - Prestasjon: {$resultat['prestasjon']}"; ?>
-        </p>
-        <?php endforeach; ?>
-        <?php else: ?>
-        <p>Du har ingen registrerte bootcamp-resultater.</p>
-        <?php endif; ?>
-    </div>
-
-    <h3>Dine Betalinger</h3>
-    <?php if (!empty($betalinger)): ?>
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Beløp</th>
-            <th>Betalingsfrist</th>
-            <th>Status</th>
-            <th>Kontonummer</th>
-            <th>KID-nr</th>
-            <th>Fakturadato</th>
-        </tr>
-        <?php foreach ($betalinger as $betaling): ?>
-        <?php $status_klasse = match ($betaling['status']) {
-            'ventende' =>
-      'status-ventende', 'fullført', 'betalt' => 'status-betalt', 'avbrutt',
-      'uaktiv' => 'status-avbrutt', default => '', }; ?>
-        <tr>
-            <td><?php echo htmlspecialchars($betaling['betaling_id']); ?></td>
-            <td>
-                <?php echo htmlspecialchars($betaling['belop']); ?>
-                kr
-            </td>
-            <td><?php echo htmlspecialchars($betaling['betalingsfrist']); ?></td>
-            <td class="<?php echo $status_klasse; ?>">
-                <?php echo htmlspecialchars($betaling['status']); ?>
-            </td>
-            <td><?php echo htmlspecialchars($betaling['kontonummer']); ?></td>
-            <td><?php echo htmlspecialchars($betaling['kid_nr']); ?></td>
-            <td><?php echo substr($betaling['fakturadato'], 0, 10); ?></td>
-        </tr>
-        <?php endforeach; ?>
-    </table>
+  <div class="section-box">
+    <h3>Din Treningsgruppe</h3>
+    <?php if ($treningsgruppe): ?>
+      <p><strong>Gruppenavn:</strong> <?= htmlspecialchars($treningsgruppe['kull']) ?></p>
+      <p><strong>Treningstider:</strong> <?= htmlspecialchars($treningsgruppe['treningsdager']) ?></p>
+      <p><strong>Beskrivelse:</strong> <?= htmlspecialchars($treningsgruppe['beskrivelse']) ?></p>
     <?php else: ?>
-    <p>Du har ingen registrerte betalinger.</p>
+      <p>Du er ikke registrert i en treningsgruppe.</p>
     <?php endif; ?>
+  </div>
 
-    <form method="POST" onsubmit="return confirm('Er du sikker på at du vil avslutte medlemskapet ditt?');">
-        <input type="hidden" name="avslutt_medlemskap" value="1" />
-        <button type="submit" class="avslutt-btn">Avslutt medlemskap</button>
-    </form>
+  <div class="section-box">
+    <h3>Dine Kommende Arrangementer</h3>
+    <?php if ($arrangementer): ?>
+      <?php foreach ($arrangementer as $a): ?>
+        <p>
+          <?= "{$a['dato']} {$a['tid']} – {$a['type']} (Sted: {$a['sted']}) – {$a['beskrivelse']}" ?>
+        </p>
+      <?php endforeach; ?>
+    <?php else: ?>
+      <p>Du har ingen registrerte arrangementer.</p>
+    <?php endif; ?>
+  </div>
 
-    <div style="margin-top: 15px">
-        <a href="../logout.php" class="logout-btn">Logg ut</a>
-    </div>
+  <div class="section-box">
+    <h3>Dine Friidrettsresultater</h3>
+    <?php if ($friidrett_resultater): ?>
+      <?php foreach ($friidrett_resultater as $r): ?>
+        <p>
+          <?= "{$r['dato']} – {$r['ovelse']} – Dist: {$r['distanse']}m – Resultat: {$r['resultat']} sek (Plass: {$r['plassering']})" ?>
+        </p>
+      <?php endforeach; ?>
+    <?php else: ?>
+      <p>Du har ingen registrerte friidrettsresultater.</p>
+    <?php endif; ?>
+  </div>
+
+  <div class="section-box">
+    <h3>Dine Bootcamp-resultater</h3>
+    <?php if ($bootcamp_resultater): ?>
+      <?php foreach ($bootcamp_resultater as $r): ?>
+        <p>
+          <?= "{$r['dato']} – {$r['ovelse']} – Intensitet: {$r['intensitet']} – Prestasjon: {$r['prestasjon']}" ?>
+        </p>
+      <?php endforeach; ?>
+    <?php else: ?>
+      <p>Du har ingen registrerte bootcamp-resultater.</p>
+    <?php endif; ?>
+  </div>
+
+  <div class="section-box">
+    <h3>Dine Betalinger</h3>
+    <?php if ($betalinger): ?>
+      <table>
+        <tr>
+          <th>ID</th><th>Beløp</th><th>Frist</th><th>Status</th><th>KID</th><th>Fakturadato</th>
+        </tr>
+        <?php foreach ($betalinger as $b): ?>
+          <tr>
+            <td><?= htmlspecialchars($b['betaling_id']) ?></td>
+            <td><?= htmlspecialchars($b['belop']) ?> kr</td>
+            <td><?= htmlspecialchars($b['betalingsfrist']) ?></td>
+            <td><?= htmlspecialchars($b['status']) ?></td>
+            <td><?= htmlspecialchars($b['kid_nr']) ?></td>
+            <td><?= htmlspecialchars(substr($b['fakturadato'],0,10)) ?></td>
+          </tr>
+        <?php endforeach; ?>
+      </table>
+    <?php else: ?>
+      <p>Du har ingen registrerte betalinger.</p>
+    <?php endif; ?>
+  </div>
+
+  <form method="POST" onsubmit="return confirm('Avslutte medlemskap?');">
+    <button type="submit" name="avslutt_medlemskap" class="avslutt-btn">
+      Avslutt medlemskap
+    </button>
+  </form>
+
+  <p style="margin-top:2rem;">
+    <a href="../logout.php" class="logout-btn">Logg ut</a>
+  </p>
 </body>
-
 </html>

@@ -326,15 +326,7 @@ try {
                         data-bs-toggle="collapse" data-bs-target="#collapseAdmin">
                         Administrator
                     </button>
-                </h2>
-                <div id="collapseAdmin" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
-                    <div class="accordion-body px-3">
-                        <a href="add_admin.php" class="d-block text-white mb-1">Legg til Admin</a>
-                        <a href="Nyheter/add_nyheter.php" class="d-block text-white mb-1">Legg til Nyhet</a>
-                        <a href="manage_admin.php" class="d-block text-white mb-1">Administrer Admin</a>
-                        <a href="Nyheter/manage_nyheter.php" class="d-block text-white">Administrer Nyheter</a>
-                    </div>
-                </div>
+
             </div>
         </div>
 
