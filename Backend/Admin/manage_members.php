@@ -575,11 +575,7 @@ form {
                    pattern="[49][0-9]{7}"
                    title="8 sifre som starter med 4 eller 9" required>
           </td>
-          <td>
-            <input type="password" name="passord" value="<?= htmlspecialchars($row['passord']) ?>"
-                   pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
-                   title="Minst 8 tegn, én stor&nbsp;bokstav, én liten bokstav, ett tall og ett spesialtegn." required>
-          </td>
+
           <td><input type="date" name="fodselsdato" value="<?= htmlspecialchars($row['fodselsdato']) ?>" required></td>
           <td>
             <select name="gruppe_id">
