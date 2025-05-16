@@ -552,7 +552,6 @@ form {
         <th>Navn</th>
         <th>E-post</th>
         <th>Telefon</th>
-        <th>Passord</th>
         <th>Fødselsdato</th>
         <th>Treningsgruppe</th>
         <th>Registreringsdato</th>
@@ -579,10 +578,6 @@ form {
           <td><input type="tel"      name="telefon" value="<?= htmlspecialchars($row['telefon']) ?>"
                      pattern="[49][0-9]{7}"
                      title="8 sifre som starter med 4 eller 9" required></td>
-          <td><input type="password" name="passord" value="<?= htmlspecialchars($row['passord']) ?>"
-                     pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
-                     title="Minst 8 tegn, én stor bokstav, én liten bokstav, ett tall og ett spesialtegn." required>
-          </td>
           <td><input type="date" name="fodselsdato" value="<?= htmlspecialchars($row['fodselsdato']) ?>" required></td>
           <td>
             <select name="gruppe_id">

@@ -252,10 +252,8 @@ try {
     <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">
         <i class="fas fa-bars"></i>
     </button>
-
     <div class="sidebar" id="sidebar">
         <h4 class="text-white">Meny</h4>
-
         <div class="accordion accordion-flush" id="sidebarAccordion">
             <!-- Medlemmer -->
             <div class="accordion-item bg-transparent border-0">
@@ -296,7 +294,7 @@ try {
                             Bootcamp-resultat</a>
                         <a href="manage_friidrett_result.php" class="d-block text-white mb-1">Administrer
                             Friidrett-resultat</a>
-                        <a href="manage_member_arrangement.php" class="d-block text-white">Administrer Deltakere</a>
+                        <a href="manage_member_arrangement.php" class="d-block text-white">Administrer deltakere</a>
                     </div>
                 </div>
             </div>
@@ -326,11 +324,18 @@ try {
                         data-bs-toggle="collapse" data-bs-target="#collapseAdmin">
                         Administrator
                     </button>
-
+                </h2>
+                <div id="collapseAdmin" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
+                    <div class="accordion-body px-3">
+                        <a href="add_admin.php" class="d-block text-white mb-1">Legg til Admin</a>
+                        <a href="Nyheter/add_nyheter.php" class="d-block text-white mb-1">Legg til Nyhet</a>
+                        <a href="manage_admin.php" class="d-block text-white mb-1">Administrer Admin</a>
+                        <a href="Nyheter/manage_nyheter.php" class="d-block text-white">Administrer Nyheter</a>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Logg ut -->
         <a href="../logout.php" class="btn btn-danger w-100 mt-4">
             <i class="fas fa-sign-out-alt me-2"></i>Logg ut
         </a>

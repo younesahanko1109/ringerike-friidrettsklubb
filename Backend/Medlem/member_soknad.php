@@ -138,43 +138,45 @@
         padding: 30px;
         border-radius: 15px;
         /* Rundere kanter */
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
     }
 
     .medlemf:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     }
 
-    #message {
-        display: none;
-        background: #f1f1f1;
-        color: #000;
-        padding: 15px;
-        margin-top: 10px;
-        border-radius: 5px;
-    }
+        #message {
+            display: none;
+            background: #f1f1f1;
+            color: #000;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
 
-    #message p {
-        margin: 0;
-        font-size: 0.9em;
-    }
+        #message p {
+            margin: 0;
+            font-size: 0.9em;
+        }
 
-    .valid {
-        color: green;
-    }
+        .valid {
+            color: green;
+        }
 
-    .valid:before {
-        content: "✔ ";
-    }
+        .valid:before {
+            content: "✔ ";
+        }
 
-    .invalid {
-        color: red;
-    }
+        .invalid {
+            color: red;
+        }
 
-    .invalid:before {
-        content: "✖ ";
+        .invalid:before {
+            content: "✖ ";
+        }
+		    .accordion-button:focus {
+        box-shadow: none;
+        outline: none;
+        /* Fjern blå kant når trykket */
     }
 
     /* Input og select: gi bedre fokus og mykhet */
@@ -470,42 +472,42 @@
 
 
             <script>
-            const password = document.getElementById("passord");
-            const message = document.getElementById("message");
-            const letter = document.getElementById("letter");
-            const capital = document.getElementById("capital");
-            const number = document.getElementById("number");
-            const special = document.getElementById("special");
-            const length = document.getElementById("length");
+    const password = document.getElementById("passord");
+    const message = document.getElementById("message");
+    const letter = document.getElementById("letter");
+    const capital = document.getElementById("capital");
+    const number = document.getElementById("number");
+    const special = document.getElementById("special");
+    const length = document.getElementById("length");
 
-            password.onfocus = () => {
-                message.style.display = "block";
-            }
+    password.onfocus = () => {
+        message.style.display = "block";
+    }
 
-            password.onblur = () => {
-                message.style.display = "none";
-            }
+    password.onblur = () => {
+        message.style.display = "none";
+    }
 
-            password.onkeyup = () => {
-                letter.className = /[a-z]/.test(password.value) ? "valid" : "invalid";
-                capital.className = /[A-Z]/.test(password.value) ? "valid" : "invalid";
-                number.className = /[0-9]/.test(password.value) ? "valid" : "invalid";
-                special.className = /[\W_]/.test(password.value) ? "valid" : "invalid";
-                length.className = password.value.length >= 8 ? "valid" : "invalid";
-            }
+    password.onkeyup = () => {
+        // Lowercase
+        const lowerCase = /[a-z]/;
+        letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
 
-            document.getElementById("medlemForm").addEventListener("submit", function(event) {
-                const checkbox = document.getElementById("gdprCheckbox");
-                const errorMsg = document.getElementById("checkboxError");
+        // Uppercase
+        const upperCase = /[A-Z]/;
+        capital.className = upperCase.test(password.value) ? "valid" : "invalid";
 
-                if (!checkbox.checked) {
-                    event.preventDefault();
-                    errorMsg.style.display = "block";
-                    checkbox.focus();
-                } else {
-                    errorMsg.style.display = "none";
-                }
-            });
+        // Numbers
+        const numbers = /[0-9]/;
+        number.className = numbers.test(password.value) ? "valid" : "invalid";
+
+        // Special characters
+        const specialChar = /[\W_]/;
+        special.className = specialChar.test(password.value) ? "valid" : "invalid";
+
+        // Length
+        length.className = password.value.length >= 8 ? "valid" : "invalid";
+    }
             </script>
         </div>
     </div>

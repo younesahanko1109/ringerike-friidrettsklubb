@@ -528,7 +528,7 @@ form {
           <th>ID</th>
           <th>Medlem ID</th>
           <th>Medlemskapstype</th>
-          <th>Beløp</th>
+          <th>Beløp i kr</th>
           <th>Betalingsfrist</th>
           <th>Status</th>
           <th>Kontonummer</th>

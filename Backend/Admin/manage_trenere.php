@@ -502,9 +502,6 @@ form {
                 </div>
             </div>
         </div>
-						<a href="start_side.php" class="d-block text-white px-3 mt-3">
-    <i class="fas fa-user-shield me-2"></i>Tilbake til Panel
-</a>
         <a href="../logout.php" class="btn btn-danger w-100 mt-4">
             <i class="fas fa-sign-out-alt me-2"></i>Logg ut
         </a>
@@ -564,6 +561,7 @@ form {
                         </td>
                         <td><input type="text" name="erfaring" value="<?= htmlspecialchars($row['erfaring']) ?>"></td>
 
+                        <td>
                             <?php if (!empty($row['bildet_trener'])): ?>
                             <img src="<?= htmlspecialchars($row['bildet_trener']) ?>" width="100"><br>
                             <button type="submit" name="action" value="delete_image" class="btn btn-danger btn-sm mt-1"

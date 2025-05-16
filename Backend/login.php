@@ -222,7 +222,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
             <h3>Glemt passord?</h3>
             <form action="login.php" method="POST">
                 <label for="email">E-postadresse:</label>
-                <input type="email" name="email" class="input-box" required>
+                <input
+  type="email"
+  name="email"
+  class="input-box"
+  placeholder="E-postadresse"
+  required
+>
+
                 <button type="submit">Send tilbakestillingslenke</button>
             </form>
 
