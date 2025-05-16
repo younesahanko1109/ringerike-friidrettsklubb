@@ -403,6 +403,9 @@ form {
                 </div>
             </div>
         </div>
+						<a href="start_side.php" class="d-block text-white px-3 mt-3">
+    <i class="fas fa-user-shield me-2"></i>Tilbake til Panel
+</a>
         <a href="../logout.php" class="btn btn-danger w-100 mt-4">
             <i class="fas fa-sign-out-alt me-2"></i>Logg ut
         </a>

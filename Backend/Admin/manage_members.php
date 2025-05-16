@@ -546,7 +546,6 @@ form {
         <th>Navn</th>
         <th>E-post</th>
         <th>Telefon</th>
-        <th>Passord</th>
         <th>Fødselsdato</th>
         <th>Treningsgruppe</th>
         <th>Registreringsdato</th>

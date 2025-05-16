@@ -502,6 +502,9 @@ form {
                 </div>
             </div>
         </div>
+						<a href="start_side.php" class="d-block text-white px-3 mt-3">
+    <i class="fas fa-user-shield me-2"></i>Tilbake til Panel
+</a>
         <a href="../logout.php" class="btn btn-danger w-100 mt-4">
             <i class="fas fa-sign-out-alt me-2"></i>Logg ut
         </a>
@@ -544,7 +547,6 @@ form {
                     <th>Telefon</th>
                     <th>Spesialitet</th>
                     <th>Erfaring</th>
-                    <th>Passord</th>
                     <th>Bilde</th>
                     <th>Handling</th>
                 </tr>
@@ -561,9 +563,7 @@ form {
                         <td><input type="text" name="spesialitet" value="<?= htmlspecialchars($row['spesialitet']) ?>">
                         </td>
                         <td><input type="text" name="erfaring" value="<?= htmlspecialchars($row['erfaring']) ?>"></td>
-                        <td><input type="password" name="passord" value="<?= htmlspecialchars($row['passord']) ?>"
-                                required></td>
-                        <td>
+
                             <?php if (!empty($row['bildet_trener'])): ?>
                             <img src="<?= htmlspecialchars($row['bildet_trener']) ?>" width="100"><br>
                             <button type="submit" name="action" value="delete_image" class="btn btn-danger btn-sm mt-1"
