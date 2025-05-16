@@ -151,6 +151,7 @@
         text-align: center;
         transition: transform 0.3s ease;
         position: relative;
+        cursor: pointer;
     }
 
     .trainer-card img {
