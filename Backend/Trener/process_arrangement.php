@@ -6,7 +6,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $action = $_POST['action'];
     $arrangement_id = $_POST['arrangement_id'] ?? null;
     $trener_id = $_POST['trener_id'] ?? null;
-    $navn = $_POST['navn'] ?? null;
     $dato = $_POST['dato'] ?? null;
     $tid = $_POST['tid'] ?? null;
     $sted = $_POST['sted'] ?? null;
@@ -27,11 +26,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         if ($action === "add") {
-            $sql = "INSERT INTO arrangement (trener_id, navn, dato, tid, sted, type, beskrivelse)
-                    VALUES (:trener_id, :navn, :dato, :tid, :sted, :type, :beskrivelse)";
+            $sql = "INSERT INTO arrangement (trener_id, dato, tid, sted, type, beskrivelse)
+                    VALUES (:trener_id, :dato, :tid, :sted, :type, :beskrivelse)";
         } elseif ($action === "update" && $arrangement_id) {
             $sql = "UPDATE arrangement 
-                    SET trener_id = :trener_id, navn = :navn, dato = :dato, tid = :tid,
+                    SET trener_id = :trener_id, dato = :dato, tid = :tid,
                         sted = :sted, type = :type, beskrivelse = :beskrivelse
                     WHERE arrangement_id = :arrangement_id";
         } elseif ($action === "delete" && $arrangement_id) {
@@ -46,7 +45,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt = $pdo->prepare($sql);
             $params = [
                 ':trener_id' => !empty($trener_id) ? $trener_id : null,
-                ':navn' => $navn,
                 ':dato' => $dato,
                 ':tid' => $tid,
                 ':sted' => $sted,

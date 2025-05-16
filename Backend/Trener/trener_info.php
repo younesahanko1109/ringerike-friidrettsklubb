@@ -2,21 +2,16 @@
 session_start();
 require '../supabase_connect.php';
 
-// Sjekk om trener er innlogget
 if (!isset($_SESSION['trener_id'])) {
     header("Location: ../bruker_login.php");
     exit();
 }
 $trener_id = $_SESSION['trener_id'];
 
-// 1) Hent ut sidenummer fra query (default 1)
 $page = isset($_GET['page']) ? max((int)$_GET['page'], 1) : 1;
-
-// 2) Definer hvor mange arrangementer per side
 $limit = 5;
 $offset = ($page - 1) * $limit;
 
-// 3) Tell totalen for arrangementene til denne treneren
 $countStmt = $pdo->prepare("
     SELECT COUNT(*) 
       FROM arrangement 
@@ -26,7 +21,6 @@ $countStmt->execute([':tr_id' => $trener_id]);
 $totalCount = (int)$countStmt->fetchColumn();
 $totalPages = (int)ceil($totalCount / $limit);
 
-// 4) Hent akkurat de 5 arrangementene for gjeldende side
 $sql_arrangement = "
     SELECT dato, tid, sted, type, beskrivelse
       FROM arrangement
@@ -42,20 +36,23 @@ $stmt_arrangement->bindValue(':offset', $offset,    PDO::PARAM_INT);
 $stmt_arrangement->execute();
 $arrangementer = $stmt_arrangement->fetchAll(PDO::FETCH_ASSOC);
 
-// Hent trenerens navn
-$sql_trener = "SELECT navn FROM Trenere WHERE trener_id = :trener_id";
+// --- Legg til dette: ---
+$sql_trener = "SELECT navn FROM Trenere WHERE trener_id = :tr_id";
 $stmt_trener = $pdo->prepare($sql_trener);
-$stmt_trener->execute([':trener_id' => $trener_id]);
+$stmt_trener->execute([':tr_id' => $trener_id]);
 $trener = $stmt_trener->fetch(PDO::FETCH_ASSOC);
 
-// Hent trenerens treningsgrupper
-$sql_grupper = "SELECT g.kull, g.treningsdager, g.beskrivelse
-                FROM Trener_Gruppe tg
-                JOIN Treningsgrupper g ON tg.gruppe_id = g.gruppe_id
-                WHERE tg.trener_id = :trener_id";
+$sql_grupper = "
+    SELECT g.kull, g.treningsdager, g.beskrivelse
+      FROM Trener_Gruppe tg
+      JOIN Treningsgrupper g ON tg.gruppe_id = g.gruppe_id
+     WHERE tg.trener_id = :tr_id
+";
 $stmt_grupper = $pdo->prepare($sql_grupper);
-$stmt_grupper->execute([':trener_id' => $trener_id]);
+$stmt_grupper->execute([':tr_id' => $trener_id]);
 $grupper = $stmt_grupper->fetchAll(PDO::FETCH_ASSOC);
+// --------------------------
+
 ?>
 
 <!DOCTYPE html>
@@ -147,6 +144,19 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
+/* Gjør paginerings-knappene mindre */
+.pagination .page-link {
+  padding: 0.25rem 0.5rem;  /* mindre vertikal og horisontal padding */
+  font-size: 0.875rem;      /* litt mindre tekst */
+  border-radius: 0.25rem;   /* litt slankere hjørner */
+}
+
+/* Juster også aktiv knapp om ønskelig */
+.pagination .page-item.active .page-link {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
 h2,
 h3 {
     text-align: center;
@@ -199,31 +209,20 @@ li {
     color: #1abc9c;
     margin-bottom: 10px;
 }
+/* Fjern blå ring rundt accordion-knapp på focus */
+.accordion-button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Fjern blå ring rundt hele accordion-item når et barn har focus */
+.accordion-item:focus-within {
+  outline: none !important;
+  box-shadow: none !important;
+}
 
 
 /* —— Små, høyrejusterte pagineringsknapper —— */
-.pagination {
-    /* sørger for at nav-en strekker seg hele bredden om du ønsker */
-    width: 100%;
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 1rem;
-}
-
-.pagination .page-item {
-    margin: 0 0.25rem;
-}
-
-.pagination .page-link {
-    padding: 0.25rem 0.5rem;  /* mindre padding */
-    font-size: 0.875rem;      /* litt mindre tekst */
-    border-radius: 0.25rem;   /* slankere hjørner */
-}
-
-.pagination .page-item.active .page-link {
-    padding: 0.25rem 0.5rem;
-    font-size: 0.875rem;
-}
 
 
 /* Mobiltilpasning */
@@ -271,24 +270,78 @@ li {
 </head>
 
 <body>
-    <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">
-        <i class="fas fa-bars"></i>
-    </button>
+<button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">
+  <i class="fas fa-bars"></i>
+</button>
 
-    <div class="sidebar" id="sidebar">
-        <h4>Trenermeny</h4>
-        <a href="add_trener_gruppe.php">Legg til deg selv i gruppe</a>
-        <a href="manage_treningsgrupper.php">Administrer grupper</a>
-        <a href="add_arrangement.php">Opprett arrangement</a>
-        <a href="manage_arrangement.php">Administrer arrangement</a>
-        <a href="add_bootcamp_result.php">Legg til bootcampresultat</a>
-        <a href="manage_bootcamp_result.php">Administrer bootcamp</a>
-        <a href="add_friidrett_result.php">Legg til friidrett</a>
-        <a href="manage_friidrett_result.php">Administrer friidrett</a>
-        <a href="../logout.php" class="btn btn-danger w-100 mt-4">
-            <i class="fas fa-sign-out-alt me-2"></i>Logg ut
-        </a>
+<div class="sidebar" id="sidebar">
+  <h4 class="text-white">Trener Panel</h4>
+  <div class="accordion accordion-flush" id="sidebarAccordion">
+
+    <!-- Legg til -->
+    <div class="accordion-item bg-transparent border-0">
+      <h2 class="accordion-header" id="headingAdd">
+        <button
+          class="accordion-button collapsed bg-transparent text-white px-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#collapseAdd"
+          aria-expanded="false"
+          aria-controls="collapseAdd"
+        >
+          Legg til
+        </button>
+      </h2>
+      <div
+        id="collapseAdd"
+        class="accordion-collapse collapse"
+        aria-labelledby="headingAdd"
+        data-bs-parent="#sidebarAccordion"
+      >
+        <div class="accordion-body px-3">
+          <a href="add_arrangement.php" class="d-block text-white mb-1">Legg til Arrangement</a>
+          <a href="add_friidrett_result.php" class="d-block text-white mb-1">Legg til Friidrett-resultat</a>
+          <a href="add_bootcamp_result.php" class="d-block text-white mb-1">Legg til Bootcamp-resultat</a>
+          <a href="add_member_arrangement.php" class="d-block text-white">Legg til Medlem i Arrangement</a>
+        </div>
+      </div>
     </div>
+
+    <!-- Administrer -->
+    <div class="accordion-item bg-transparent border-0">
+      <h2 class="accordion-header" id="headingManage">
+        <button
+          class="accordion-button collapsed bg-transparent text-white px-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#collapseManage"
+          aria-expanded="false"
+          aria-controls="collapseManage"
+        >
+          Administrer
+        </button>
+      </h2>
+      <div
+        id="collapseManage"
+        class="accordion-collapse collapse"
+        aria-labelledby="headingManage"
+        data-bs-parent="#sidebarAccordion"
+      >
+        <div class="accordion-body px-3">
+          <a href="manage_treningsgrupper.php" class="d-block text-white mb-1">Administrer Treningsgrupper</a>
+          <a href="manage_arrangement.php"         class="d-block text-white mb-1">Administrer Arrangement</a>
+          <a href="manage_friidrett_result.php"   class="d-block text-white mb-1">Administrer Friidrett-resultat</a>
+          <a href="manage_bootcamp_result.php"     class="d-block text-white">Administrer Bootcamp-resultat</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="../logout.php" class="btn btn-danger w-100 mt-4">
+    <i class="fas fa-sign-out-alt me-2"></i>Logg ut
+  </a>
+</div>
 
     <div class="content">
         <h2>
@@ -300,10 +353,10 @@ li {
             <h3 class="mb-4">Hurtigtilgang</h3>
             <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
                 <div class="col">
-                    <a href="add_trener_gruppe.php" class="text-decoration-none text-dark">
+                    <a href="manage_treningsgrupper.php" class="text-decoration-none text-dark">
                         <div class="card-tile">
                             <i class="fas fa-users"></i>
-                            <h5>Legg til deg selv i gruppe</h5>
+                            <h5>Administrer Treningsgrupper</h5>
                         </div>
                     </a>
                 </div>
@@ -311,7 +364,7 @@ li {
                     <a href="add_arrangement.php" class="text-decoration-none text-dark">
                         <div class="card-tile">
                             <i class="fas fa-calendar-plus"></i>
-                            <h5>Opprett nytt arrangement</h5>
+                            <h5>Legg til Arrangement</h5>
                         </div>
                     </a>
                 </div>
@@ -319,7 +372,7 @@ li {
                     <a href="add_bootcamp_result.php" class="text-decoration-none text-dark">
                         <div class="card-tile">
                             <i class="fas fa-dumbbell"></i>
-                            <h5>Legg til bootcampresultat</h5>
+                            <h5>Legg til Bootcamp-resultat</h5>
                         </div>
                     </a>
                 </div>
@@ -327,7 +380,7 @@ li {
                     <a href="add_friidrett_result.php" class="text-decoration-none text-dark">
                         <div class="card-tile">
                             <i class="fas fa-running"></i>
-                            <h5>Legg til friidrettsresultat</h5>
+                            <h5>Legg til Friidretts-resultat</h5>
                         </div>
                     </a>
                 </div>
@@ -393,21 +446,27 @@ li {
             </table>
         </div>
 
-    <nav aria-label="Sidepaginering" class="mt-4 w-100 d-flex justify-content-end">
-      <ul class="pagination">
-        <li class="page-item <?= $page <= 1 ? 'disabled' : '' ?>">
-          <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= max(1,$page-1) ?>">Forrige</a>
-        </li>
-        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-        <li class="page-item <?= $i === $page ? 'active' : '' ?>">
-          <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= $i ?>"><?= $i ?></a>
-        </li>
-        <?php endfor; ?>
-        <li class="page-item <?= $page >= $totalPages ? 'disabled' : '' ?>">
-          <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= min($totalPages,$page+1) ?>">Neste</a>
-        </li>
-      </ul>
-    </nav>
+<nav aria-label="Sidepaginering" class="mt-4 w-100 d-flex justify-content-end">
+  <ul class="pagination">
+    <!-- Forrige knapp -->
+    <li class="page-item <?= $page <= 1 ? 'disabled' : '' ?>">
+      <a class="page-link" href="?page=<?= max(1, $page - 1) ?>">Forrige</a>
+    </li>
+
+    <!-- Sidetall -->
+    <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+      <li class="page-item <?= $i === $page ? 'active' : '' ?>">
+        <a class="page-link" href="?page=<?= $i ?>"><?= $i ?></a>
+      </li>
+    <?php endfor; ?>
+
+    <!-- Neste knapp -->
+    <li class="page-item <?= $page >= $totalPages ? 'disabled' : '' ?>">
+      <a class="page-link" href="?page=<?= min($totalPages, $page + 1) ?>">Neste</a>
+    </li>
+  </ul>
+</nav>
+
 
     <?php else: ?>
         <p>Du har ingen registrerte arrangementer.</p>

@@ -5,132 +5,290 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Legg til Bootcamp Resultat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <style>
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    body {
-        display: flex;
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f9;
-    }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
 
-    .sidebar {
-        height: 100vh;
-        width: 250px;
-        position: fixed;
-        background-color: #2c3e50;
-        color: white;
-        padding: 20px;
-    }
-
-    .sidebar h4 {
-        margin-bottom: 20px;
-        font-weight: bold;
-    }
-
-    .sidebar a {
-        display: block;
-        color: white;
-        text-decoration: none;
-        padding: 10px 0;
-        transition: 0.3s;
-    }
-
-    .sidebar a:hover {
-        color: #1abc9c;
-        text-decoration: underline;
-    }
-
-    .content {
-        margin-left: 270px;
-        width: calc(100% - 270px);
-        padding: 20px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        flex-direction: column;
-        text-align: center;
-    }
-
-    form {
-        max-width: 600px;
-        min-width: 600px;
-        background: white;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    }
-
-    form label {
-        font-weight: bold;
-        margin-top: 10px;
-        display: block;
-        text-align: left;
-    }
-
-    form input,
-    form select {
-        width: 100%;
-        padding: 10px;
-        margin-top: 5px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-    }
-
-    button {
-        margin-top: 15px;
-        padding: 10px 15px;
-        border: none;
-        background-color: #1abc9c;
-        color: white;
-        font-size: 16px;
-        border-radius: 5px;
-        cursor: pointer;
-    }
-
-    button:hover {
-        background: #17a589;
-    }
-
-    @media (max-width: 768px) {
         .sidebar {
+            position: fixed;
+            left: -260px;
+            top: 0;
+            height: 100vh;
+            width: 260px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            transition: left 0.3s ease;
+            z-index: 1000;
+			        overflow-y: auto;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar h4 {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: #1abc9c;
+            text-decoration: underline;
+        }
+
+.hamburger {
+    position: absolute; /* Ikke fixed! */
+    top: 20px;           /* Mellomrom fra toppen */
+    left: 20px;          /* Litt inn fra venstre */
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1101;
+    cursor: pointer;
+}
+
+
+        .hamburger.hidden {
             display: none;
         }
 
         .content {
+            transition: margin-left 0.3s ease;
+            padding: 30px;
             margin-left: 0;
-            width: 100%;
-            padding: 10px;
+			padding-top: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+		
+		
+
+        .sidebar.active ~ .content {
+            margin-left: 270px;
         }
 
         form {
             width: 100%;
+            max-width: 700px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        form label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+            text-align: left;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            border: none;
+            background-color: #1abc9c;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+
+
+        #message {
+            display: none;
+            background: #f1f1f1;
+            color: #000;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        #message p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        .valid {
+            color: green;
+        }
+
+        .valid:before {
+            content: "✔ ";
+        }
+
+        .invalid {
+            color: red;
+        }
+
+        .invalid:before {
+            content: "✖ ";
+        }
+		    .accordion-button:focus {
+        box-shadow: none;
+        outline: none;
+        /* Fjern blå kant når trykket */
+    }
+
+
+ @media (max-width: 768px) {
+        .sidebar {
+            width: 100%;
+            left: -100%;
+            padding-top: 100px;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .hamburger.hidden {
+            display: block;
+        }
+
+        .content {
+            padding: 10px;
+            margin-left: 0 !important;
+        }
+
+        form {
+            width: 100%;
+            max-width: 80%;
+            padding: 20px;
+        }
+		  .content {
+    /* bytt ut justify-content: center slik at innholdet ikke lenger er vertikalt sentrert */
+    justify-content: flex-start !important;
+    /* gi mer topp-padding for å skyve alt ned */
+    padding-top: 50px !important;
+  }
+
+        /* 👇 Legg til her */
+        .content h2 {
+            margin-top: 60px;
         }
     }
-    </style>
+</style>
+
 </head>
 
 <body>
-    <div class="sidebar">
-        <h4>Trenerpanel</h4>
-        <a href="add_members.php"><i class="fas fa-user-plus me-2"></i>Legg til linkene under</a>
+<button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">
+  <i class="fas fa-bars"></i>
+</button>
 
-        <a href="../logout.php" class="btn btn-danger logout-button"><i class="fas fa-sign-out-alt me-2"></i>Logg ut</a>
+<div class="sidebar" id="sidebar">
+  <h4 class="text-white">Trenermeny</h4>
+  <div class="accordion accordion-flush" id="sidebarAccordion">
+
+    <!-- Legg til -->
+    <div class="accordion-item bg-transparent border-0">
+      <h2 class="accordion-header" id="headingAdd">
+        <button
+          class="accordion-button collapsed bg-transparent text-white px-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#collapseAdd"
+          aria-expanded="false"
+          aria-controls="collapseAdd"
+        >
+          Legg til
+        </button>
+      </h2>
+      <div
+        id="collapseAdd"
+        class="accordion-collapse collapse"
+        aria-labelledby="headingAdd"
+        data-bs-parent="#sidebarAccordion"
+      >
+        <div class="accordion-body px-3">
+          <a href="add_arrangement.php" class="d-block text-white mb-1">Legg til Arrangement</a>
+          <a href="add_friidrett_result.php" class="d-block text-white mb-1">Legg til Friidrett-resultat</a>
+          <a href="add_bootcamp_result.php" class="d-block text-white mb-1">Legg til Bootcamp-resultat</a>
+          <a href="add_member_arrangement.php" class="d-block text-white">Legg til Medlem i Arrangement</a>
+        </div>
+      </div>
     </div>
 
+    <!-- Administrer -->
+    <div class="accordion-item bg-transparent border-0">
+      <h2 class="accordion-header" id="headingManage">
+        <button
+          class="accordion-button collapsed bg-transparent text-white px-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#collapseManage"
+          aria-expanded="false"
+          aria-controls="collapseManage"
+        >
+          Administrer
+        </button>
+      </h2>
+      <div
+        id="collapseManage"
+        class="accordion-collapse collapse"
+        aria-labelledby="headingManage"
+        data-bs-parent="#sidebarAccordion"
+      >
+        <div class="accordion-body px-3">
+          <a href="manage_treningsgrupper.php" class="d-block text-white mb-1">Administrer Treningsgrupper</a>
+          <a href="manage_arrangement.php"         class="d-block text-white mb-1">Administrer Arrangement</a>
+          <a href="manage_friidrett_result.php"   class="d-block text-white mb-1">Administrer Friidrett-resultat</a>
+          <a href="manage_bootcamp_result.php"     class="d-block text-white">Administrer Bootcamp-resultat</a>
+        </div>
+      </div>
+    </div>
 
+  </div>
+		<a href="trener_info.php" class="d-block text-white px-3 mt-3">
+    <i class="fas fa-user-shield me-2"></i>Tilbake til Panel
+</a>
+  <a href="../logout.php" class="btn btn-danger w-100 mt-4">
+    <i class="fas fa-sign-out-alt me-2"></i>Logg ut
+  </a>
+</div>
 
     <div class="content">
-        <h2>Legg til nytt bootcamp resultat</h2>
-        <form action='../Admin/process_treningsgruppe.php' method='POST'>
+        <h2 style="margin-bottom: 35px;">Legg til nytt Bootcamp resultat</h2>
+        <form action="process_bootcamp_result.php" method="POST">
             <input type="hidden" name="action" value="add" />
 
             <label for="medlem_id">Bruker ID:</label>
@@ -189,6 +347,27 @@
     </div>
 
     <script>
+			    const sidebar = document.getElementById("sidebar");
+    const hamburger = document.getElementById("hamburgerBtn");
+
+    function toggleSidebar() {
+        sidebar.classList.toggle("active");
+        hamburger.classList.add("hidden");
+    }
+
+    document.addEventListener("click", function(event) {
+        const isClickInsideSidebar = sidebar.contains(event.target);
+        const isClickOnHamburger = hamburger.contains(event.target);
+
+        if (
+            !isClickInsideSidebar &&
+            !isClickOnHamburger &&
+            sidebar.classList.contains("active")
+        ) {
+            sidebar.classList.remove("active");
+            hamburger.classList.remove("hidden");
+        }
+    });
     document.getElementById('medlem_id').addEventListener('change', function() {
         const selected = this.options[this.selectedIndex];
         document.getElementById('navn').value = selected.getAttribute('data-navn') || '';
