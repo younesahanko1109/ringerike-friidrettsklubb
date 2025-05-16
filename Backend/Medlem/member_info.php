@@ -137,6 +137,12 @@ try {
     <title>Medlemsinformasjon</title>
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <style>
+	h1,
+h2 {
+    text-align: center;
+    font-weight: bold;
+}
+
     .avslutt-btn {
         background-color: #c0392b;
         color: white;
@@ -211,6 +217,7 @@ try {
         background-color: white;
         padding: 20px;
         margin-top: 30px;
+  margin-bottom: 2.9rem;   /* gir 2.5rem (ca. 40px) ekstra luft under hver seksjon */
         border-radius: 10px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
@@ -250,7 +257,7 @@ try {
 </head>
 
 <body>
-  <h2>Velkommen, <?= htmlspecialchars($navn) ?>!</h2>
+<h1 class="display-4 text-center mt-5">Velkommen, <?= htmlspecialchars($navn) ?>!</h1>
 
   <?php if ($melding): ?>
     <p class="melding"><?= htmlspecialchars($melding) ?></p>
@@ -260,54 +267,127 @@ try {
   <?php endif; ?>
 
   <div class="section-box">
-    <h3>Din Treningsgruppe</h3>
-    <?php if ($treningsgruppe): ?>
-      <p><strong>Gruppenavn:</strong> <?= htmlspecialchars($treningsgruppe['kull']) ?></p>
-      <p><strong>Treningstider:</strong> <?= htmlspecialchars($treningsgruppe['treningsdager']) ?></p>
-      <p><strong>Beskrivelse:</strong> <?= htmlspecialchars($treningsgruppe['beskrivelse']) ?></p>
-    <?php else: ?>
-      <p>Du er ikke registrert i en treningsgruppe.</p>
-    <?php endif; ?>
-  </div>
+  <h3>Din Treningsgruppe</h3>
+  <?php if ($treningsgruppe): ?>
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead class="table-success text-center">
+          <tr>
+            <th>Kull</th>
+            <th>Treningsdager</th>
+            <th>Beskrivelse</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><?= htmlspecialchars($treningsgruppe['kull']) ?></td>
+            <td><?= htmlspecialchars($treningsgruppe['treningsdager']) ?></td>
+            <td><?= htmlspecialchars($treningsgruppe['beskrivelse']) ?></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  <?php else: ?>
+    <p>Du er ikke registrert i en treningsgruppe.</p>
+  <?php endif; ?>
+</div>
 
-  <div class="section-box">
-    <h3>Dine Kommende Arrangementer</h3>
-    <?php if ($arrangementer): ?>
-      <?php foreach ($arrangementer as $a): ?>
-        <p>
-          <?= "{$a['dato']} {$a['tid']} – {$a['type']} (Sted: {$a['sted']}) – {$a['beskrivelse']}" ?>
-        </p>
-      <?php endforeach; ?>
-    <?php else: ?>
-      <p>Du har ingen registrerte arrangementer.</p>
-    <?php endif; ?>
-  </div>
+<div class="section-box">
+  <h3>Dine Kommende Arrangementer</h3>
+  <?php if (!empty($arrangementer)): ?>
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead class="table-success text-center">
+          <tr>
+            <th>Dato</th>
+            <th>Tid</th>
+            <th>Sted</th>
+            <th>Type</th>
+            <th>Beskrivelse</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($arrangementer as $a): ?>
+          <tr>
+            <td><?= htmlspecialchars($a['dato']) ?></td>
+            <td><?= htmlspecialchars($a['tid']) ?></td>
+            <td><?= htmlspecialchars($a['sted']) ?></td>
+            <td><?= htmlspecialchars($a['type']) ?></td>
+            <td><?= htmlspecialchars($a['beskrivelse']) ?></td>
+          </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  <?php else: ?>
+    <p>Du har ingen registrerte arrangementer.</p>
+  <?php endif; ?>
+</div>
 
-  <div class="section-box">
-    <h3>Dine Friidrettsresultater</h3>
-    <?php if ($friidrett_resultater): ?>
-      <?php foreach ($friidrett_resultater as $r): ?>
-        <p>
-          <?= "{$r['dato']} – {$r['ovelse']} – Dist: {$r['distanse']}m – Resultat: {$r['resultat']} sek (Plass: {$r['plassering']})" ?>
-        </p>
-      <?php endforeach; ?>
-    <?php else: ?>
-      <p>Du har ingen registrerte friidrettsresultater.</p>
-    <?php endif; ?>
-  </div>
+<div class="section-box">
+  <h3>Dine Friidrett-resultater</h3>
+  <?php if (!empty($friidrett_resultater)): ?>
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead class="table-success text-center">
+          <tr>
+            <th>Dato</th>
+            <th>Øvelse</th>
+            <th>Distanse (m)</th>
+            <th>Startnr.</th>
+            <th>Resultat</th>
+            <th>Plassering</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($friidrett_resultater as $r): ?>
+          <tr>
+            <td><?= htmlspecialchars($r['dato']) ?></td>
+            <td><?= htmlspecialchars($r['ovelse']) ?></td>
+            <td class="text-center"><?= htmlspecialchars($r['distanse']) ?></td>
+            <td class="text-center"><?= htmlspecialchars($r['startnummer']) ?></td>
+            <td class="text-center"><?= htmlspecialchars($r['resultat']) ?></td>
+            <td class="text-center"><?= htmlspecialchars($r['plassering']) ?></td>
+          </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  <?php else: ?>
+    <p>Du har ingen registrerte friidrettsresultater.</p>
+  <?php endif; ?>
+</div>
 
-  <div class="section-box">
-    <h3>Dine Bootcamp-resultater</h3>
-    <?php if ($bootcamp_resultater): ?>
-      <?php foreach ($bootcamp_resultater as $r): ?>
-        <p>
-          <?= "{$r['dato']} – {$r['ovelse']} – Intensitet: {$r['intensitet']} – Prestasjon: {$r['prestasjon']}" ?>
-        </p>
-      <?php endforeach; ?>
-    <?php else: ?>
-      <p>Du har ingen registrerte bootcamp-resultater.</p>
-    <?php endif; ?>
-  </div>
+<div class="section-box">
+  <h3>Dine Bootcamp-resultater</h3>
+  <?php if (!empty($bootcamp_resultater)): ?>
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead class="table-success text-center">
+          <tr>
+            <th>Dato</th>
+            <th>Øvelse</th>
+            <th>Intensitet</th>
+            <th>Prestasjon</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($bootcamp_resultater as $b): ?>
+          <tr>
+            <td><?= htmlspecialchars($b['dato']) ?></td>
+            <td><?= htmlspecialchars($b['ovelse']) ?></td>
+            <td class="text-center"><?= htmlspecialchars($b['intensitet']) ?></td>
+            <td class="text-center"><?= htmlspecialchars($b['prestasjon']) ?></td>
+          </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  <?php else: ?>
+    <p>Du har ingen registrerte bootcamp-resultater.</p>
+  <?php endif; ?>
+</div>
+
 
   <div class="section-box">
     <h3>Dine Betalinger</h3>
