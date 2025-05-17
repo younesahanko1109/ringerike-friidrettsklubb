@@ -87,7 +87,39 @@
             flex-direction: column;
         }
 		
-		
+.trenere-scrollbox {
+    max-height: 90px;
+    width: 100%;          /* Fyll hele linjen */
+    min-width: 100%;
+    max-width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    padding: 10px 10px 2px 8px;
+    margin-top: 4px;
+}
+
+.trenere-scrollbox .form-check-label {
+    font-size: 1rem;      /* Mindre tekst */
+    font-weight: normal;  /* Ikke bold */
+    margin-bottom: 2px;
+    padding: 0;
+}
+.trenere-scrollbox .form-check-input {
+    width: 16px;
+    height: 16px;
+    margin-right: 7px;
+    margin-left: 0;
+}
+.trenere-scrollbox .form-check {
+    margin-bottom: 6px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
 
         .sidebar.active ~ .content {
             margin-left: 270px;
