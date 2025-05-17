@@ -1,4 +1,14 @@
 <!-- Fil: Backend/Medlem/member_soknad.php -->
+<?php
+session_start();
+// Hvis vi fikk lagt en feilmelding i session, vis den som en alert:
+if (!empty($_SESSION['signup_error'])) {
+    $msg = addslashes($_SESSION['signup_error']);
+    echo "<script>alert('{$msg}');</script>";
+    unset($_SESSION['signup_error']);
+}
+?>
+
 <!DOCTYPE html>
 <html lang="no">
 
