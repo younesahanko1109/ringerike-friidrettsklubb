@@ -45,49 +45,59 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $responseData = json_decode($response, true);
 
-            if ($httpCode === 200 && isset($responseData['id'])) {
-                $auth_user_id = $responseData['id'];
-
-                // Sett status til "ventende" og gruppe_id til NULL
-                $sql = "INSERT INTO Medlemmer 
-                        (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselsdato, auth_user_id, status) 
-                        VALUES (NULL, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselsdato, :auth_user_id, 'ventende')";
-
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute([
-                    ':medlemskapstype' => $medlemskapstype,
-                    ':navn' => $navn,
-                    ':epost' => $epost,
-                    ':telefon' => $telefon,
-                    ':passord' => password_hash($passord, PASSWORD_DEFAULT),
-                    ':fodselsdato' => $fodselsdato,
-                    ':auth_user_id' => $auth_user_id
-                ]);
-          // Sjekk om epost allerede finnes
-                $msg = 'Ukjent feil ved registrering. Vennligst prøv igjen.';
-                if (isset($responseData['error_code']) 
-                    && in_array($responseData['error_code'], ['duplicate_user','email_address_invalid'])
+            // Hvis signup feiler:
+            if ($httpCode !== 200 || !isset($responseData['id'])) {
+                // Duplikat‐epost eller ugyldig:
+                if (isset($responseData['error_code']) &&
+                    in_array($responseData['error_code'], ['duplicate_user','email_address_invalid'])
                 ) {
-                    $msg = 'Det finnes allerede en bruker med denne e-posten.';
+                    echo "<script>
+                            alert('Det finnes allerede en bruker med denne e-posten.');
+                            window.location.href = 'member_soknad.php';
+                          </script>";
+                    exit();
                 }
 
-                // Lagre feilmelding i session og send tilbake til søknadsskjema
-                $_SESSION['signup_error'] = $msg;
-
-                // Rull tilbake output buffering
-                ob_end_clean();
-                header('Location: member_soknad.php');
+                // Annen feil:
+                echo "<script>
+                        alert('Ukjent feil ved registrering. Vennligst prøv igjen senere.');
+                        window.location.href = 'member_soknad.php';
+                      </script>";
                 exit();
             }
+
+            // Success: vi har fått en ny bruker‐ID
+            $auth_user_id = $responseData['id'];
+
+            // Sett status til "ventende" og gruppe_id til NULL
+            $sql = "INSERT INTO Medlemmer 
+                    (gruppe_id, medlemskapstype, navn, epost, telefon, passord, fodselsdato, auth_user_id, status) 
+                    VALUES (NULL, :medlemskapstype, :navn, :epost, :telefon, :passord, :fodselsdato, :auth_user_id, 'ventende')";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':medlemskapstype' => $medlemskapstype,
+                ':navn'            => $navn,
+                ':epost'           => $epost,
+                ':telefon'         => $telefon,
+                ':passord'         => password_hash($passord, PASSWORD_DEFAULT),
+                ':fodselsdato'     => $fodselsdato,
+                ':auth_user_id'    => $auth_user_id
+            ]);
+
+            // Ferdig – gå til bekreftelse
+            ob_end_clean();
+            header("Location: bekreftelse.php");
+            exit();
+        }
+
     } catch (Exception $e) {
         error_log("Database error: " . $e->getMessage());
-        echo "En feil oppstod. Vennligst prøv igjen senere.";
-        ob_end_flush();
+        echo "<script>
+                alert('En feil oppstod. Vennligst prøv igjen senere.');
+                window.location.href = 'member_soknad.php';
+              </script>";
         exit();
     }
-
-    ob_end_clean();
-    header("Location: bekreftelse.php");
-    exit();
 }
 ?>
