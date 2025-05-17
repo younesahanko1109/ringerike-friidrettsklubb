@@ -138,14 +138,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             ]);
 
         } elseif ($action == "update" && $trener_id) {
-            $sql = "UPDATE Trenere SET navn = :navn, epost = :epost, telefon = :telefon, spesialitet = :spesialitet, erfaring = :erfaring;
+            $sql = "UPDATE Trenere SET navn = :navn, epost = :epost, telefon = :telefon, spesialitet = :spesialitet, erfaring = :erfaring";
             $params = [
                 ':navn' => $navn,
                 ':epost' => $epost,
                 ':telefon' => $telefon,
                 ':spesialitet' => $spesialitet,
                 ':erfaring' => $erfaring,
-                ':trener_id' => $trener_id
+                ':trener_id' => $trener_id,
             ];
 
             if ($bildet_trener) {
