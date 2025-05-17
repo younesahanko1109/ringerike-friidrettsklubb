@@ -465,6 +465,7 @@ form {
                     <div class="accordion-body px-3">
                         <a href="add_trener.php" class="d-block text-white mb-1">Legg til Trener</a>
                         <a href="add_treningsgruppe.php" class="d-block text-white mb-1">Legg til Treningsgruppe</a>
+						<a href="manage_trener_gruppe.php" class="d-block text-white mb-1">Legg til Trener i Treningsgruppe</a>
                         <a href="manage_trenere.php" class="d-block text-white mb-1">Administrer Trenere</a>
                         <a href="manage_treningsgrupper_oversikt.php"
                             class="d-block text-white mb-1">Treningsgruppeoversikt</a>

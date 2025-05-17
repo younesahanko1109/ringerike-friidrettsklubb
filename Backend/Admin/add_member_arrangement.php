@@ -315,15 +315,21 @@
             <label for="medlem_id">Velg Medlem:</label>
             <select name="medlem_id" id="medlem_id" required>
                 <option value="">-- Velg Medlem --</option>
-                <?php
-                require __DIR__ . '/../supabase_connect.php';
-                $stmt = $pdo->query("SELECT medlem_id, navn, gruppe_id FROM medlemmer");
-                while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                    echo "<option value='{$row['medlem_id']}' data-navn='{$row['navn']}' data-gruppe='{$row['gruppe_id']}'>
-                            {$row['medlem_id']} - {$row['navn']} (Gruppe {$row['gruppe_id']})
-                        </option>";
-                }
-                ?>
+<?php
+require __DIR__ . '/../supabase_connect.php';
+$stmt = $pdo->query("
+    SELECT m.medlem_id, m.navn, g.kull
+    FROM medlemmer m
+    LEFT JOIN treningsgrupper g ON m.gruppe_id = g.gruppe_id
+");
+while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+    $visKull = $row['kull'] ? htmlspecialchars($row['kull']) : 'ingen gruppe';
+    echo "<option value='{$row['medlem_id']}' data-navn='" . htmlspecialchars($row['navn']) . "' data-kull='" . htmlspecialchars($visKull) . "'>
+            {$row['navn']} ({$visKull})
+        </option>";
+}
+?>
+
             </select>
 
             <label for="navn">Navn:</label>
@@ -334,14 +340,17 @@
             <label for="arrangement_id">Velg Arrangement:</label>
             <select name="arrangement_id" id="arrangement_id" required>
                 <option value="">-- Velg Arrangement --</option>
-                <?php
-                $stmt = $pdo->query("SELECT arrangement_id, type FROM arrangement");
-                while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                    echo "<option value='{$row['arrangement_id']}' data-type='{$row['type']}'>
-                            {$row['arrangement_id']} - {$row['type']}
-                        </option>";
-                }
-                ?>
+<?php
+$stmt = $pdo->query("SELECT arrangement_id, type, dato FROM arrangement");
+while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+    // Formatér dato, hvis du ønsker norsk format
+    $visDato = $row['dato'] ? date('d.m.Y', strtotime($row['dato'])) : '';
+    echo "<option value='{$row['arrangement_id']}' data-type='" . htmlspecialchars($row['type']) . "' data-dato='" . htmlspecialchars($row['dato']) . "'>
+        {$row['arrangement_id']} - {$row['type']} ({$visDato})
+    </option>";
+}
+?>
+
             </select>
 
             <label for="arrangement_type">Type:</label>
@@ -372,16 +381,20 @@
             }
         });
 
-        document.getElementById("medlem_id").addEventListener("change", function () {
-            const selected = this.options[this.selectedIndex];
-            document.getElementById("navn").value = selected.getAttribute("data-navn") || "";
-            document.getElementById("gruppe_id").value = selected.getAttribute("data-gruppe") || "";
-        });
+document.getElementById("medlem_id").addEventListener("change", function () {
+    const selected = this.options[this.selectedIndex];
+    document.getElementById("navn").value = selected.getAttribute("data-navn") || "";
+    // Hvis du har et inputfelt for kull:
+    // document.getElementById("kull").value = selected.getAttribute("data-kull") || "";
+});
+
 
         document.getElementById("arrangement_id").addEventListener("change", function () {
             const selected = this.options[this.selectedIndex];
             document.getElementById("arrangement_type").value = selected.getAttribute("data-type") || "";
         });
+		
+		
     </script>
 </body>
 </html>

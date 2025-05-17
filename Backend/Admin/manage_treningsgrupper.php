@@ -57,6 +57,9 @@ foreach ($params as $k => $v) {
 $stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
+
+// 💡 Hent alle trenere én gang (utenfor løkken for ytelse)
+$alle_trenere = $pdo->query("SELECT trener_id, navn FROM Trenere ORDER BY navn ASC")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -123,6 +126,37 @@ body {
 .sidebar.active ~ .content {
     margin-left: 260px;
 }
+/* Styling for trener-checkboxer */
+.trener-checkbox-label { 
+    display: flex;
+    align-items: center;
+    font-size: 0.92rem;   /* Normal/litt mindre tekst */
+    font-weight: normal;
+    margin-bottom: 4px;
+    gap: 1px;
+    width: 100%;  /* Fyller boksen */
+    white-space: nowrap; /* Holder navnet på en linje */
+}
+
+.trener-checkbox-label input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin-right: 2px;
+}
+
+.trenere-scrollbox {
+    max-height: 60px;      /* Lav boks */
+    width: 100%;           /* Alltid 100% av cellen */
+    min-width: 100px;      /* Så den aldri blir usynlig smal */
+    overflow-y: auto;      /* Kun vertikal scroll */
+    overflow-x: hidden;    /* Ingen horisontal scroll! */
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    padding: 4px 4px;
+    box-sizing: border-box;
+}
+
 
 /* INNHOLD */
 .content {
@@ -198,7 +232,7 @@ td:last-child {
 
 /* Fyldige knapper i tabellen */
 .table-wrapper td:last-child .btn {
-    width: 70%;
+    width: 95%;
     padding: 0.75rem 1rem;
     font-size: 1rem;
     border-radius: 0.5rem;
@@ -437,69 +471,82 @@ form {
       <?php unset($_SESSION['error']); ?>
     <?php endif; ?>
 
-    <!-- TABELL -->
-    <table>
-      <thead>
+             <!-- TABELL -->
+<!-- TABELL -->
+<!-- TABELL -->
+<table>
+    <thead>
         <tr>
-          <th>ID</th>
-          <th>Kull</th>
-          <th>Treningsdager</th>
-          <th>Beskrivelse</th>
-          <th>Handling</th>
+            <th>ID</th>
+            <th>Kull</th>
+            <th>Treningsdager</th>
+            <th>Beskrivelse</th>
+            <th>Trenere</th>
+            <th>Handling</th>
         </tr>
-      </thead>
-      <tbody>
-        <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
-        <tr>
-          <form action="process_treningsgruppe.php" method="POST" class="d-flex">
+    </thead>
+    <tbody>
+<?php foreach($stmt->fetchAll(PDO::FETCH_ASSOC) as $row): ?>
+    <tr>
+        <form action="process_treningsgruppe.php" method="POST" class="d-flex">
             <td class="align-middle"><?= $row['gruppe_id'] ?></td>
             <td>
-              <input
-                type="text"
-                name="kull"
-                value="<?= htmlspecialchars($row['kull']) ?>"
-                required
-                class="form-control form-control-sm"
-              >
+                <input
+                    type="text"
+                    name="kull"
+                    value="<?= htmlspecialchars($row['kull']) ?>"
+                    required
+                    class="form-control form-control-sm"
+                >
             </td>
             <td>
-              <input
-                type="text"
-                name="treningsdager"
-                value="<?= htmlspecialchars($row['treningsdager']) ?>"
-                required
-                class="form-control form-control-sm"
-              >
+                <input
+                    type="text"
+                    name="treningsdager"
+                    value="<?= htmlspecialchars($row['treningsdager']) ?>"
+                    required
+                    class="form-control form-control-sm"
+                >
             </td>
             <td>
-              <input
-                type="text"
-                name="beskrivelse"
-                value="<?= htmlspecialchars($row['beskrivelse']) ?>"
-                class="form-control form-control-sm"
-              >
+                <input
+                    type="text"
+                    name="beskrivelse"
+                    value="<?= htmlspecialchars($row['beskrivelse']) ?>"
+                    class="form-control form-control-sm"
+                >
             </td>
+<td>
+    <?php
+    $gruppe_trenere_stmt = $pdo->prepare("SELECT trener_id FROM Trener_Gruppe WHERE gruppe_id = ?");
+    $gruppe_trenere_stmt->execute([$row['gruppe_id']]);
+    $valgte_trenere = array_column($gruppe_trenere_stmt->fetchAll(PDO::FETCH_ASSOC), 'trener_id');
+    ?>
+<div class="trenere-scrollbox">
+  <?php foreach ($alle_trenere as $trener): ?>
+    <label class="trener-checkbox-label">
+      <input type="checkbox" name="trenere[]" value="<?= $trener['trener_id'] ?>"
+        <?= in_array($trener['trener_id'], $valgte_trenere) ? 'checked' : '' ?>>
+      <?= htmlspecialchars($trener['navn']) ?>
+    </label>
+  <?php endforeach; ?>
+</div>
+
+</td>
+
             <td class="d-flex gap-2">
-              <input type="hidden" name="gruppe_id" value="<?= $row['gruppe_id'] ?>">
-              <button
-                type="submit"
-                name="action"
-                value="update"
-                class="btn btn-warning"
-              >Oppdater</button>
-              <button
-                type="submit"
-                name="action"
-                value="delete"
-                class="btn btn-danger"
-                onclick="return confirm('Er du sikker på at du vil slette denne gruppen?')"
-              >Slett</button>
+                <input type="hidden" name="gruppe_id" value="<?= $row['gruppe_id'] ?>">
+                <button type="submit" name="action" value="update" class="btn btn-warning">Oppdater</button>
+                <button type="submit" name="action" value="delete" class="btn btn-danger"
+                    onclick="return confirm('Er du sikker på at du vil slette denne gruppen?')">Slett</button>
             </td>
-          </form>
-        </tr>
-        <?php endwhile; ?>
-      </tbody>
-    </table>
+        </form>
+    </tr>
+<?php endforeach; ?>
+</tbody>
+</table>
+
+
 
     <!-- PAGINERING -->
     <nav aria-label="Sidepaginering" class="mt-4 w-100 d-flex justify-content-end">
