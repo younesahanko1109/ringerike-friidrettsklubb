@@ -51,12 +51,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 exit();
             }
 
-            $responseData = json_decode($response, true);
-            if ($httpCode !== 200 || !isset($responseData['id'])) {
-                $_SESSION['error'] = "Feil ved opprettelse i Supabase (HTTP $httpCode): " . print_r($responseData, true);
-                header("Location: manage_members.php");
-                exit();
-            }
+$responseData = json_decode($response, true);
+$errorCode    = $responseData['error_code'] ?? null;
+
+// Dersom Supabase svarer med kode 400 OG vi ikke får en 'id'-nokkel,
+// sjekk om det er epost‐duplikat eller ugyldig epost.
+if ($httpCode !== 200 || !isset($responseData['id'])) {
+
+    if (in_array($errorCode, ['duplicate_user', 'email_address_invalid'], true)
+        || stripos($responseData['msg'] ?? '', 'already exists') !== false
+    ) {
+        // Brukervennlig feilmelding
+        $_SESSION['error'] = 'Det finnes allerede en bruker med denne e-posten.';
+    } else {
+        // Øvrige feil – behold så mye informasjon du ønsker
+        $msg = $responseData['msg'] ?? json_encode($responseData);
+        $_SESSION['error'] = "Feil ved opprettelse i Supabase (HTTP $httpCode): $msg";
+    }
+
+    header("Location: member_soknad.php");
+    exit();
+}
+
 
             $auth_user_id = $responseData['id'];
 
