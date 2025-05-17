@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $dato = $_POST['dato'] ?? null;
     $sted = $_POST['sted'] ?? null;
     $ovelse = $_POST['ovelse'] ?? null;
-    $distanse = $_POST['distanse'] ?? null;
+$distanse = isset($_POST['distanse']) && $_POST['distanse'] !== '' ? (int) $_POST['distanse'] : null;
     $startnummer = $_POST['startnummer'] ?? null;
     $resultat = $_POST['resultat'] ?? null;
     $plassering = $_POST['plassering'] ?? null;
