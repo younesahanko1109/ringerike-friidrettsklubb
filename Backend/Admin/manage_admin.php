@@ -415,7 +415,7 @@ td {
       <tbody>
         <?php while($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
         <tr>
-          <form action="process_administrator.php" method="POST" class="d-flex">
+          <form action="process_admin.php" method="POST" class="d-flex">
             <td class="align-middle"><?= $row['admin_id'] ?></td>
             <td>
               <input
