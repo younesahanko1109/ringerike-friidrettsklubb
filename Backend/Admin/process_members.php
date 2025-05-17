@@ -69,7 +69,7 @@ if ($httpCode !== 200 || !isset($responseData['id'])) {
         $_SESSION['error'] = "Feil ved opprettelse i Supabase (HTTP $httpCode): $msg";
     }
 
-    header("Location: member_soknad.php");
+    header("Location: manage_members.php");
     exit();
 }
 

@@ -63,14 +63,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ':fodselsdato' => $fodselsdato,
                     ':auth_user_id' => $auth_user_id
                 ]);
-            } else {
-                echo "❌ Feil ved registrering i Supabase Auth. HTTP-kode: $httpCode<br>";
-                echo "<pre>" . json_encode($responseData, JSON_PRETTY_PRINT) . "</pre>";
-                ob_end_flush();
+          // Sjekk om epost allerede finnes
+                $msg = 'Ukjent feil ved registrering. Vennligst prøv igjen.';
+                if (isset($responseData['error_code']) 
+                    && in_array($responseData['error_code'], ['duplicate_user','email_address_invalid'])
+                ) {
+                    $msg = 'Det finnes allerede en bruker med denne e-posten.';
+                }
+
+                // Lagre feilmelding i session og send tilbake til søknadsskjema
+                $_SESSION['signup_error'] = $msg;
+
+                // Rull tilbake output buffering
+                ob_end_clean();
+                header('Location: member_soknad.php');
                 exit();
             }
-        }
-
     } catch (Exception $e) {
         error_log("Database error: " . $e->getMessage());
         echo "En feil oppstod. Vennligst prøv igjen senere.";
