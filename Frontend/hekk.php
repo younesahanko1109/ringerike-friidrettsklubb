@@ -3,9 +3,11 @@
 
 <head>
     <meta charset="UTF-8" />
+		    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Løping - Ringerike FIK</title>
     <link rel="icon" type="image/png" href="Bilder/logo.png" />
-    <style>
+     <style>
     * {
         box-sizing: border-box;
     }
@@ -123,8 +125,7 @@
     }
 
     .content-section {
-        margin-top: 40px;
-        display: flex;
+        margin-top: 20px;        display: flex;
         flex-direction: column;
         align-items: center;
         text-align: left;
@@ -132,7 +133,7 @@
 
     .content-section img {
         width: 100%;
-        max-width: 800px;
+        max-width: 600px;
         border-radius: 10px;
         margin-top: 15px;
     }
@@ -338,7 +339,6 @@
 
         <div class="content-wrapper">
             <section class="content-section">
-                <h2>Om Hekkeløp</h2>
                 <p>Hekkeløp er en spennende gren innen friidrett som kombinerer hurtighet, rytme og koordinasjon.
                     Utøverne løper over en rekke hekker plassert med jevne mellomrom, noe som stiller krav til både
                     teknikk og eksplosivitet.</p>

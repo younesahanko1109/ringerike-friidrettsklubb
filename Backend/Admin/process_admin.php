@@ -64,14 +64,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             // Oppdater admin-data
             $sql = "UPDATE administratorer 
                     SET brukernavn = :brukernavn, 
-                        passord = :passord, 
                         epost = :epost, 
                         rolle = :rolle
                     WHERE admin_id = :admin_id";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':brukernavn' => $brukernavn,
-                ':passord' => password_hash($passord, PASSWORD_DEFAULT),
                 ':epost' => $epost,
                 ':rolle' => $rolle,
                 ':admin_id' => $admin_id

@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Løping - Ringerike FIK</title>
     <link rel="icon" type="image/png" href="Bilder/logo.png" />
     <style>
@@ -123,8 +125,7 @@
     }
 
     .content-section {
-        margin-top: 40px;
-        display: flex;
+        margin-top: 20px;        display: flex;
         flex-direction: column;
         align-items: center;
         text-align: left;
@@ -132,7 +133,7 @@
 
     .content-section img {
         width: 100%;
-        max-width: 800px;
+        max-width: 600px;
         border-radius: 10px;
         margin-top: 15px;
     }
@@ -338,7 +339,6 @@
 
         <div class="content-wrapper">
             <section class="content-section">
-                <h2>Om Løping</h2>
                 <p>Løping er en sentral del av friidrett og passer for alle – enten du vil konkurrere, holde deg i form
                     eller bare kjenne gleden av å løpe.</p>
                 <p>I Ringerike Friidrettsklubb legger vi vekt på et trygt og inkluderende miljø der barn, unge og voksne

@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
+				    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Om oss - Ringerike Friidrettsklubb</title>
     <link rel="icon" type="image/png" href="Bilder/logo.png" />
     <style>
@@ -217,7 +219,7 @@
     .content-wrapper h2 {
         font-size: 1.8rem;
         font-weight: 700;
-        margin-top: 40px;
+        margin-top: 0px;
         margin-bottom: 10px;
         color: #1a1a1a;
     }
@@ -301,7 +303,6 @@
         <p><strong>Sist oppdatert:</strong> 20. april 2025</p>
 
         <div class="content-wrapper">
-            <h1>Om Oss</h1>
             <p>Ringerike Friidrettsklubb ble stiftet i 1963 og har gjennom mer enn 60 år vokst til å bli en inkluderende
                 klubb med ca. 120 medlemmer i alle aldre.</p>
             <p>Vi holder til i vakre omgivelser ved Schjongslunden, med godt utstyrte treningsfasiliteter på Hønefoss

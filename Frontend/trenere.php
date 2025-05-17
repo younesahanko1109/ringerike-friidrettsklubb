@@ -6,6 +6,8 @@ require __DIR__ . '/supabase_connect.php';
 
 <head>
     <meta charset="UTF-8">
+				    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Våre Trenere</title>
     <link rel="icon" type="image/png" href="Bilder/logo.png" />
 
@@ -13,6 +15,13 @@ require __DIR__ . '/supabase_connect.php';
     * {
         box-sizing: border-box;
     }
+	/* Sørger for at menyen ligger øverst over bilder og annet innhold */
+nav,
+.menu-toggle,
+nav.active ul {
+  z-index: 1000;
+}
+
 
     body {
         font-family: Arial, sans-serif;
@@ -436,6 +445,12 @@ require __DIR__ . '/supabase_connect.php';
             <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
         </div>
     </footer>
+	    <script>
+    function toggleMenu() {
+        const nav = document.getElementById("navbar");
+        nav.classList.toggle("active");
+    }
+    </script>
 </body>
 
 </html>

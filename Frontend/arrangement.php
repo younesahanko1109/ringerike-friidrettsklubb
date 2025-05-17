@@ -1,12 +1,33 @@
 <?php
+session_start();
 require __DIR__ . '/supabase_connect.php';
 
-// Hent arrangementer + trenernavn
-$sql = "SELECT a.*, t.navn AS trener_navn 
-        FROM arrangement a 
-        LEFT JOIN trenere t ON a.trener_id = t.trener_id 
-        ORDER BY dato DESC, tid DESC";
-$stmt = $pdo->query($sql);
+// 1) Hent sidetall fra query (default = 1)
+$page   = isset($_GET['page'])   ? max((int)$_GET['page'], 1) : 1;
+
+// 2) Sett limit og regn ut offset
+$limit  = 6;
+$offset = ($page - 1) * $limit;
+
+// 3) Tell totalt antall arrangementer
+$countSql  = "SELECT COUNT(*) FROM arrangement";
+$countStmt = $pdo->query($countSql);
+$totalCount = (int)$countStmt->fetchColumn();
+$totalPages = (int)ceil($totalCount / $limit);
+
+// 4) Hent arrangementer for aktuell side
+$dataSql = "
+    SELECT a.*, t.navn AS trener_navn 
+      FROM arrangement a 
+ LEFT JOIN trenere t ON a.trener_id = t.trener_id 
+ ORDER BY dato DESC, tid DESC
+    LIMIT :limit
+   OFFSET :offset
+";
+$stmt = $pdo->prepare($dataSql);
+$stmt->bindValue(':limit',  $limit,  PDO::PARAM_INT);
+$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+$stmt->execute();
 $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -15,7 +36,15 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <head>
     <meta charset="UTF-8">
+					    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Arrangementer - Ringerike FIK</title>
+	  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+
     <link rel="icon" type="image/png" href="Bilder/logo.png" />
 
     <style>
@@ -40,6 +69,16 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
         align-items: center;
         position: relative;
     }
+/* Legg dette nederst i CSS-en din */
+.hero h1 {
+  /* Øker avstanden under tittelen */
+  margin-bottom: 50px;
+}
+
+/* Alternativt kan du gi grid’en litt luft over seg */
+.arrangement-grid {
+  margin-top: 30px;
+}
 
     .logo {
         display: flex;
@@ -79,7 +118,18 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
         flex-direction: column;
         cursor: pointer;
     }
+	/* Gjør paginerings-knappene mindre */
+.pagination .page-link {
+  padding: 0.25rem 0.5rem;  /* mindre vertikal og horisontal padding */
+  font-size: 0.875rem;      /* litt mindre tekst */
+  border-radius: 0.25rem;   /* litt slankere hjørner */
+}
 
+/* Juster også aktiv knapp om ønskelig */
+.pagination .page-item.active .page-link {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
     .menu-toggle span {
         background: white;
         height: 3px;
@@ -309,31 +359,61 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </nav>
     </header>
 
-
-    <div class="hero">
-        <div class="container">
-            <h1>Kommende arrangementer</h1>
-            <div class="arrangement-grid">
-                <?php foreach ($arrangementer as $arr): ?>
-                <div class="arrangement-kort">
-                    <h2><?= htmlspecialchars($arr['type']) ?></h2>
-                    <div class="felt"><span class="label">Arrangementnavn:</span> <?= htmlspecialchars($arr['navn']) ?>
-                    </div>
-                    <div class="felt"><span class="label">Dato:</span> <?= date('d.m.Y', strtotime($arr['dato'])) ?>
-                    </div>
-                    <div class="felt"><span class="label">Tid:</span>
-                        <?= $arr['tid'] ? date('H:i', strtotime($arr['tid'])) : 'Ikke angitt' ?></div>
-                    <div class="felt"><span class="label">Sted:</span> <?= htmlspecialchars($arr['sted']) ?></div>
-                    <div class="felt"><span class="label">Trener:</span>
-                        <?= htmlspecialchars($arr['trener_navn'] ?? 'Ikke angitt') ?></div>
-                    <div class="felt"><span class="label">Beskrivelse:</span><br>
-                        <?= nl2br(htmlspecialchars($arr['beskrivelse'])) ?></div>
+<div class="hero">
+    <div class="container">
+        <h1 class="fw-bold">Kommende arrangementer</h1>
+        <div class="arrangement-grid">
+            <?php foreach ($arrangementer as $arr): ?>
+            <div class="arrangement-kort">
+                <!-- Ny "Type"-kolonne -->
+                <div class="felt">
+                    <span class="label">Type:</span>
+                    <?= htmlspecialchars($arr['type']) ?>
                 </div>
-                <?php endforeach; ?>
+
+                <div class="felt">
+                    <span class="label">Dato:</span>
+                    <?= date('d.m.Y', strtotime($arr['dato'])) ?>
+                </div>
+                <div class="felt">
+                    <span class="label">Tid:</span>
+                    <?= $arr['tid'] ? date('H:i', strtotime($arr['tid'])) : 'Ikke angitt' ?>
+                </div>
+                <div class="felt">
+                    <span class="label">Sted:</span>
+                    <?= htmlspecialchars($arr['sted']) ?>
+                </div>
+                <div class="felt">
+                    <span class="label">Beskrivelse:</span><br>
+                    <?= nl2br(htmlspecialchars($arr['beskrivelse'])) ?>
+                </div>
             </div>
+            <?php endforeach; ?>
         </div>
     </div>
+</div>
 
+
+           <!-- Pagination -->
+            <?php if ($totalPages > 1): ?>
+            <nav aria-label="Sidepaginering" class="mt-4 w-100 d-flex justify-content-end">
+              <ul class="pagination">
+                <li class="page-item <?= $page <= 1 ? 'disabled' : '' ?>">
+                  <a class="page-link" href="?page=<?= max(1, $page - 1) ?>">Forrige</a>
+                </li>
+                <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                <li class="page-item <?= $i === $page ? 'active' : '' ?>">
+                  <a class="page-link" href="?page=<?= $i ?>"><?= $i ?></a>
+                </li>
+                <?php endfor; ?>
+                <li class="page-item <?= $page >= $totalPages ? 'disabled' : '' ?>">
+                  <a class="page-link" href="?page=<?= min($totalPages, $page + 1) ?>">Neste</a>
+                </li>
+              </ul>
+            </nav>
+            <?php endif; ?>
+        </div>
+    </div>
     <footer>
         <div class="footer-container">
             <div class="footer-section">
