@@ -1,5 +1,6 @@
 <?php
 session_start();
+// Hvis vi fikk lagt en feilmelding i session, vis den som en alert:
 if (!empty($_SESSION['signup_error'])) {
     $msg = addslashes($_SESSION['signup_error']);
     echo "<script>alert('{$msg}');</script>";
@@ -15,10 +16,7 @@ if (!empty($_SESSION['signup_error'])) {
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <style>
-    * {
-        box-sizing: border-box;
-
-    }
+    * { box-sizing: border-box; }
 
     body {
         font-family: Arial, sans-serif;
@@ -38,45 +36,24 @@ if (!empty($_SESSION['signup_error'])) {
         position: relative;
     }
 
-    .logo {
-        display: flex;
-        align-items: center;
-    }
+    .logo { display: flex; align-items: center; }
+    .logo img { height: 50px; margin-right: 10px; }
+    .logo span { font-size: 1.5rem; font-weight: bold; }
 
-    .logo img {
-        height: 50px;
-        margin-right: 10px;
-    }
-
-    .logo span {
-        font-size: 1.5rem;
-        font-weight: bold;
-    }
-
-    nav ul {
-        list-style: none;
-        display: flex;
-        gap: 20px;
-        margin: 0;
-        padding: 0;
-    }
-
+    nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
     nav ul li a {
         color: white;
         text-decoration: none;
         font-weight: bold;
+        transition: background-color 0.3s ease;
     }
-
     nav ul li a:hover {
-        color: #ffcc00;
+        background-color: rgba(255,255,255,0.1);
+        padding: 8px 12px;
+        border-radius: 5px;
     }
 
-    .menu-toggle {
-        display: none;
-        flex-direction: column;
-        cursor: pointer;
-    }
-
+    .menu-toggle { display: none; flex-direction: column; cursor: pointer; }
     .menu-toggle span {
         background: white;
         height: 3px;
@@ -84,26 +61,18 @@ if (!empty($_SESSION['signup_error'])) {
         margin: 4px 0;
         border-radius: 2px;
     }
-
     nav.active ul {
         display: flex;
         flex-direction: column;
         position: absolute;
         top: 70px;
-        left: 0;
-        right: 0;
+        left: 0; right: 0;
         background-color: #0056b3;
         padding: 20px 0;
     }
-
     @media (max-width: 768px) {
-        nav ul {
-            display: none;
-        }
-
-        .menu-toggle {
-            display: flex;
-        }
+        nav ul { display: none; }
+        .menu-toggle { display: flex; }
     }
 
     .hero {
@@ -111,7 +80,6 @@ if (!empty($_SESSION['signup_error'])) {
         padding: 50px 20px;
         background: linear-gradient(to bottom right, #d9eaff, #ffffff);
     }
-
     .hero h1 {
         padding-bottom: 20px;
         margin: 0;
@@ -119,16 +87,9 @@ if (!empty($_SESSION['signup_error'])) {
         color: #0056b3;
     }
 
-    .hero p {
-        color: #0056b3;
-        margin: 20px 0;
-        font-size: 1.2rem;
-    }
-
     .content {
         width: 100%;
         min-height: calc(100vh - 200px);
-        /* 🔥 Viktig: Tar høyde for header + footer */
         display: flex;
         justify-content: center;
         align-items: center;
@@ -136,57 +97,38 @@ if (!empty($_SESSION['signup_error'])) {
         padding: 40px 20px;
     }
 
-
     .medlemf {
         width: 100%;
         max-width: 600px;
         background: white;
         padding: 30px;
         border-radius: 15px;
-        /* Rundere kanter */
-
     }
 
-    .medlemf:hover {
+    #message {
+        display: none;
+        background: #f1f1f1;
+        color: #000;
+        padding: 15px;
+        margin-top: 10px;
+        border-radius: 5px;
     }
+    #message p {
+        margin: 0;
+        font-size: 0.9em;
+    }
+    .valid { color: green; }
+    .valid:before { content: "✔ "; }
+    .invalid { color: red; }
+    .invalid:before { content: "✖ "; }
 
-        #message {
-            display: none;
-            background: #f1f1f1;
-            color: #000;
-            padding: 15px;
-            margin-top: 10px;
-            border-radius: 5px;
-        }
-
-        #message p {
-            margin: 0;
-            font-size: 0.9em;
-        }
-
-        .valid {
-            color: green;
-        }
-
-        .valid:before {
-            content: "✔ ";
-        }
-
-        .invalid {
-            color: red;
-        }
-
-        .invalid:before {
-            content: "✖ ";
-        }
-		    .accordion-button:focus {
+    .accordion-button:focus {
         box-shadow: none;
         outline: none;
-        /* Fjern blå kant når trykket */
     }
 
-    /* Input og select: gi bedre fokus og mykhet */
-    form input,
+    /* Standard inputs unntatt checkbokser */
+    form input:not([type="checkbox"]),
     form select {
         width: 100%;
         padding: 10px;
@@ -196,15 +138,32 @@ if (!empty($_SESSION['signup_error'])) {
         font-size: 1rem;
         transition: border 0.3s ease, box-shadow 0.3s ease;
     }
-
-    form input:focus,
+    form input:not([type="checkbox"]):focus,
     form select:focus {
         border: 1px solid #0056b3;
         box-shadow: 0 0 5px rgba(0, 86, 179, 0.5);
         outline: none;
     }
 
-    /* Label: litt mer luft */
+    /* Tilbakestill checkbox-utseende */
+    input[type="checkbox"] {
+        width: auto;
+        padding: 0;
+        margin: 0 8px 0 0;
+        border: none;
+        background: none;
+        appearance: auto;
+        -webkit-appearance: checkbox;
+    }
+
+    /* GDPR-container */
+    .gdpr {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        margin-top: 15px;
+    }
+
     form label {
         font-weight: bold;
         margin-top: 15px;
@@ -212,7 +171,6 @@ if (!empty($_SESSION['signup_error'])) {
         text-align: left;
     }
 
-    /* Skjema-knapper: blå, matcher siden */
     .form-button {
         margin-top: 20px;
         padding: 12px 20px;
@@ -225,36 +183,21 @@ if (!empty($_SESSION['signup_error'])) {
         width: 100%;
         transition: background-color 0.3s ease, transform 0.2s ease;
     }
-
     .form-button:hover {
         background-color: #003d80;
         transform: translateY(-2px);
     }
-
-    /* Den andre knappen ("Tilbake") får samme stil */
     .form-button.secondary {
         background-color: #0056b3;
         color: white;
     }
-
     .form-button.secondary:hover {
         background-color: #003d80;
     }
 
     @media (max-width: 768px) {
-        .sidebar {
-            display: none;
-        }
-
-        .content {
-            margin-left: 0;
-            width: 100%;
-            padding: 10px;
-        }
-
-        form {
-            width: 100%;
-        }
+        .content { padding: 10px; }
+        form { width: 100%; }
     }
 
     footer {
@@ -263,7 +206,6 @@ if (!empty($_SESSION['signup_error'])) {
         padding: 30px 20px;
         text-align: center;
     }
-
     .footer-container {
         display: flex;
         justify-content: space-between;
@@ -271,116 +213,73 @@ if (!empty($_SESSION['signup_error'])) {
         max-width: 1000px;
         margin: auto;
     }
-
     .footer-section {
         flex: 1;
         min-width: 250px;
         padding: 10px;
     }
-
     .footer-section h3 {
         border-bottom: 2px solid white;
         display: inline-block;
         padding-bottom: 5px;
     }
-
     .footer-section ul {
         list-style: none;
         padding: 0;
     }
-
     .footer-section ul li {
         margin: 8px 0;
     }
-
     .footer-section ul li a {
         color: white;
         text-decoration: none;
     }
-
-    .footer-section form {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+    .footer-section ul li a:hover {
+        text-decoration: underline;
+        color: #ffcc00;
+        transition: all 0.3s ease;
     }
-
     .footer-section input,
     .footer-section button {
         padding: 10px;
         border-radius: 5px;
     }
-
     .footer-section button {
         background-color: #ffcc00;
         color: #0056b3;
         border: none;
         cursor: pointer;
     }
-
+    .footer-section button:hover {
+        background-color: #e6b800;
+        transition: all 0.3s ease;
+    }
     .social-icons {
         display: flex;
         justify-content: center;
         gap: 15px;
         margin-top: 20px;
     }
-
     .social-icons a {
         color: white;
         text-decoration: none;
         font-size: 1.2rem;
+        transition: transform 0.3s ease, color 0.3s ease;
     }
-
-    .footer-bottom {
-        margin-top: 20px;
-    }
-
-    nav ul li a {
-        transition: all 0.3s ease;
-    }
-
-
-    nav ul li a:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-        padding: 8px 12px;
-        border-radius: 5px;
-    }
-
-
-
-
-
-    .footer-section ul li a:hover {
-        text-decoration: underline;
-        color: #ffcc00;
-        transition: all 0.3s ease;
-    }
-
     .social-icons a:hover {
         color: #ffcc00;
         transform: scale(1.2);
-        transition: all 0.3s ease;
     }
-
-
-
-
-    .footer-section button:hover {
-        background-color: #e6b800;
-        transition: all 0.3s ease;
-    }
+    .footer-bottom { margin-top: 20px; }
 
     .form-buttons {
         display: flex;
         justify-content: space-between;
         gap: 10px;
-        /* Mellomrom mellom knappene */
         margin-top: 20px;
     }
+    .form-buttons .form-button { flex: 1; }
 
-    .form-buttons .form-button {
-        flex: 1;
-        /* Sørger for at knappene blir like store */
-    }
     </style>
 </head>
 
@@ -392,9 +291,7 @@ if (!empty($_SESSION['signup_error'])) {
             <span>Ringerike Friidrettsklubb</span>
         </div>
         <div class="menu-toggle" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
+            <span></span><span></span><span></span>
         </div>
         <nav id="navbar">
             <ul>
@@ -409,7 +306,7 @@ if (!empty($_SESSION['signup_error'])) {
     </header>
 
     <div class="hero">
-        <h1> Bli Medlem</h1>
+        <h1>Bli Medlem</h1>
         <div class="content">
 
             <form class="medlemf" id="medlemForm" action="process_soknad.php" method="POST">
@@ -431,8 +328,8 @@ if (!empty($_SESSION['signup_error'])) {
                 <input type="email" name="epost" required>
 
                 <label for="telefon">Telefon:</label>
-                <input type="tel" name="telefon" pattern="[49][0-9]{7}" title="8 sifre som starter med 4 eller 9"
-                    required>
+                <input type="tel" name="telefon" pattern="[49][0-9]{7}"
+                    title="8 sifre som starter med 4 eller 9" required>
 
                 <label for="passord">Passord:</label>
                 <input type="password" name="passord" id="passord"
@@ -451,70 +348,48 @@ if (!empty($_SESSION['signup_error'])) {
                 <input type="date" name="fodselsdato" id="fodselsdato" required>
                 <div id="fodselsdatoError" class="error"></div>
 
-                <div style="margin-top: 15px;">
+                <div class="gdpr">
                     <input type="checkbox" id="gdprCheckbox">
-                    <label for="gdprCheckbox">Jeg godtar at mine personopplysninger lagres og behandles i henhold til
-                        personvernerklæringen</a>.</label>
-                    <div id="checkboxError" style="color: red; display: none;">Du må godta personvernerklæringen for å
-                        sende inn søknaden.</div>
+                    <label for="gdprCheckbox">
+                        Jeg godtar at mine personopplysninger lagres og behandles i henhold til personvernerklæringen.
+                    </label>
+                </div>
+                <div id="checkboxError" style="color: red; display: none; margin-left: 28px;">
+                    Du må godta personvernerklæringen for å sende inn søknaden.
                 </div>
 
                 <div class="form-buttons">
-                    <button type="submit" name="action" value="add" class="form-button">
-                        Send søknad
-                    </button>
+                    <button type="submit" name="action" value="add" class="form-button">Send søknad</button>
                     <button type="button" class="form-button secondary"
-                        onclick="window.location.href='bekreftelse.php'">
-                        Tilbake
-                    </button>
+                        onclick="window.location.href='bekreftelse.php'">Tilbake</button>
                 </div>
-
-
             </form>
 
-
-
-
-
-
             <script>
-    const password = document.getElementById("passord");
-    const message = document.getElementById("message");
-    const letter = document.getElementById("letter");
-    const capital = document.getElementById("capital");
-    const number = document.getElementById("number");
-    const special = document.getElementById("special");
-    const length = document.getElementById("length");
+            const password = document.getElementById("passord");
+            const message = document.getElementById("message");
+            const letter = document.getElementById("letter");
+            const capital = document.getElementById("capital");
+            const number = document.getElementById("number");
+            const special = document.getElementById("special");
+            const length = document.getElementById("length");
 
-    password.onfocus = () => {
-        message.style.display = "block";
-    }
+            password.onfocus = () => { message.style.display = "block"; }
+            password.onblur  = () => { message.style.display = "none"; }
 
-    password.onblur = () => {
-        message.style.display = "none";
-    }
+            password.onkeyup = () => {
+                letter.className   = /[a-z]/.test(password.value)   ? "valid" : "invalid";
+                capital.className  = /[A-Z]/.test(password.value)   ? "valid" : "invalid";
+                number.className   = /[0-9]/.test(password.value)   ? "valid" : "invalid";
+                special.className  = /[\W_]/.test(password.value)   ? "valid" : "invalid";
+                length.className   = password.value.length >= 8     ? "valid" : "invalid";
+            }
 
-    password.onkeyup = () => {
-        // Lowercase
-        const lowerCase = /[a-z]/;
-        letter.className = lowerCase.test(password.value) ? "valid" : "invalid";
-
-        // Uppercase
-        const upperCase = /[A-Z]/;
-        capital.className = upperCase.test(password.value) ? "valid" : "invalid";
-
-        // Numbers
-        const numbers = /[0-9]/;
-        number.className = numbers.test(password.value) ? "valid" : "invalid";
-
-        // Special characters
-        const specialChar = /[\W_]/;
-        special.className = specialChar.test(password.value) ? "valid" : "invalid";
-
-        // Length
-        length.className = password.value.length >= 8 ? "valid" : "invalid";
-    }
+            function toggleMenu() {
+                document.getElementById("navbar").classList.toggle("active");
+            }
             </script>
+
         </div>
     </div>
 
@@ -551,18 +426,8 @@ if (!empty($_SESSION['signup_error'])) {
                 <a href="#">Instagram</a>
                 <a href="#">Twitter</a>
             </div>
-            <p>
-                &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.
-            </p>
+            <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
         </div>
     </footer>
-
-    <script>
-    function toggleMenu() {
-        const nav = document.getElementById("navbar");
-        nav.classList.toggle("active");
-    }
-    </script>
 </body>
-
 </html>
