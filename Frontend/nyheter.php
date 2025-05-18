@@ -176,12 +176,15 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         flex-direction: column;
         cursor: pointer;
     }
+
+
 	.pagination {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 2rem;
+  justify-content: end; /* eller center om du vil ha den midtstilt */
   gap: 0.25rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
 }
 
 .pagination .page-item {
@@ -189,20 +192,20 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 .pagination .page-link {
-  display: block;
-  padding: 0.375rem 0.75rem;
-  font-size: 1rem;
-  font-weight: 400; /* Sørger for at "Forrige" og "Neste" ikke er bold */
   color: #0d6efd;
   background-color: #fff;
   border: 1px solid #dee2e6;
-  border-radius: 0.25rem; /* mindre radius som i Bootstrap 5 */
-  transition: background-color 0.2s ease-in-out;
+  padding: 0.4rem 0.75rem;  /* ← Høyere enn nyhetssiden */
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+  line-height: 1;            /* smal høyde */
+  text-decoration: none;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
 .pagination .page-link:hover {
   background-color: #e9ecef;
-  text-decoration: none;
 }
 
 .pagination .page-item.active .page-link {
