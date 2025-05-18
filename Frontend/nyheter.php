@@ -176,45 +176,47 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         flex-direction: column;
         cursor: pointer;
     }
-	/* PAGINERING - desktop og mobilvennlig */
-.pagination {
-  margin-top: 1.5rem;
+	.pagination {
   display: flex;
-  flex-wrap: wrap; /* gjør at pagineringen bryter linje på mobil */
-  justify-content: flex-end;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 2rem;
+  gap: 0.25rem;
 }
 
 .pagination .page-item {
-  margin: 0;
+  display: inline;
 }
 
 .pagination .page-link {
-  padding: 0.4rem 0.75rem;
-  font-size: 0.875rem;
-  border-radius: 0.25rem;
-  color: #007bff;
-  text-decoration: none;
+  display: block;
+  padding: 0.5rem 0.75rem;
+  color: #0d6efd;
+  background-color: #fff;
   border: 1px solid #dee2e6;
-  background-color: white;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out;
 }
 
 .pagination .page-link:hover {
-  background-color: #e9ecef;
+  background-color: #f1f1f1;
+  text-decoration: none;
 }
 
 .pagination .page-item.active .page-link {
-  background-color: #1abc9c;
-  border-color: #1abc9c;
-  color: white;
+  color: #fff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
 }
 
 .pagination .page-item.disabled .page-link {
   color: #6c757d;
-  pointer-events: none;
   background-color: #f8f9fa;
   border-color: #dee2e6;
+  pointer-events: none;
 }
+
 
 
     .menu-toggle span {
