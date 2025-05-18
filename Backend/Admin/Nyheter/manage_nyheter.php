@@ -394,30 +394,40 @@ form {
     width: 100%;
     margin-bottom: 10px;
   }
-  /* Sikrer at både aktive og inaktive side-linker får lik størrelse */
-.pagination .page-item .page-link {
-  /* Juster disse etter ønsket størrelse */
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  /* Sentrerer tallet horisontalt og vertikalt */
+ /* PAGINERING - desktop og mobiltilpasset */
+.pagination {
+  margin-top: 1.5rem;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Fjerner evt. ulik høyde fra padding */
-  line-height: 1;
-  font-size: 0.9rem;
+  flex-wrap: wrap;              /* tillater linjeskift på mobil */
+  justify-content: flex-end;
+  gap: 0.5rem;
 }
 
+.pagination .page-item {
+  margin: 0;
+}
 
-  .pagination .page-link {
-    padding: 1.25rem 0.5rem;
-    font-size: 0.75rem;
-  }
-  .pagination .page-item {
-  margin: 0 0.25rem; /* topp/bunn 0, venstre/høyre 0.25rem */
+.pagination .page-link {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
+  color: #007bff;
+  text-decoration: none;
+  border: 1px solid #dee2e6;
+  background-color: white;
+}
+
+.pagination .page-link:hover {
+  background-color: #e9ecef;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #1abc9c;
+  border-color: #1abc9c;
+  color: white;
 }
 }
+
 
 
 
