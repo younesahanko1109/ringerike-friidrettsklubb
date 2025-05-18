@@ -192,6 +192,15 @@ ul.pagination {
   border: none;
 }
 
+nav[aria-label="Sidepaginering"] {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+
 
 
 h2,
