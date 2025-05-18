@@ -279,7 +279,7 @@ form {
 
 .table-wrapper .search-form input.form-control {
   flex: 1;                          
-  width: 40% /* overstyr faste bredder */
+  width: 40%; /* overstyr faste bredder */
   max-width: none !important;
 
     border-radius: 4px;
