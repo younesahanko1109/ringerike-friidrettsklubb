@@ -190,14 +190,15 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 .pagination .page-link {
   display: block;
-  padding: 0.375rem 0.75rem;
+  padding: 0.375rem 0.75rem;        /* Dette er standard i Bootstrap 5 */
   font-size: 1rem;
-  font-weight: 400; /* Sørger for at "Forrige" og "Neste" ikke er bold */
+  font-weight: 400;
+  line-height: 1.5;                  /* Viktig for lik høyde */
   color: #0d6efd;
   background-color: #fff;
   border: 1px solid #dee2e6;
-  border-radius: 0.25rem; /* mindre radius som i Bootstrap 5 */
-  transition: background-color 0.2s ease-in-out;
+  border-radius: 0.25rem;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
 .pagination .page-link:hover {
@@ -206,6 +207,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 .pagination .page-item.active .page-link {
+  z-index: 3;
   color: #fff;
   background-color: #0d6efd;
   border-color: #0d6efd;
