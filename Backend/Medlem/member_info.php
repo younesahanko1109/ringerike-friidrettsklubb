@@ -134,6 +134,8 @@ try {
 
 <head>
     <meta charset="UTF-8" />
+			    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Medlemsinformasjon</title>
     <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png" />
     <style>
@@ -253,6 +255,81 @@ h2 {
         margin-top: 30px;
         display: inline-block;
     }
+@media (max-width: 768px) {
+    body {
+        padding: 0 2px;
+    }
+
+    h1, h2 {
+        font-size: 1.2rem !important;
+        margin-top: 58px !important;
+        margin-bottom: 18px !important;
+        text-align: center;
+    }
+
+    .section-box {
+        padding: 10px 4px;
+        margin-top: 16px;
+        margin-bottom: 1.5rem;
+        border-radius: 8px;
+
+        /* NYTT: Sentrer innholdet */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .section-box h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+        margin-top: 0;
+    }
+
+    .table-responsive {
+        width: 100%;
+        display: flex;                  /* Nytt: flexbox */
+        justify-content: center;        /* NYTT: Sentrer tabellen horisontalt */
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        font-size: 0.92rem;
+        margin-top: 12px;
+        width: auto;                    /* NYTT: Ikke tving til 100% */
+        min-width: 320px;               /* Mindre min-width */
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+        overflow-x: auto;
+    }
+
+    th, td {
+        padding: 7px 8px;
+        white-space: nowrap;
+    }
+
+    /* OPPDATERT: Smalere, sentrerte knapper */
+    .avslutt-btn, .logout-btn {
+        min-width: 100px;
+        max-width: 120px;
+        width: 70vw;
+        margin: 16px 0 0 0;
+        display: block;
+        font-size: 0.77rem;
+        padding: 8px 0;
+        text-align: center;
+    }
+
+    /* Gir ekstra margin under siste knapp hvis ønskelig */
+    .logout-btn {
+        margin-top: 10px;
+        margin-bottom: 24px;
+    }
+}
+
+
     </style>
 </head>
 
@@ -427,14 +504,15 @@ h2 {
     <?php endif; ?>
   </div>
 
-  <form method="POST" onsubmit="return confirm('Avslutte medlemskap?');">
-    <button type="submit" name="avslutt_medlemskap" class="avslutt-btn">
-      Avslutt medlemskap
-    </button>
-  </form>
+
 
   <p style="margin-top:2rem;">
     <a href="../logout.php" class="logout-btn">Logg ut</a>
   </p>
+    <form method="POST" onsubmit="return confirm('Avslutte medlemskap?');">
+    <button type="submit" name="avslutt_medlemskap" class="avslutt-btn">
+      Avslutt medlemskap
+    </button>
+  </form>
 </body>
 </html>

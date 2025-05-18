@@ -281,6 +281,7 @@ li {
 
 /* Mobiltilpasning */
 @media (max-width: 768px) {
+	
     .sidebar {
         width: 100%;
         left: -100%;
@@ -299,7 +300,9 @@ li {
         display: block;
     }
 
+
     .content {
+		padding-top: 70px 
         padding: 10px;
         margin-left: 0 !important;
     }
@@ -398,7 +401,7 @@ li {
 </div>
 
     <div class="content">
-        <h2>
+        <h2 class="welcome-title">
             Velkommen,
             <?php echo htmlspecialchars($trener['navn']); ?>!
         </h2>
