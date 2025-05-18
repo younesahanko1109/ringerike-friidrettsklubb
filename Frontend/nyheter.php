@@ -176,12 +176,14 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         flex-direction: column;
         cursor: pointer;
     }
+
+    
 	.pagination {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 2rem;
+  justify-content: end; /* eller center om du vil ha den midtstilt */
   gap: 0.25rem;
+  margin-top: 2rem;
 }
 
 .pagination .page-item {
@@ -189,25 +191,23 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 .pagination .page-link {
-  display: block;
-  padding: 0.375rem 0.75rem;        /* Dette er standard i Bootstrap 5 */
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;                  /* Viktig for lik høyde */
   color: #0d6efd;
   background-color: #fff;
   border: 1px solid #dee2e6;
   border-radius: 0.25rem;
+  padding: 0.25rem 0.5rem;   /* mindre padding = tynnere look */
+  font-size: 0.875rem;       /* mindre tekst */
+  font-weight: 500;
+  line-height: 1;            /* smal høyde */
+  text-decoration: none;
   transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
 .pagination .page-link:hover {
   background-color: #e9ecef;
-  text-decoration: none;
 }
 
 .pagination .page-item.active .page-link {
-  z-index: 3;
   color: #fff;
   background-color: #0d6efd;
   border-color: #0d6efd;
