@@ -74,7 +74,7 @@ while ($a = $admStmt->fetch(PDO::FETCH_ASSOC)) {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <link rel="icon" type="image/png" href="../../Frontend/Bilder/logo.png">
+    <link rel="icon" type="image/png" href="../../../Frontend/Bilder/logo.png">
 <style>
 /* Reset og grunnleggende styling */
 * {
@@ -239,17 +239,26 @@ input, select {
     margin: 0;        /* fjerner evt. margin-top fra global knapp-styling */
 }
 /* Gjør paginerings-knappene mindre */
-.pagination .page-link {
-  padding: 0.25rem 0.5rem;  /* mindre vertikal og horisontal padding */
-  font-size: 0.875rem;      /* litt mindre tekst */
-  border-radius: 0.25rem;   /* litt slankere hjørner */
+/* PAGINATION */
+.pagination {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
 }
 
-/* Juster også aktiv knapp om ønskelig */
-.pagination .page-item.active .page-link {
+.pagination .page-link {
   padding: 0.25rem 0.5rem;
   font-size: 0.875rem;
+  border-radius: 0.25rem;
 }
+
+.pagination .page-item.active .page-link {
+  background-color: #1abc9c;
+  border-color: #1abc9c;
+  color: white;
+}
+
 
 
 /* SKJEMA */
