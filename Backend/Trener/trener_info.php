@@ -245,6 +245,11 @@ li {
 }
 
 
+.pagination .page-link {
+  background-color: red !important;
+}
+
+
 /* —— Små, høyrejusterte pagineringsknapper —— */
 
 
