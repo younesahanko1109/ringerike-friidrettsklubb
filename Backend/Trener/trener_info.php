@@ -200,6 +200,12 @@ nav[aria-label="Sidepaginering"] {
   border: none;
 }
 
+.pagination .page-item {
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border: none !important;
+}
 
 
 
