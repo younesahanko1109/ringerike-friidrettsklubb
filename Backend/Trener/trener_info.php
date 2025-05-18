@@ -144,18 +144,41 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-/* Gjør paginerings-knappene mindre */
-.pagination .page-link {
-  padding: 0.25rem 0.5rem;  /* mindre vertikal og horisontal padding */
-  font-size: 0.875rem;      /* litt mindre tekst */
-  border-radius: 0.25rem;   /* litt slankere hjørner */
-}
+ .pagination .page-item {
+    margin: 0 0.25rem;
+  }
 
-/* Juster også aktiv knapp om ønskelig */
-.pagination .page-item.active .page-link {
-  padding: 0.25rem 0.5rem;
-  font-size: 0.875rem;
-}
+  .pagination .page-link {
+    background-color: white;
+    border: 1px solid #dee2e6;
+    color: #0d6efd;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    transition: background-color 0.2s ease;
+    text-align: center;
+    min-width: 2.5rem;
+  }
+
+  .pagination .page-link:hover {
+    background-color: #e9ecef;
+    color: #0a58ca;
+    text-decoration: none;
+  }
+
+  .pagination .page-item.active .page-link {
+    background-color: #0d6efd;
+    color: white;
+    font-weight: bold;
+    border-color: #0d6efd;
+  }
+
+  .pagination .page-item.disabled .page-link {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    border-color: #dee2e6;
+    pointer-events: none;
+  }
 
 h2,
 h3 {
