@@ -321,18 +321,19 @@
             <label for="medlem_id">Medlem ID:</label>
             <select name="medlem_id" id="medlem_id" required>
                 <option value="">Velg medlem ID</option>
-                <?php
-            require __DIR__ . '/../supabase_connect.php';
-            $sql = "SELECT medlem_id, navn, medlemskapstype FROM Medlemmer";
-            $stmt = $pdo->query($sql);
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<option value='{$row['medlem_id']}' 
-                            data-navn='{$row['navn']}' 
-                            data-medlemskap='{$row['medlemskapstype']}'>
-                            {$row['medlem_id']} - {$row['navn']} ({$row['medlemskapstype']})
-                      </option>";
-            }
-            ?>
+<?php
+require __DIR__ . '/../supabase_connect.php';
+$sql = "SELECT medlem_id, navn, medlemskapstype FROM Medlemmer WHERE status IN ('aktiv', 'uaktiv')";
+$stmt = $pdo->query($sql);
+while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+    echo "<option value='{$row['medlem_id']}' 
+                data-navn='{$row['navn']}' 
+                data-medlemskap='{$row['medlemskapstype']}'>
+                {$row['medlem_id']} - {$row['navn']} ({$row['medlemskapstype']})
+          </option>";
+}
+?>
+
             </select>
 
             <label for="type">Medlemskapstype:</label>
