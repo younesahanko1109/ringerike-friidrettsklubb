@@ -401,7 +401,22 @@ h2 {
             <td><?= htmlspecialchars($b['betaling_id']) ?></td>
             <td><?= htmlspecialchars($b['belop']) ?> kr</td>
             <td><?= htmlspecialchars($b['betalingsfrist']) ?></td>
-            <td><?= htmlspecialchars($b['status']) ?></td>
+<td>
+  <?php
+    $status = strtolower($b['status']);
+    $class = '';
+    if ($status === 'betalt' || $status === 'fullført') {
+        $class = 'status-betalt';
+    } elseif ($status === 'ventende') {
+        $class = 'status-ventende';
+    } elseif ($status === 'avbrutt' || $status === 'uaktiv') {
+        $class = 'status-avbrutt';
+    }
+  ?>
+  <span class="<?= $class ?>">
+    <?= htmlspecialchars($b['status']) ?>
+  </span>
+</td>
             <td><?= htmlspecialchars($b['kid_nr']) ?></td>
             <td><?= htmlspecialchars(substr($b['fakturadato'],0,10)) ?></td>
           </tr>
