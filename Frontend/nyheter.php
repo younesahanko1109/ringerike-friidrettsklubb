@@ -190,17 +190,18 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 .pagination .page-link {
   display: block;
-  padding: 0.5rem 0.75rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400; /* Sørger for at "Forrige" og "Neste" ikke er bold */
   color: #0d6efd;
   background-color: #fff;
   border: 1px solid #dee2e6;
-  border-radius: 0.375rem;
-  font-size: 1rem;
-  transition: all 0.2s ease-in-out;
+  border-radius: 0.25rem; /* mindre radius som i Bootstrap 5 */
+  transition: background-color 0.2s ease-in-out;
 }
 
 .pagination .page-link:hover {
-  background-color: #f1f1f1;
+  background-color: #e9ecef;
   text-decoration: none;
 }
 
@@ -216,6 +217,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
   border-color: #dee2e6;
   pointer-events: none;
 }
+
 
 
 
