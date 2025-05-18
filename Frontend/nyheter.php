@@ -177,7 +177,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
         cursor: pointer;
     }
 
-    
+
 	.pagination {
   display: flex;
   flex-wrap: wrap;
@@ -194,9 +194,9 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
   color: #0d6efd;
   background-color: #fff;
   border: 1px solid #dee2e6;
+  padding: 0.4rem 0.75rem;  /* ← Høyere enn nyhetssiden */
+  font-size: 0.875rem;
   border-radius: 0.25rem;
-  padding: 0.25rem 0.5rem;   /* mindre padding = tynnere look */
-  font-size: 0.875rem;       /* mindre tekst */
   font-weight: 500;
   line-height: 1;            /* smal høyde */
   text-decoration: none;
