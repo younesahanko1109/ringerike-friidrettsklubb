@@ -50,7 +50,7 @@ $dataSql = "
       FROM arrangement a
       JOIN trenere t USING (trener_id)
     $where
-    ORDER BY a.arrangement_id ASC
+    ORDER BY a.arrangement_id desc
     LIMIT :limit
    OFFSET :offset
 ";

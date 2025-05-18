@@ -6,7 +6,7 @@ require __DIR__ . '/supabase_connect.php';
 $page   = isset($_GET['page'])   ? max((int)$_GET['page'], 1) : 1;
 
 // 2) Sett limit og regn ut offset
-$limit  = 6;
+$limit  = 4;
 $offset = ($page - 1) * $limit;
 
 // 3) Tell totalt antall arrangementer

@@ -42,7 +42,7 @@ $stmt = $pdo->prepare("
     SELECT *
       FROM Friidrettresultater
     $where
-  ORDER BY resultat_f_id ASC
+  ORDER BY resultat_f_id desc
     LIMIT :limit
    OFFSET :offset
 ");

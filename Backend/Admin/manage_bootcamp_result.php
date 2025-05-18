@@ -42,7 +42,7 @@ $stmt = $pdo->prepare("
     SELECT *
       FROM Bootcampresultater
     $where
-  ORDER BY resultat_b_id ASC
+  ORDER BY resultat_b_id desc
     LIMIT :limit
    OFFSET :offset
 ");
