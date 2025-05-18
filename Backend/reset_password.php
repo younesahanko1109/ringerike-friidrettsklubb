@@ -5,104 +5,46 @@
     <meta charset="UTF-8">
     <title>Tilbakestill Passord</title>
     <link rel="icon" type="image/png" href="../Frontend/Bilder/logo.png" />
-#message {
-    display: none;
-    background: #f1f1f1;
-    color: #000;
-    padding: 15px;
-    margin-top: 10px;
-    border-radius: 5px;
-}
+    <style>
+    #message {
+        display: none;
+        background: #f1f1f1;
+        color: #000;
+        padding: 15px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
 
-#message p {
-    margin: 0;
-    font-size: 0.9em;
-}
+    #message p {
+        margin: 0;
+        font-size: 0.9em;
+    }
 
-.valid {
-    color: green;
-}
-.valid:before {
-    content: "✔ ";
-}
-.invalid {
-    color: red;
-}
-.invalid:before {
-    content: "✖ ";
-}
+    .valid {
+        color: green;
+    }
 
-.success-message {
-    background-color: #d4edda;
-    color: #155724;
-    padding: 10px;
-    border: 1px solid #c3e6cb;
-    border-radius: 5px;
-    margin-bottom: 20px;
-}
+    .valid:before {
+        content: "✔ ";
+    }
 
-/* NY, PROFF STIL FOR INPUT OG KNAPP */
-form {
-    max-width: 380px;
-    margin: 30px auto 0 auto;
-    padding: 32px 24px 24px 24px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(44, 62, 80, 0.10);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
+    .invalid {
+        color: red;
+    }
 
-form label {
-    font-weight: 600;
-    margin-bottom: 6px;
-    color: #333;
-}
+    .invalid:before {
+        content: "✖ ";
+    }
 
-form input[type="password"] {
-    width: 100%;
-    padding: 11px 12px;
-    font-size: 1rem;
-    border: 1.5px solid #dbe1e8;
-    border-radius: 7px;
-    background: #f6fafd;
-    margin-bottom: 4px;
-    box-sizing: border-box;
-    transition: border-color 0.2s;
-}
-
-form input[type="password"]:focus {
-    outline: none;
-    border-color: #4285f4;
-    background: #eef6fc;
-}
-
-#matchError {
-    margin-bottom: 2px;
-}
-
-/* Moderne knapp */
-form button[type="submit"] {
-    margin-top: 10px;
-    padding: 11px 0;
-    width: 100%;
-    background: #4285f4;
-    color: #fff;
-    border: none;
-    border-radius: 7px;
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s;
-    box-shadow: 0 2px 8px rgba(44,62,80,0.06);
-}
-
-form button[type="submit"]:hover {
-    background: #1b6ae0;
-}
-
+    .success-message {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 10px;
+        border: 1px solid #c3e6cb;
+        border-radius: 5px;
+        margin-bottom: 20px;
+    }
+    </style>
     <script>
     if (window.location.hash) {
         const params = new URLSearchParams(window.location.hash.substring(1));
