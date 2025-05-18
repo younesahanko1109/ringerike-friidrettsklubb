@@ -184,6 +184,7 @@ $nyheter = $stmt->fetchAll(PDO::FETCH_ASSOC);
   justify-content: end; /* eller center om du vil ha den midtstilt */
   gap: 0.25rem;
   margin-top: 2rem;
+  margin-bottom: 2rem;
 }
 
 .pagination .page-item {
