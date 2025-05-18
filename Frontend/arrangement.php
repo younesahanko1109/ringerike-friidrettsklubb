@@ -118,17 +118,44 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
         flex-direction: column;
         cursor: pointer;
     }
-	/* Gjør paginerings-knappene mindre */
-.pagination .page-link {
-  padding: 0.25rem 0.5rem;  /* mindre vertikal og horisontal padding */
-  font-size: 0.875rem;      /* litt mindre tekst */
-  border-radius: 0.25rem;   /* litt slankere hjørner */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
 }
 
-/* Juster også aktiv knapp om ønskelig */
+.pagination .page-item {
+  margin: 0 0.25rem;
+}
+
+.pagination .page-link {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.9rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  background-color: #f8f9fa;
+  color: #333;
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+}
+
+.pagination .page-link:hover {
+  background-color: #e2e6ea;
+  text-decoration: none;
+}
+
 .pagination .page-item.active .page-link {
-  padding: 0.25rem 0.5rem;
-  font-size: 0.875rem;
+  background-color: #0d6efd;
+  color: white;
+  font-weight: bold;
+  border-color: #0d6efd;
+}
+
+.pagination .page-item.disabled .page-link {
+  pointer-events: none;
+  background-color: #f8f9fa;
+  color: #6c757d;
+  border-color: #dee2e6;
 }
     .menu-toggle span {
         background: white;
