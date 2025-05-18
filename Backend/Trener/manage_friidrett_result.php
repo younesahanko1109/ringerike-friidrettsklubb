@@ -581,7 +581,7 @@ form {
 
 <div class="button-group">
   <a href="add_friidrett_result.php" class="btn btn-primary">Tilbake til Legg til resultat</a>
-  <a href="start_side.php" class="btn btn-primary">Tilbake til forsiden</a>
+  <a href="trener_info.php" class="btn btn-primary">Tilbake til forsiden</a>
 </div>
 
 	    <script>

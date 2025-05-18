@@ -504,7 +504,7 @@ form {
   <!-- HANDLINGSKNAPPER -->
   <div class="button-group mt-4">
     <a href="add_treningsgruppe.php" class="btn btn-primary me-2">Legg til ny gruppe</a>
-    <a href="start_side.php" class="btn btn-secondary">Tilbake til forsiden</a>
+    <a href="trener_info.php" class="btn btn-secondary">Tilbake til forsiden</a>
   </div>
 </div>
 
