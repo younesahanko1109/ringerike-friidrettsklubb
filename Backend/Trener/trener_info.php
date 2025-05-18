@@ -144,22 +144,23 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
- .pagination .page-item {
-  margin: 0 0.25rem;
+.pagination .page-item {
+  margin: 0 0.2rem;
 }
 
 .pagination .page-link {
   background-color: white;
   border: 1px solid #dee2e6;
   color: #0d6efd;
-  font-size: 1rem;
-  padding: 0.5rem 1rem;
+  font-size: 0.875rem;         /* litt mindre tekst */
+  padding: 0.3rem 0.75rem;     /* mindre vertikal og horisontal padding */
   border-radius: 0.375rem;
   transition: background-color 0.2s ease;
   text-align: center;
-  min-width: 2.5rem;
-  outline: none; /* Fjern blå ramme */
-  box-shadow: none; /* Fjern blå skygge */
+  min-width: 2rem;             /* gjør knappene smalere */
+  line-height: 1.25;           /* slank høyde */
+  box-shadow: none;
+  outline: none;
 }
 
 .pagination .page-link:hover {
@@ -173,7 +174,6 @@ body {
   color: white;
   font-weight: bold;
   border-color: #0d6efd;
-  box-shadow: none;
 }
 
 .pagination .page-item.disabled .page-link {
@@ -182,6 +182,16 @@ body {
   border-color: #dee2e6;
   pointer-events: none;
 }
+
+/* Fjerner ekstra ramme rundt hele pagineringen */
+ul.pagination {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
 
 
 h2,
