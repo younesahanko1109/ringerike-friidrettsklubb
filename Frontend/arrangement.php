@@ -120,43 +120,47 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 .pagination {
   display: flex;
-  justify-content: center;
-  margin-top: 1rem;
+  flex-wrap: wrap;
+  justify-content: end; /* eller center om du vil ha den midtstilt */
+  gap: 0.25rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
 }
 
 .pagination .page-item {
-  margin: 0 0.25rem;
+  display: inline;
 }
 
 .pagination .page-link {
-  padding: 0.25rem 0.75rem;
-  font-size: 0.9rem;
+  color: #0d6efd;
+  background-color: #fff;
   border: 1px solid #dee2e6;
-  border-radius: 0.5rem;
-  background-color: #f8f9fa;
-  color: #333;
-  box-shadow: none;
-  transition: background-color 0.2s ease;
+  padding: 0.4rem 0.75rem;  /* ← Høyere enn nyhetssiden */
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+  line-height: 1;            /* smal høyde */
+  text-decoration: none;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
 .pagination .page-link:hover {
-  background-color: #e2e6ea;
-  text-decoration: none;
+  background-color: #e9ecef;
 }
 
 .pagination .page-item.active .page-link {
+  color: #fff;
   background-color: #0d6efd;
-  color: white;
-  font-weight: bold;
   border-color: #0d6efd;
 }
 
 .pagination .page-item.disabled .page-link {
-  pointer-events: none;
-  background-color: #f8f9fa;
   color: #6c757d;
+  background-color: #f8f9fa;
   border-color: #dee2e6;
+  pointer-events: none;
 }
+
     .menu-toggle span {
         background: white;
         height: 3px;
