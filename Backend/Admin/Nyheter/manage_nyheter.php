@@ -238,25 +238,47 @@ input, select {
 .button-group .btn {
     margin: 0;        /* fjerner evt. margin-top fra global knapp-styling */
 }
-/* Gjør paginerings-knappene mindre */
-/* PAGINATION */
 .pagination {
-  margin-top: 1.5rem;
   display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: end; /* eller center om du vil ha den midtstilt */
+  gap: 0.25rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.pagination .page-item {
+  display: inline;
 }
 
 .pagination .page-link {
-  padding: 0.25rem 0.5rem;
+  color: #0d6efd;
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  padding: 0.4rem 0.75rem;  /* ← Høyere enn nyhetssiden */
   font-size: 0.875rem;
   border-radius: 0.25rem;
+  font-weight: 500;
+  line-height: 1;            /* smal høyde */
+  text-decoration: none;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+.pagination .page-link:hover {
+  background-color: #e9ecef;
 }
 
 .pagination .page-item.active .page-link {
-  background-color: #1abc9c;
-  border-color: #1abc9c;
-  color: white;
+  color: #fff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #6c757d;
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+  pointer-events: none;
 }
 
 
@@ -393,38 +415,7 @@ form {
     width: 100%;
     margin-bottom: 10px;
   }
- /* PAGINERING - desktop og mobiltilpasset */
-.pagination {
-  margin-top: 1.5rem;
-  display: flex;
-  flex-wrap: wrap;              /* tillater linjeskift på mobil */
-  justify-content: flex-end;
-  gap: 0.5rem;
-}
-
-.pagination .page-item {
-  margin: 0;
-}
-
-.pagination .page-link {
-  padding: 0.4rem 0.75rem;
-  font-size: 0.875rem;
-  border-radius: 0.25rem;
-  color: #007bff;
-  text-decoration: none;
-  border: 1px solid #dee2e6;
-  background-color: white;
-}
-
-.pagination .page-link:hover {
-  background-color: #e9ecef;
-}
-
-.pagination .page-item.active .page-link {
-  background-color: #1abc9c;
-  border-color: #1abc9c;
-  color: white;
-}
+ 
 }
 
 

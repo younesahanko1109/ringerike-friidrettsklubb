@@ -240,17 +240,47 @@ input, select {
 .button-group .btn {
     margin: 0;        /* fjerner evt. margin-top fra global knapp-styling */
 }
-/* Gjør paginerings-knappene mindre */
-.pagination .page-link {
-  padding: 0.25rem 0.5rem;  /* mindre vertikal og horisontal padding */
-  font-size: 0.875rem;      /* litt mindre tekst */
-  border-radius: 0.25rem;   /* litt slankere hjørner */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end; /* eller center om du vil ha den midtstilt */
+  gap: 0.25rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
 }
 
-/* Juster også aktiv knapp om ønskelig */
-.pagination .page-item.active .page-link {
-  padding: 0.25rem 0.5rem;
+.pagination .page-item {
+  display: inline;
+}
+
+.pagination .page-link {
+  color: #0d6efd;
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  padding: 0.4rem 0.75rem;  /* ← Høyere enn nyhetssiden */
   font-size: 0.875rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+  line-height: 1;            /* smal høyde */
+  text-decoration: none;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+.pagination .page-link:hover {
+  background-color: #e9ecef;
+}
+
+.pagination .page-item.active .page-link {
+  color: #fff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #6c757d;
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+  pointer-events: none;
 }
 
 
@@ -288,12 +318,11 @@ form {
 }
 
 .table-wrapper .search-form input.form-control {
-  flex: 1;                          
-  width: 40% /* overstyr faste bredder */
-  max-width: none !important;
-
-    border-radius: 4px;
-    background: white;
+  flex: none;                  /* <-- ENDRE fra flex: 1; til flex: none; */
+  width: 200px !important;     /* <-- Sett fast bredde, bruk !important */
+  max-width: 200px !important; /* <-- Sett max-width også */
+  border-radius: 4px;
+  background: white;
 }
 
 .table-wrapper .search-form button,
