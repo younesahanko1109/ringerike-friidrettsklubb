@@ -170,6 +170,8 @@ body {
     text-align: center;
     transition: margin-left 0.3s ease;
 }
+.content { padding-top: 3rem; }
+.content h2 { margin-bottom: 1.5rem; }
 
 /* TABELLSTYLING */
 table {
