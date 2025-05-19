@@ -351,28 +351,43 @@ form {
         max-width: 90%;
         padding: 20px;
     }
-    .table-wrapper {
-        padding-top: 2rem;
-    }
-    .table-wrapper .search-form {
-        position: static !important;
-        width: 100% !important;
-        display: flex !important;
-        flex-wrap: wrap;
-        justify-content: flex-start !important;
-        margin: 1rem 0;
-    }
-    .table-wrapper .search-form input.form-control {
-        width: 200px !important;
-        padding: 0.375rem 0.75rem;
-        font-size: 0.9rem;
-    }
-    .table-wrapper .search-form .btn {
-        padding: 0.375rem 0.75rem;
-        font-size: 0.9rem;
-        margin-top: 12px;
-        white-space: nowrap;
-    }
+     /* === SØKEFELT UNDER TITTEL === */
+  .table-wrapper {
+    padding-top: 0.5rem;
+    overflow-x: auto;
+  }
+
+  .table-wrapper .search-form {
+    position: static !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    margin: 1rem 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .table-wrapper .search-form.d-flex {
+    justify-content: flex-start !important;
+  }
+
+  .table-wrapper .search-form input.form-control {
+    flex: none;
+    width: 200px !important;
+    max-width: 60% !important;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+.table-wrapper .search-form .btn {
+  flex: none;
+  width: auto !important;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.9rem;
+  margin-top: 12px; /* 👈 dytt knappen litt ned */
+  white-space: nowrap;
+}
     .content .btn {
         width: 100%;
         margin-bottom: 10px;
