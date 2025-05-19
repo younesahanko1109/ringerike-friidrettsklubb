@@ -424,6 +424,12 @@ form {
   white-space: nowrap;
 }
 
+.table-wrapper td:last-child .btn {
+    width: 100%;
+    margin-left: 0;
+}
+
+
   .content .btn {
     width: 100%;
     margin-bottom: 10px;
