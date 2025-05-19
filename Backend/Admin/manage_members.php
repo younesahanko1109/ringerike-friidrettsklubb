@@ -236,19 +236,48 @@ input, select {
 .button-group .btn {
     margin: 0;        /* fjerner evt. margin-top fra global knapp-styling */
 }
-/* Gjør paginerings-knappene mindre */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end; /* eller center om du vil ha den midtstilt */
+  gap: 0.25rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.pagination .page-item {
+  display: inline;
+}
+
 .pagination .page-link {
-  padding: 0.25rem 0.5rem;  /* mindre vertikal og horisontal padding */
-  font-size: 0.875rem;      /* litt mindre tekst */
-  border-radius: 0.25rem;   /* litt slankere hjørner */
-}
-
-/* Juster også aktiv knapp om ønskelig */
-.pagination .page-item.active .page-link {
-  padding: 0.25rem 0.5rem;
+  color: #0d6efd;
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  padding: 0.4rem 0.75rem;  /* ← Høyere enn nyhetssiden */
   font-size: 0.875rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+  line-height: 1;            /* smal høyde */
+  text-decoration: none;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
+.pagination .page-link:hover {
+  background-color: #e9ecef;
+}
+
+.pagination .page-item.active .page-link {
+  color: #fff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #6c757d;
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+  pointer-events: none;
+}
 
 /* SKJEMA */
 form {
@@ -383,29 +412,7 @@ form {
     width: 100%;
     margin-bottom: 10px;
   }
-  /* Sikrer at både aktive og inaktive side-linker får lik størrelse */
-.pagination .page-item .page-link {
-  /* Juster disse etter ønsket størrelse */
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  /* Sentrerer tallet horisontalt og vertikalt */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Fjerner evt. ulik høyde fra padding */
-  line-height: 1;
-  font-size: 0.9rem;
-}
-
-
-  .pagination .page-link {
-    padding: 1.25rem 0.5rem;
-    font-size: 0.75rem;
-  }
-  .pagination .page-item {
-  margin: 0 0.25rem; /* topp/bunn 0, venstre/høyre 0.25rem */
-}
+  
 }
 
 
