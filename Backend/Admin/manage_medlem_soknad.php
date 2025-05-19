@@ -155,17 +155,16 @@ body {
     margin-left: 260px;
 }
 
-/* INNHOLD */
 .content {
     margin-left: 0;
     padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    flex-direction: column;
-    text-align: center;
+    display: block;
     transition: margin-left 0.3s ease;
+}
+
+.content h2 {
+    text-align: center;
+    margin-bottom: 2rem;
 }
 
 /* TABELLSTYLING */
