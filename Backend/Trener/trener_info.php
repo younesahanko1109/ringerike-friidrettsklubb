@@ -302,7 +302,7 @@ li {
 
 
     .content {
-		padding-top: 70px 
+		padding-top: 70px;
         padding: 10px;
         margin-left: 0 !important;
     }

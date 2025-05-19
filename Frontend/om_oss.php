@@ -303,27 +303,46 @@
         <p><strong>Sist oppdatert:</strong> 20. april 2025</p>
 
         <div class="content-wrapper">
-            <p>Ringerike Friidrettsklubb ble stiftet i 1963 og har gjennom mer enn 60 år vokst til å bli en inkluderende
-                klubb med ca. 120 medlemmer i alle aldre.</p>
-            <p>Vi holder til i vakre omgivelser ved Schjongslunden, med godt utstyrte treningsfasiliteter på Hønefoss
-                Stadion og tilgang til bane og lett terreng.</p>
-            <p>Hos oss finner både mosjonister og konkurranseutøvere en varm velkomst og et faglig sterkt miljø.</p>
+           <p>Ringerike Friidrettsklubb ble stiftet i 1963 og har gjennom mer enn 60 år vokst til å bli en inkluderende
+    klubb med ca. 120 medlemmer i alle aldre.</p>
+<p>Vi holder til i vakre omgivelser ved Schjongslunden, med godt utstyrte treningsfasiliteter på Hønefoss
+    Stadion og tilgang til bane og lett terreng.</p>
+<p>Hos oss finner både mosjonister og konkurranseutøvere en varm velkomst og et faglig sterkt miljø.</p>
 
-            <h2>Vår visjon og verdier</h2>
-            <p><strong>Fellesskap:</strong> Gjennom samarbeid og godt kameratskap løfter vi hverandre.</p>
-            <p><strong>Utvikling:</strong> Vi tilrettelegger for målrettet trening med kompetente trenere, slik at alle
-                opplever mestring og framgang.</p>
-            <p><strong>Glede:</strong> Friidrett skal være morsomt! Vi legger vekt på varierte økter, felles aktiviteter
-                og sosiale samlinger.</p>
+<h2>Vår visjon og verdier</h2>
+<p><strong>Fellesskap:</strong> Gjennom samarbeid og godt kameratskap løfter vi hverandre.</p>
+<p><strong>Utvikling:</strong> Vi tilrettelegger for målrettet trening med kompetente trenere, slik at alle
+    opplever mestring og framgang.</p>
+<p><strong>Glede:</strong> Friidrett skal være morsomt! Vi legger vekt på varierte økter, felles aktiviteter
+    og sosiale samlinger.</p>
 
-            <h2>Treningstilbud</h2>
-            <p><strong>Rekrutter (6–11 år):</strong> Lekbasert friidrettstrening med fokus på motorikk, koordinasjon og
-                grunnleggende øvelser innen sprint, lengde, høyde, kule og diskos.</p>
-            <p><strong>Breddegruppa (12+ år):</strong> Allsidig gruppe- og individuell trening med både teknikkøkter og
-                kondisjonstrening. Deltakerne får prøve seg i øvelser som sprint, lengde, høyde, kule og diskos.</p>
-            <p><strong>Konkurransegrupper:</strong> Spesialiserte grupper for sprintere, mellom- og langdistanseløpere,
-                hoppere og kastere. Trenerne er utdannet og følger opp hver enkelt utøver med treningsprogram,
-                teknikkveiledning og konkurranseplan.</p>
+<h2>Treningstilbud</h2>
+<p><strong>Rekrutter (6–11 år):</strong> Lekbasert friidrettstrening med fokus på motorikk, koordinasjon og
+    grunnleggende øvelser innen sprint, lengde, høyde, kule og diskos.</p>
+<p><strong>Breddegruppa (12+ år):</strong> Allsidig gruppe- og individuell trening med både teknikkøkter og
+    kondisjonstrening. Deltakerne får prøve seg i øvelser som sprint, lengde, høyde, kule og diskos.</p>
+<p><strong>Konkurransegrupper:</strong> Spesialiserte grupper for sprintere, mellom- og langdistanseløpere,
+    hoppere og kastere. Trenerne er utdannet og følger opp hver enkelt utøver med treningsprogram,
+    teknikkveiledning og konkurranseplan.</p>
+<p><strong>Elite U18:</strong> Et tilbud for svært dedikerte ungdomsutøvere under 18 år som ønsker å satse på friidrett på høyt nivå. Treningen er målrettet, individuelt tilpasset og følger utviklingstrappen til Norges Friidrettsforbund. Utøverne får tett oppfølging av erfarne trenere og deltar i nasjonale konkurranser.</p>
+<p><strong>Toppidrett:</strong> For utøvere på nasjonalt og internasjonalt nivå. Toppidrettsgruppen følger helhetlige treningsplaner inkludert fysisk trening, teknikk, restitusjon og mental styrke. Gruppen samarbeider med Olympiatoppen og andre prestasjonsmiljøer for best mulig utvikling.</p>
+
+<h2>Treningsdager</h2>
+<p><strong>Friidrettslek 6–7 år:</strong> Mandag 17:00, Torsdag 17:00</p>
+<p><strong>Teknikkskole 8–10 år:</strong> Tirsdag 18:00, Fredag 17:00</p>
+<p><strong>Ungdomsgruppe 11–13 år:</strong> Mandag, Onsdag 18:30</p>
+<p><strong>Konkurransegruppe 14–16 år:</strong> Tirsdag, Torsdag, Søndag 19:00</p>
+<p><strong>Elite U18:</strong> Tirsdag, Onsdag, Lørdag 18:00</p>
+<p><strong>Toppidrett:</strong> Mandag, Onsdag, Fredag, Lørdag 19:00</p>
+
+<h2>Medlemspriser</h2>
+<p><strong>Friidrettslek (6–7 år):</strong> 600 kr per semester</p>
+<p><strong>Teknikkskole (8–10 år):</strong> 800 kr per semester</p>
+<p><strong>Ungdomsgruppe (11–13 år):</strong> 1000 kr per semester</p>
+<p><strong>Konkurransegruppe (14–16 år):</strong> 1200 kr per semester</p>
+<p><strong>Elite U18:</strong> 1500 kr per semester</p>
+<p><strong>Toppidrett:</strong> 1800 kr per semester</p>
+
 
 
 
