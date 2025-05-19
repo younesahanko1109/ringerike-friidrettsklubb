@@ -244,7 +244,6 @@ td {
   border-color: #dee2e6;
   pointer-events: none;
 }
-
 /* GLOBAL BUTTON GROUP */
 .button-group {
   display: flex;

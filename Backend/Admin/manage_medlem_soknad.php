@@ -416,29 +416,7 @@ form {
     width: 100%;
     margin-bottom: 10px;
   }
-  /* Sikrer at både aktive og inaktive side-linker får lik størrelse */
-.pagination .page-item .page-link {
-  /* Juster disse etter ønsket størrelse */
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  /* Sentrerer tallet horisontalt og vertikalt */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Fjerner evt. ulik høyde fra padding */
-  line-height: 1;
-  font-size: 0.9rem;
-}
-
-
-  .pagination .page-link {
-    padding: 1.25rem 0.5rem;
-    font-size: 0.75rem;
-  }
-  .pagination .page-item {
-  margin: 0 0.25rem; /* topp/bunn 0, venstre/høyre 0.25rem */
-}
+ 
 }
 
 
