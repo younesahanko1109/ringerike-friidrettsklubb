@@ -343,81 +343,92 @@ form {
 
 /* RESPONSIVE BRYTPUNKTER */
 @media (max-width: 768px) {
-    html, body {
-        overflow-x: hidden;
-        max-width: 100vw;
-    }
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
 
-    .sidebar {
-        width: 100%;
-        left: -100%;
-        padding-top: 100px;
-    }
+  /* === SIDEBAR & HAMBURGER === */
+  .sidebar {
+    width: 100%;
+    left: -100%;
+    padding-top: 100px; /* fra bilde 1 */
+  }
 
-    .sidebar.active {
-        left: 0;
-    }
+  .sidebar.active {
+    left: 0;
+  }
 
-    .hamburger {
-        top: 35px;
-        left: 16px;
-    }
+  .hamburger {
+    top: 35px;
+    left: 16px; /* 👈 NYTT: for å kontrollere horisontal plassering */
+  }
 
-    .hamburger.hidden {
-        display: block;
-    }
+  .hamburger.hidden {
+    display: block;
+  }
 
-    .content {
-        padding: 10px;
-        margin-left: 0 !important;
-        justify-content: flex-start !important;
-        padding-top: 70px !important;
-    }
+  /* === INNHOLD === */
+  .content {
+    padding: 10px;
+    margin-left: 0 !important;
+    justify-content: flex-start !important;  /* fra bilde 1 */
+    padding-top: 50px !important;            /* fra bilde 1 */
+  }
 
-    .content h2 {
-        margin-bottom: 1.5 rem;
-    }
+  .content h2 {
+    margin-top: 60px; /* fra bilde 1 */
+  }
 
-    form {
-        width: 100%;
-        max-width: 90%;
-        padding: 20px;
-    }
+  form {
+    width: 100%;
+    max-width: 90%;
+    padding: 20px;
+  }
 
-    .table-wrapper {
-        padding-top: 2rem;
-    }
+  /* === SØKEFELT UNDER TITTEL === */
+  .table-wrapper {
+    padding-top: 0.5rem;
+    overflow-x: auto;
+  }
 
-    .table-wrapper .search-form {
-        position: static !important;
-        width: 100% !important;
-        display: flex !important;
-        flex-wrap: wrap;
-        justify-content: flex-start !important;
-        margin: 1rem 0;
-    }
+  .table-wrapper .search-form {
+    position: static !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    margin: 1rem 0;
+    background: none;
+    box-shadow: none;
+  }
 
-    .table-wrapper .search-form input.form-control {
-        flex: none;
-        width: 200px !important;
-        max-width: 60% !important;
-        padding: 0.375rem 0.75rem;
-        font-size: 0.9rem;
-    }
+  .table-wrapper .search-form.d-flex {
+    justify-content: flex-start !important;
+  }
 
-    .table-wrapper .search-form .btn {
-        flex: none;
-        width: auto !important;
-        padding: 0.375rem 0.75rem;
-        font-size: 0.9rem;
-        margin-top: 12px;
-        white-space: nowrap;
-    }
+  .table-wrapper .search-form input.form-control {
+    flex: none;
+    width: 200px !important;
+    max-width: 60% !important;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.9rem;
+  }
 
-    .content .btn {
-        width: 100%;
-        margin-bottom: 10px;
-    }
+.table-wrapper .search-form .btn {
+  flex: none;
+  width: auto !important;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.9rem;
+  margin-top: 12px; /* 👈 dytt knappen litt ned */
+  white-space: nowrap;
+}
+
+  .content .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+ 
 }
 </style>
 
