@@ -158,16 +158,17 @@ body {
     margin-left: 260px;
 }
 
+/* INNHOLD */
 .content {
     margin-left: 0;
     padding: 20px;
-    display: block;
-    transition: margin-left 0.3s ease;
-}
-
-.content h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
     text-align: center;
-    margin-bottom: 2rem;
+    transition: margin-left 0.3s ease;
 }
 
 /* TABELLSTYLING */
@@ -286,6 +287,7 @@ input, select {
 }
 
 
+
 /* SKJEMA */
 form {
     max-width: 600px;
@@ -320,13 +322,13 @@ form {
 }
 
 .table-wrapper .search-form input.form-control {
-  flex: 1;                          
-  width: 40%; /* overstyr faste bredder */
-  max-width: none !important;
-
-    border-radius: 4px;
-    background: white;
+  flex: none;                  /* <-- ENDRE fra flex: 1; til flex: none; */
+  width: 200px !important;     /* <-- Sett fast bredde, bruk !important */
+  max-width: 200px !important; /* <-- Sett max-width også */
+  border-radius: 4px;
+  background: white;
 }
+
 
 .table-wrapper .search-form button,
 .table-wrapper .search-form .btn {
@@ -419,7 +421,7 @@ form {
     width: 100%;
     margin-bottom: 10px;
   }
-  
+ 
 }
 
 
