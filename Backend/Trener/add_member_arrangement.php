@@ -274,6 +274,8 @@
           <a href="manage_arrangement.php"         class="d-block text-white mb-1">Administrer Arrangement</a>
           <a href="manage_friidrett_result.php"   class="d-block text-white mb-1">Administrer Friidrett-resultat</a>
           <a href="manage_bootcamp_result.php"     class="d-block text-white">Administrer Bootcamp-resultat</a>
+		            <a href="manage_member_arrangement.php" class="d-block text-white">Administrer Medlemmer i Arrangement</a>
+
         </div>
       </div>
     </div>
