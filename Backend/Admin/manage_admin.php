@@ -117,6 +117,12 @@ body {
   z-index: 1101;
   cursor: pointer;
 }
+
+.hamburger:hover {
+    background-color: #1abc9c;
+    color: white;
+}
+
 .hamburger.hidden { display: none; }
 
 /* PUSH CONTENT */
