@@ -445,10 +445,9 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <?php endif; ?>
         </div>
     </div>
-    <footer>
+     <footer>
         <div class="footer-container">
             <div class="footer-section">
-
                 <h3>Kontakt Oss</h3>
                 <p> E-post: ringerike.friidrett@gmail.no</p>
                 <p> Telefon: 93073654</p>
@@ -458,10 +457,13 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <h3>Nyttige Lenker</h3>
                 <ul>
                     <li><a href="../index.php">Hjem</a></li>
-                    <li><a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
+                    <li>
+                        <a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a>
+                    </li>
                     <li><a href="nyheter.php">Nyheter</a></li>
                     <li><a href="trenere.php">Trenere</a></li>
                     <li><a href="personvernerklæring.php">Personvern</a></li>
+					<li><a href="https://deltager.no/Landslagetsfriidrettsskole/arrangement/">Landslagets friidrettsskole</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -475,11 +477,12 @@ $arrangementer = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
         <div class="footer-bottom">
             <div class="social-icons">
-                <a href="#">Facebook</a>
-                <a href="#">Instagram</a>
-                <a href="#">Twitter</a>
+<a href="https://www.facebook.com/friidrettsskolenRingerike/?locale=nb_NO" target="_blank">Facebook</a>
+
             </div>
-            <p>&copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.</p>
+            <p>
+                &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.
+            </p>
         </div>
     </footer>
 

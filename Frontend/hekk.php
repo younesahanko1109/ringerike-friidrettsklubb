@@ -373,7 +373,7 @@
 
     </div>
 
-    <footer>
+     <footer>
         <div class="footer-container">
             <div class="footer-section">
                 <h3>Kontakt Oss</h3>
@@ -391,6 +391,7 @@
                     <li><a href="nyheter.php">Nyheter</a></li>
                     <li><a href="trenere.php">Trenere</a></li>
                     <li><a href="personvernerklæring.php">Personvern</a></li>
+					<li><a href="https://deltager.no/Landslagetsfriidrettsskole/arrangement/">Landslagets friidrettsskole</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -404,9 +405,8 @@
         </div>
         <div class="footer-bottom">
             <div class="social-icons">
-                <a href="#">Facebook</a>
-                <a href="#">Instagram</a>
-                <a href="#">Twitter</a>
+<a href="https://www.facebook.com/friidrettsskolenRingerike/?locale=nb_NO" target="_blank">Facebook</a>
+
             </div>
             <p>
                 &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.

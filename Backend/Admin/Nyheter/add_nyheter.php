@@ -211,7 +211,6 @@
 </style>
 </style>
 </head>
-
 <body>
     <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">
         <i class="fas fa-bars"></i>
@@ -219,24 +218,7 @@
     <div class="sidebar" id="sidebar">
         <h4 class="text-white">Meny</h4>
         <div class="accordion accordion-flush" id="sidebarAccordion">
-            <!-- Medlemmer -->
-            <div class="accordion-item bg-transparent border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-white px-0" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseMedlemmer">
-                        Medlemmer
-                    </button>
-                </h2>
-                <div id="collapseMedlemmer" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
-                    <div class="accordion-body px-3">
-                        <a href="../add_members.php" class="d-block text-white mb-1">Legg til medlem</a>
-                        <a href="../add_payment.php" class="d-block text-white mb-1">Legg til betaling</a>
-                        <a href="../manage_members.php" class="d-block text-white mb-1">Administrer medlemmer</a>
-                        <a href="../manage_medlem_soknad.php" class="d-block text-white mb-1">Medlemsforespørsler</a>
-                        <a href="../manage_payments.php" class="d-block text-white">Administrer betalinger</a>
-                    </div>
-                </div>
-            </div>
+
             <!-- Arrangementer -->
             <div class="accordion-item bg-transparent border-0">
                 <h2 class="accordion-header">
@@ -247,18 +229,9 @@
                 </h2>
                 <div id="collapseArrangementer" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
-                        <a href="../add_arrangement.php" class="d-block text-white mb-1">Legg til arrangement</a>
-                        <a href="../add_bootcamp_result.php" class="d-block text-white mb-1">Legg til Bootcamp-resultat</a>
-                        <a href="../add_friidrett_result.php" class="d-block text-white mb-1">Legg til
-                            friidrettsresultat</a>
-                        <a href="../add_member_arrangement.php" class="d-block text-white mb-1">Legg til medlem i
-                            arrangement</a>
-                        <a href="../manage_arrangement.php" class="d-block text-white mb-1">Administrer arrangement</a>
-                        <a href="../manage_bootcamp_result.php" class="d-block text-white mb-1">Administrer
-                            Bootcamp-resultat</a>
-                        <a href="../manage_friidrett_result.php" class="d-block text-white mb-1">Administrer
-                            friidrettsresultat</a>
-                        <a href="../manage_member_arrangement.php" class="d-block text-white">Administrer deltakere</a>
+            <a href="../add_arrangement.php" class="d-block text-white mb-1">Legg til Arrangement</a>
+            <a href="../manage_arrangement.php" class="d-block text-white mb-1">Administrer Arrangement</a>
+
                     </div>
                 </div>
             </div>
@@ -272,12 +245,9 @@
                 </h2>
                 <div id="collapseGrupper" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
-                        <a href="../add_trener.php" class="d-block text-white mb-1">Legg til trener</a>
-                        <a href="../add_treningsgruppe.php" class="d-block text-white mb-1">Legg til treningsgruppe</a>
-                        <a href="../manage_trenere.php" class="d-block text-white mb-1">Administrer trenere</a>
-                        <a href="../manage_treningsgrupper_oversikt.php"
-                            class="d-block text-white mb-1">Treningsgruppeoversikt</a>
-                        <a href="../manage_treningsgrupper.php" class="d-block text-white">Administrer treningsgrupper</a>
+            <a href="../add_trener.php" class="d-block text-white mb-1">Legg til Trener</a>
+            <a href="../manage_trenere.php" class="d-block text-white mb-1">Administrer Trenere</a>
+
                     </div>
                 </div>
             </div>
@@ -291,17 +261,14 @@
                 </h2>
                 <div id="collapseAdmin" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
-                        <a href="../add_admin.php" class="d-block text-white mb-1">Legg til admin</a>
-                        <a href="add_nyheter.php" class="d-block text-white mb-1">Legg til nyhet</a>
-                        <a href="../manage_admin.php" class="d-block text-white mb-1">Administrer admin</a>
-                        <a href="manage_nyheter.php" class="d-block text-white">Administrer nyheter</a>
+            <a href="../add_admin.php" class="d-block text-white mb-1">Legg til Admin</a>
+            <a href="add_nyheter.php" class="d-block text-white mb-1">Legg til Nyhet</a>
+            <a href="../manage_admin.php" class="d-block text-white mb-1">Administrer Admin</a>
+            <a href="manage_nyheter.php" class="d-block text-white">Administrer Nyheter</a>
                     </div>
                 </div>
             </div>
         </div>
-<a href="../start_side.php" class="d-block text-white px-3 mt-3">
-    <i class="fas fa-user-shield me-2"></i>Tilbake til Panel
-</a>
 
         <a href="../logout.php" class="btn btn-danger w-100 mt-4">
             <i class="fas fa-sign-out-alt me-2"></i>Logg ut

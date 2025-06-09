@@ -310,38 +310,48 @@
 <p>Hos oss finner både mosjonister og konkurranseutøvere en varm velkomst og et faglig sterkt miljø.</p>
 
 <h2>Vår visjon og verdier</h2>
-<p><strong>Fellesskap:</strong> Gjennom samarbeid og godt kameratskap løfter vi hverandre.</p>
-<p><strong>Utvikling:</strong> Vi tilrettelegger for målrettet trening med kompetente trenere, slik at alle
-    opplever mestring og framgang.</p>
-<p><strong>Glede:</strong> Friidrett skal være morsomt! Vi legger vekt på varierte økter, felles aktiviteter
-    og sosiale samlinger.</p>
+<ul>
+    <li><strong>Fellesskap:</strong> Gjennom samarbeid og godt kameratskap løfter vi hverandre.</li>
+    <li><strong>Utvikling:</strong> Vi tilrettelegger for målrettet trening med kompetente trenere, slik at alle
+        opplever mestring og framgang.</li>
+    <li><strong>Glede:</strong> Friidrett skal være morsomt! Vi legger vekt på varierte økter, felles aktiviteter
+        og sosiale samlinger.</li>
+</ul>
 
 <h2>Treningstilbud</h2>
-<p><strong>Rekrutter (6–11 år):</strong> Lekbasert friidrettstrening med fokus på motorikk, koordinasjon og
-    grunnleggende øvelser innen sprint, lengde, høyde, kule og diskos.</p>
-<p><strong>Breddegruppa (12+ år):</strong> Allsidig gruppe- og individuell trening med både teknikkøkter og
-    kondisjonstrening. Deltakerne får prøve seg i øvelser som sprint, lengde, høyde, kule og diskos.</p>
-<p><strong>Konkurransegrupper:</strong> Spesialiserte grupper for sprintere, mellom- og langdistanseløpere,
-    hoppere og kastere. Trenerne er utdannet og følger opp hver enkelt utøver med treningsprogram,
-    teknikkveiledning og konkurranseplan.</p>
-<p><strong>Elite U18:</strong> Et tilbud for svært dedikerte ungdomsutøvere under 18 år som ønsker å satse på friidrett på høyt nivå. Treningen er målrettet, individuelt tilpasset og følger utviklingstrappen til Norges Friidrettsforbund. Utøverne får tett oppfølging av erfarne trenere og deltar i nasjonale konkurranser.</p>
-<p><strong>Toppidrett:</strong> For utøvere på nasjonalt og internasjonalt nivå. Toppidrettsgruppen følger helhetlige treningsplaner inkludert fysisk trening, teknikk, restitusjon og mental styrke. Gruppen samarbeider med Olympiatoppen og andre prestasjonsmiljøer for best mulig utvikling.</p>
+<ul>
+    <li><strong>Rekrutter (6–11 år):</strong> Lekbasert friidrettstrening med fokus på motorikk, koordinasjon og
+        grunnleggende øvelser innen sprint, lengde, høyde, kule og diskos.</li>
+    <li><strong>Breddegruppa (12+ år):</strong> Allsidig gruppe- og individuell trening med både teknikkøkter og
+        kondisjonstrening. Deltakerne får prøve seg i øvelser som sprint, lengde, høyde, kule og diskos.</li>
+    <li><strong>Konkurransegrupper:</strong> Spesialiserte grupper for sprintere, mellom- og langdistanseløpere,
+        hoppere og kastere. Trenerne er utdannet og følger opp hver enkelt utøver med treningsprogram,
+        teknikkveiledning og konkurranseplan.</li>
+    <li><strong>Elite U18:</strong> Et tilbud for svært dedikerte ungdomsutøvere under 18 år som ønsker å satse på friidrett på høyt nivå. Treningen er målrettet, individuelt tilpasset og følger utviklingstrappen til Norges Friidrettsforbund. Utøverne får tett oppfølging av erfarne trenere og deltar i nasjonale konkurranser.</li>
+    <li><strong>Toppidrett:</strong> For utøvere på nasjonalt og internasjonalt nivå. Toppidrettsgruppen følger helhetlige treningsplaner inkludert fysisk trening, teknikk, restitusjon og mental styrke. Gruppen samarbeider med Olympiatoppen og andre prestasjonsmiljøer for best mulig utvikling.</li>
+</ul>
 
-<h2>Treningsdager</h2>
-<p><strong>Friidrettslek 6–7 år:</strong> Mandag 17:00, Torsdag 17:00</p>
-<p><strong>Teknikkskole 8–10 år:</strong> Tirsdag 18:00, Fredag 17:00</p>
-<p><strong>Ungdomsgruppe 11–13 år:</strong> Mandag, Onsdag 18:30</p>
-<p><strong>Konkurransegruppe 14–16 år:</strong> Tirsdag, Torsdag, Søndag 19:00</p>
-<p><strong>Elite U18:</strong> Tirsdag, Onsdag, Lørdag 18:00</p>
-<p><strong>Toppidrett:</strong> Mandag, Onsdag, Fredag, Lørdag 19:00</p>
+<h2>Aktiviteter og arrangementer</h2>
+<ul>
+    <li><strong>Klubbstevner & interne konkurranser:</strong> Vi arrangerer 2 stevner årlig på eget anlegg.</li>
+    <li><strong>Landslagets Friidrettsskole:</strong> Sommerskole for barn 6–13 år hver sommer.</li>
+    <li><strong>Tinestafetten:</strong> Lyst til å konkurrere i stafett sammen med skolelaget? Dette løpet drar med alle skolene rundt Hole, Ringerike og Jevnaker hver mai.</li>
+    <li><strong>Ringerike 3km:</strong> Test din tid på 3000m på bane? Et opplegg som samler løpere fra hele regionen.</li>
+    <li><strong>Sosiale treff:</strong> Grillkvelder og andre aktiviteter gir rom for samhold utover treningstid.</li>
+</ul>
 
-<h2>Medlemspriser</h2>
-<p><strong>Friidrettslek (6–7 år):</strong> 600 kr per semester</p>
-<p><strong>Teknikkskole (8–10 år):</strong> 800 kr per semester</p>
-<p><strong>Ungdomsgruppe (11–13 år):</strong> 1000 kr per semester</p>
-<p><strong>Konkurransegruppe (14–16 år):</strong> 1200 kr per semester</p>
-<p><strong>Elite U18:</strong> 1500 kr per semester</p>
-<p><strong>Toppidrett:</strong> 1800 kr per semester</p>
+<h2>Bli medlem</h2>
+<p>Medlemskap koster kr 250 for støttemedlemmer. Aktivitetsavgift varierer alder. Familierabatt tilbys. Du melder deg enkelt inn via min idrett.</p>
+
+<h2>Kontakt oss</h2>
+<ul>
+    <li><strong>E-post:</strong> <a href="mailto:ringrike.friidrett@gmail.no">ringrike.friidrett@gmail.no</a></li>
+    <li><strong>Telefon:</strong> 93073654</li>
+    <li><strong>Adresse:</strong> Friidrettsstadion, Ringeriksgata 13, Hønefoss</li>
+    <li><strong>Følg oss på Facebook og Instagram:</strong> @RingerikeFriidrett</li>
+</ul>
+<p>Velkommen til <strong>Ringerike Friidrettsklubb</strong> – sammen skaper vi løpeglede og idrettsopplevelser for livet!</p>
+
 
 
 
@@ -368,6 +378,7 @@
                     <li><a href="nyheter.php">Nyheter</a></li>
                     <li><a href="trenere.php">Trenere</a></li>
                     <li><a href="personvernerklæring.php">Personvern</a></li>
+					<li><a href="https://deltager.no/Landslagetsfriidrettsskole/arrangement/">Landslagets friidrettsskole</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -381,9 +392,8 @@
         </div>
         <div class="footer-bottom">
             <div class="social-icons">
-                <a href="#">Facebook</a>
-                <a href="#">Instagram</a>
-                <a href="#">Twitter</a>
+<a href="https://www.facebook.com/friidrettsskolenRingerike/?locale=nb_NO" target="_blank">Facebook</a>
+
             </div>
             <p>
                 &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.

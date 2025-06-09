@@ -255,24 +255,7 @@ try {
     <div class="sidebar" id="sidebar">
         <h4 class="text-white">Meny</h4>
         <div class="accordion accordion-flush" id="sidebarAccordion">
-            <!-- Medlemmer -->
-            <div class="accordion-item bg-transparent border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-white px-0" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseMedlemmer">
-                        Medlemmer
-                    </button>
-                </h2>
-                <div id="collapseMedlemmer" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
-                    <div class="accordion-body px-3">
-                        <a href="add_members.php" class="d-block text-white mb-1">Legg til Medlem</a>
-                        <a href="add_payment.php" class="d-block text-white mb-1">Legg til Betaling</a>
-                        <a href="manage_members.php" class="d-block text-white mb-1">Administrer Medlemmer</a>
-                        <a href="manage_medlem_soknad.php" class="d-block text-white mb-1">Medlemsforespørsler</a>
-                        <a href="manage_payments.php" class="d-block text-white">Administrer Betalinger</a>
-                    </div>
-                </div>
-            </div>
+
             <!-- Arrangementer -->
             <div class="accordion-item bg-transparent border-0">
                 <h2 class="accordion-header">
@@ -284,17 +267,8 @@ try {
                 <div id="collapseArrangementer" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
                         <a href="add_arrangement.php" class="d-block text-white mb-1">Legg til Arrangement</a>
-                        <a href="add_bootcamp_result.php" class="d-block text-white mb-1">Legg til Bootcamp-resultat</a>
-                        <a href="add_friidrett_result.php" class="d-block text-white mb-1">Legg til
-                            Friidrett-resultat</a>
-                        <a href="add_member_arrangement.php" class="d-block text-white mb-1">Legg til Medlem i
-                            Arrangement</a>
                         <a href="manage_arrangement.php" class="d-block text-white mb-1">Administrer Arrangement</a>
-                        <a href="manage_bootcamp_result.php" class="d-block text-white mb-1">Administrer
-                            Bootcamp-resultat</a>
-                        <a href="manage_friidrett_result.php" class="d-block text-white mb-1">Administrer
-                            Friidrett-resultat</a>
-                        <a href="manage_member_arrangement.php" class="d-block text-white">Administrer deltakere</a>
+
                     </div>
                 </div>
             </div>
@@ -309,11 +283,8 @@ try {
                 <div id="collapseGrupper" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
                     <div class="accordion-body px-3">
                         <a href="add_trener.php" class="d-block text-white mb-1">Legg til Trener</a>
-                        <a href="add_treningsgruppe.php" class="d-block text-white mb-1">Legg til Treningsgruppe</a>
                         <a href="manage_trenere.php" class="d-block text-white mb-1">Administrer Trenere</a>
-                        <a href="manage_treningsgrupper_oversikt.php"
-                            class="d-block text-white mb-1">Treningsgruppeoversikt</a>
-                        <a href="manage_treningsgrupper.php" class="d-block text-white">Administrer Treningsgrupper</a>
+
                     </div>
                 </div>
             </div>
@@ -347,123 +318,84 @@ try {
             <h2>Velkommen til Admin-panelet</h2>
         </div>
 <div class="d-flex flex-wrap gap-3 justify-content-center mb-4">
-    <?php if ($foresporselMottatt): ?>
-    <div class="alert alert-warning m-0">
-        <strong>Varsel:</strong>
-        Et medlemsforespørsel har blitt mottatt.
-    </div>
-    <?php endif; ?>
 
-    <?php if ($avsluttetMedlem): ?>
-    <div class="alert alert-danger m-0">
-        <strong>Varsel:</strong>
-        Et medlem har avsluttet sitt medlemskap.
-    </div>
-    <?php endif; ?>
+
+
 </div>
 
 
-        <div class="row g-4">
-            <div class="col-md-4">
-                <a href="add_members.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-user-plus"></i>
-                        <h5>Legg til Medlem</h5>
-                    </div>
-                </a>
+<div class="row g-4">
+    <!-- Arrangementer -->
+    <div class="col-md-4">
+        <a href="add_arrangement.php" class="text-decoration-none text-dark">
+            <div class="card-tile">
+                <i class="fas fa-calendar-plus"></i>
+                <h5>Legg til Arrangement</h5>
             </div>
-            <div class="col-md-4">
-                <a href="manage_medlem_soknad.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-calendar-check"></i>
-                        <h5>Se forespørsler for Medlemskap</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_arrangement.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-running"></i>
-                        <h5>Legg til Arrangementer</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_member_arrangement.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-running"></i>
-                        <h5>Administrer Medlemmer i Arrangementer</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_friidrett_result.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-running"></i>
-                        <h5>Legg til Friidrett Resultat</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_bootcamp_result.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-dumbbell"></i>
-                        <h5>Legg til Bootcamp Resultat</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_payment.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-credit-card"></i>
-                        <h5>Legg til Betaling</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_trener.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-user-tie"></i>
-                        <h5>Legg til Trener</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="manage_treningsgrupper_oversikt.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-user-tie"></i>
-                        <h5>Se Alle Grupper og Deltakere</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="add_admin.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-user-shield"></i>
-                        <h5>Legg til Admin</h5>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-md-4">
-                <a href="add_treningsgruppe.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-user-shield"></i>
-                        <h5>Legg til Treningsgruppe</h5>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-md-4">
-                <a href="Nyheter/add_nyheter.php" class="text-decoration-none text-dark">
-                    <div class="card-tile">
-                        <i class="fas fa-newspaper"></i>
-                        <h5>Legg til Nyhet</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
+        </a>
     </div>
+    <div class="col-md-4">
+        <a href="manage_arrangement.php" class="text-decoration-none text-dark">
+            <div class="card-tile">
+                <i class="fas fa-calendar-alt"></i>
+                <h5>Administrer Arrangement</h5>
+            </div>
+        </a>
+    </div>
+
+    <!-- Grupper og Trenere -->
+    <div class="col-md-4">
+        <a href="add_trener.php" class="text-decoration-none text-dark">
+            <div class="card-tile">
+                <i class="fas fa-user-tie"></i>
+                <h5>Legg til Trener</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="manage_trenere.php" class="text-decoration-none text-dark">
+            <div class="card-tile">
+                <i class="fas fa-users-cog"></i>
+                <h5>Administrer Trenere</h5>
+            </div>
+        </a>
+    </div>
+
+    <!-- Administrator -->
+    <div class="col-md-4">
+        <a href="add_admin.php" class="text-decoration-none text-dark">
+            <div class="card-tile">
+                <i class="fas fa-user-shield"></i>
+                <h5>Legg til Admin</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="Nyheter/add_nyheter.php" class="text-decoration-none text-dark">
+            <div class="card-tile">
+                <i class="fas fa-plus"></i>
+                <h5>Legg til Nyhet</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="manage_admin.php" class="text-decoration-none text-dark">
+            <div class="card-tile">
+                <i class="fas fa-user-cog"></i>
+                <h5>Administrer Admin</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="Nyheter/manage_nyheter.php" class="text-decoration-none text-dark">
+            <div class="card-tile">
+                <i class="fas fa-newspaper"></i>
+                <h5>Administrer Nyheter</h5>
+            </div>
+        </a>
+    </div>
+</div>
+
 
     <script>
     const sidebar = document.getElementById("sidebar");

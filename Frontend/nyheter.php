@@ -519,14 +519,13 @@ nav ul li a:hover {
 </nav>
 <?php endif; ?>
 
-
-    <footer>
+   <footer>
         <div class="footer-container">
             <div class="footer-section">
                 <h3>Kontakt Oss</h3>
-                <p>E-post: ringerike.friidrett@gmail.no</p>
-                <p>Telefon: 93073654</p>
-                <p>Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
+                <p> E-post: ringerike.friidrett@gmail.no</p>
+                <p> Telefon: 93073654</p>
+                <p> Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
             </div>
             <div class="footer-section">
                 <h3>Nyttige Lenker</h3>
@@ -538,6 +537,7 @@ nav ul li a:hover {
                     <li><a href="nyheter.php">Nyheter</a></li>
                     <li><a href="trenere.php">Trenere</a></li>
                     <li><a href="personvernerklæring.php">Personvern</a></li>
+					<li><a href="https://deltager.no/Landslagetsfriidrettsskole/arrangement/">Landslagets friidrettsskole</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -549,16 +549,18 @@ nav ul li a:hover {
                 </form>
             </div>
         </div>
-        <div class="social-icons" style="margin-top: 20px">
-            <a href="#">Facebook</a>
-            <a href="#">Instagram</a>
-            <a href="#">Twitter</a>
+        <div class="footer-bottom">
+            <div class="social-icons">
+<a href="https://www.facebook.com/friidrettsskolenRingerike/?locale=nb_NO" target="_blank">Facebook</a>
+
+            </div>
+            <p>
+                &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.
+            </p>
         </div>
-        <p style="margin-top: 10px">
-            &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.
-        </p>
     </footer>
-	    <script>
+
+    <script>
     function toggleMenu() {
         const nav = document.getElementById("navbar");
         nav.classList.toggle("active");

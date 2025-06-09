@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['brukernavn'])) {
         exit();
     }
 
-    $resetMessage = "❌ Feil brukernavn eller passord.";
+    $resetMessage = "Feil brukernavn eller passord.";
 }
 
 // Håndter tilbakestillingslenke direkte i login.php

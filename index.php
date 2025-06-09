@@ -374,7 +374,7 @@
         <h1>Velkommen til Ringerike Friidrettsklubb</h1>
         <p>Opplev gleden ved friidrett! Bli med i dag.</p>
         <div class="buttons">
-            <a href="Backend/Medlem/member_soknad.php">Bli medlem</a>
+            <a href="https://www.minidrett.no/">Min idrett</a>
             <a href="Backend/login.php">Logg inn</a>
             <a href="Frontend/arrangement.php">Arrangementer</a>
         </div>
@@ -446,23 +446,25 @@
             <a href="Frontend/om_oss.php"> Lær mer om oss her:</a>
         </section>
     </div>
-
-    <footer>
+   <footer>
         <div class="footer-container">
             <div class="footer-section">
                 <h3>Kontakt Oss</h3>
-                <p>E-post: ringerike.friidrett@gmail.no</p>
-                <p>Telefon: 93073654</p>
-                <p>Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
+                <p> E-post: ringerike.friidrett@gmail.no</p>
+                <p> Telefon: 93073654</p>
+                <p> Adresse: Friidrettsstadion, Ringeriksgata 13, Hønefoss</p>
             </div>
             <div class="footer-section">
                 <h3>Nyttige Lenker</h3>
                 <ul>
-                    <li><a href="index.php">Hjem</a></li>
-                    <li><a href="Backend/Medlem/member_soknad.php">Bli Medlem</a></li>
-                    <li><a href="Frontend/nyheter.php">Nyheter</a></li>
-                    <li><a href="Trenere.php">Trenere</a></li>
-                    <li><a href="Frontend/personvernerklæring.php">Personvern</a></li>
+                    <li><a href="../index.php">Hjem</a></li>
+                    <li>
+                        <a href="../Backend/Medlem/member_soknad.php">Bli Medlem</a>
+                    </li>
+                    <li><a href="nyheter.php">Nyheter</a></li>
+                    <li><a href="trenere.php">Trenere</a></li>
+                    <li><a href="personvernerklæring.php">Personvern</a></li>
+					<li><a href="https://deltager.no/Landslagetsfriidrettsskole/arrangement/">Landslagets friidrettsskole</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -476,9 +478,8 @@
         </div>
         <div class="footer-bottom">
             <div class="social-icons">
-                <a href="#">Facebook</a>
-                <a href="#">Instagram</a>
-                <a href="#">Twitter</a>
+<a href="https://www.facebook.com/friidrettsskolenRingerike/?locale=nb_NO" target="_blank">Facebook</a>
+
             </div>
             <p>
                 &copy; 2025 Ringerike Friidrettsklubb. Alle rettigheter reservert.
