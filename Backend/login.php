@@ -201,7 +201,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
     }
     </style>
 </head>
-
 <body>
     <div class="container">
         <div class="login_card">
@@ -219,23 +218,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
                 <button type="submit" class="login-btn">Logg inn</button>
             </form>
 
-            <h3>Glemt passord?</h3>
-            <form action="login.php" method="POST">
-                <label for="email">E-postadresse:</label>
-                <input
-  type="email"
-  name="email"
-  class="input-box"
-  placeholder="E-postadresse"
-  required
->
-
-                <button type="submit">Send tilbakestillingslenke</button>
-            </form>
-
-            <p class="register-link">
-                Ikke medlem? <a href="Medlem/member_soknad.php">Registrer deg her!</a>
-            </p>
         </div>
     </div>
 </body>

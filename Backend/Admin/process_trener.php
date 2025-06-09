@@ -15,7 +15,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
     $supabaseKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
-	
 
     // Hent eksisterende bilde
     $eksisterende_bilde = null;
@@ -93,38 +92,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     try {
         if ($action == "add") {
-            // Opprett Supabase Auth-bruker
-            $authData = [
-                "email" => $epost,
-                "password" => $passord
-            ];
-
-            $headers = [
-                "Content-Type: application/json",
-                "apikey: " . getenv('SUPABASE_ANON_KEY'),
-                "Authorization: Bearer " . getenv('SUPABASE_ANON_KEY')
-            ];
-
-            $ch = curl_init("$supabaseUrl/auth/v1/signup");
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-            curl_setopt($ch, CURLOPT_POST, true);
-            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($authData));
-            $response = curl_exec($ch);
-            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            $responseData = json_decode($response, true);
-            curl_close($ch);
-
-            if ($httpCode !== 200 || !isset($responseData['id'])) {
-                $_SESSION['error'] = "Feil ved oppretting av Supabase-bruker. HTTP-kode: $httpCode\nRespons: " . print_r($responseData, true);
-                header("Location: manage_trenere.php");
-                exit();
-            }
-
-            $auth_user_id = $responseData['id'];
-
-            $sql = "INSERT INTO Trenere (navn, epost, telefon, spesialitet, erfaring, passord, auth_user_id, bildet_trener) 
-                    VALUES (:navn, :epost, :telefon, :spesialitet, :erfaring, :passord, :auth_user_id, :bildet_trener)";
+            $sql = "INSERT INTO Trenere (navn, epost, telefon, spesialitet, erfaring, passord, bildet_trener) 
+                    VALUES (:navn, :epost, :telefon, :spesialitet, :erfaring, :passord, :bildet_trener)";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':navn' => $navn,
@@ -133,7 +102,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ':spesialitet' => $spesialitet,
                 ':erfaring' => $erfaring,
                 ':passord' => password_hash($passord, PASSWORD_DEFAULT),
-                ':auth_user_id' => $auth_user_id,
                 ':bildet_trener' => $bildet_trener
             ]);
 
@@ -171,25 +139,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     "Authorization: Bearer $supabaseKey",
                     "apikey: $supabaseKey"
                 ]);
-                curl_exec($ch);
-                curl_close($ch);
-            }
-
-            $get_stmt = $pdo->prepare("SELECT auth_user_id FROM Trenere WHERE trener_id = :trener_id");
-            $get_stmt->execute([':trener_id' => $trener_id]);
-            $auth_user = $get_stmt->fetch(PDO::FETCH_ASSOC);
-
-            if ($auth_user && isset($auth_user['auth_user_id'])) {
-                $auth_user_id = $auth_user['auth_user_id'];
-                $headers = [
-                    "Content-Type: application/json",
-                    "apikey: $supabaseKey",
-                    "Authorization: Bearer $supabaseKey"
-                ];
-                $ch = curl_init("$supabaseUrl/auth/v1/admin/users/$auth_user_id");
-                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
                 curl_exec($ch);
                 curl_close($ch);
             }
