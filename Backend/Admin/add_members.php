@@ -128,6 +128,10 @@
             cursor: pointer;
         }
 
+      button:hover {
+        background: #17a589;
+    }
+
 
 
         #message {

@@ -140,6 +140,12 @@ body {
     cursor: pointer;
 }
 
+.hamburger:hover {
+    background-color: #1abc9c;
+    color: white;
+}
+
+
 .hamburger.hidden {
     display: none;
 }

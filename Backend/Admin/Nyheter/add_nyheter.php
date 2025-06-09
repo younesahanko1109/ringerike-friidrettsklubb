@@ -130,9 +130,9 @@
             cursor: pointer;
         }
 
-        button:hover {
-            background: #17a589;
-        }
+      button:hover {
+        background: #17a589;
+    }
 
         #message {
             display: none;
