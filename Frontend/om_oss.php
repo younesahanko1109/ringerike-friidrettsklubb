@@ -345,7 +345,7 @@
 
 <h2>Kontakt oss</h2>
 <ul>
-    <li><strong>E-post:</strong> <a href="mailto:ringrike.friidrett@gmail.no">ringrike.friidrett@gmail.no</a></li>
+    <li><strong>E-post:</strong> <a href="mailto:ringrike.friidrett@gmail.com">ringrike.friidrett@gmail.com</a></li>
     <li><strong>Telefon:</strong> 93073654</li>
     <li><strong>Adresse:</strong> Friidrettsstadion, Ringeriksgata 13, Hønefoss</li>
     <li><strong>Følg oss på Facebook og Instagram:</strong> @RingerikeFriidrett</li>
