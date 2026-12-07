@@ -1,106 +1,104 @@
-# Ringerike Friidrettsklubb
+# Ringerike Friidrettsklubb | Sports Club Management System
 
-Dette er en fullstendig webløsning for administrasjon av medlemmer, trenere, arrangementer, resultater og betalinger for Ringerike Friidrettsklubb.
+A PHP-based web application developed as a team project for the administration of a sports club. The project combines a public website, role-oriented administration interfaces and a relational PostgreSQL database hosted through Supabase.
 
----
+## Project overview
 
-## Funksjoner
+The application was designed to simplify the management of club members, coaches, training groups, events, sports results, payments and news.
 
-Nettsiden tilbyr ulike funksjoner basert på brukerrolle. Alle brukere logger inn via samme innloggingsside.
+### Intended user roles
 
-### Medlemmer
-- Registrere seg via nettsiden
-- Logge inn med e-post og passord
-- Se egne:
-  - Resultater
-  - Treningsgrupper
-  - Arrangementer man er lagt til i
-  - Betalinger
+- **Members:** registration, login and access to their own club information.
+- **Coaches:** administration of training groups, events and sports results.
+- **Administrators:** management of members, coaches, events, payments, news and membership requests.
 
-### Trenere
-- Logge inn via samme innloggingsside
-- Legge til, redigere og slette:
-  - Resultater
-  - Arrangementer
-- Endre og slette egne treningsgrupper
-- Se deltakere i egne grupper
+These describe the original project requirements. The current source snapshot does not contain every member-facing page, and role-based permissions require further validation before production use.
 
-### Administratorer
-- Har full kontroll over alle funksjoner
-- Kan opprette, redigere og slette:
-  - Medlemmer, trenere, treningsgrupper
-  - Arrangementer og påmeldinger
-  - Resultater, nyheter og betalinger
-- Kan godkjenne medlemsforespørsler
-- Har tilgang til eget administrasjonspanel
+## Technology stack
 
----
+| Layer | Technology |
+| --- | --- |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | PHP, PDO |
+| Database | PostgreSQL (Supabase) |
+| Authentication | PHP sessions and password verification, with Supabase Auth integration for selected workflows |
+| Deployment | Docker, Apache; original hosting documented as Render |
 
-## Brukerveiledning
+## Repository structure
 
-### Innlogging for alle brukere
-1. Gå til nettsiden og klikk på "Logg inn"
-2. Skriv inn e-post og passord
-3. Etter innlogging blir du sendt til riktig oversikt basert på brukerrolle
+```text
+Backend/          PHP login and database integration
+  Admin/          Administration pages and request handlers
+  Trener/         Coach interfaces
+Frontend/         Public-facing pages, shared layout and assets
+index.php         Website entry point
+Dockerfile        PHP/Apache container definition
+db_script.txt     Historical SQL schema
+.env.example      Environment variable reference
+```
 
-### For nye medlemmer
-1. Klikk på "Bli medlem"
-2. Fyll ut skjema og godkjenn personvernerklæring
-3. Etter godkjenning fra administrator, kan du logge inn og se egne data
+## Running locally
 
-### For trenere
-- Etter innlogging kan du:
-  - Administrere resultater og arrangementer
-  - Redigere egne treningsgrupper
-  - Se oversikt over grupper og deltakere
+### Prerequisites
 
-### For administratorer
-- Tilgang til adminpanelet
-- Kan administrere alle datatyper og behandle søknader
+- Docker, or a PHP environment with PDO PostgreSQL support and the extensions required by the application (including cURL for Supabase API calls).
+- A separate PostgreSQL/Supabase test database with the schema expected by the application.
+- Appropriate Supabase API configuration for features that use authentication or storage.
 
----
+### Environment configuration
 
-## Sikkerhet og personvern
+Copy the example file to a local `.env` file (PowerShell):
 
-- HTTPS benyttes for sikker datakommunikasjon
-- Passord lagres som hasher ved bruk av `password_hash`
-- Alle databaseforespørsler bruker forberedte SQL-setninger (PDO) for å forhindre SQL-injeksjon
-- Tiltak i tråd med GDPR:
-  - Samtykke kreves ved registrering
-  - Informasjon om behandling av personopplysninger er tilgjengelig
-  - Rollebasert tilgang sikrer at brukere kun har tilgang til egne relevante data
+```powershell
+Copy-Item .env.example .env
+```
 
----
+Fill in the values using the credentials of an authorized test environment. Never commit the resulting file.
 
-## Teknisk oppsett
+| Variable | Purpose |
+| --- | --- |
+| `DB_HOST` | PostgreSQL server hostname |
+| `DB_PORT` | PostgreSQL port (defaults to 5432) |
+| `DB_NAME` | Database name |
+| `DB_USER` | Database username |
+| `DB_PASSWORD` | Database password |
+| `SUPABASE_ANON_KEY` | Existing Supabase Auth API key setting |
+| `SUPABASE_SERVICE_ROLE_KEY` | Existing privileged server-side API key setting |
 
-- Frontend: HTML, CSS, JavaScript
-- Backend: PHP med PDO
-- Database: Relasjonsdatabase i PostgreSQL via Supabase
-- Autentisering: Supabase Auth med e-post og passord
-- Hosting: Render
+The PHP application reads process environment variables, not the local .env file automatically. Docker can inject these using the commands below. For Render or another hosting platform, configure the variables in the service's environment settings before deploying this version. Keep the existing Supabase API key settings and database connection mode unchanged unless intentionally migrating them.
 
----
+```bash
+docker build -t ringerike-club .
+docker run --rm --env-file .env -p 127.0.0.1:8080:80 ringerike-club
+```
 
-## Databasearkitektur
+Open http://localhost:8080 after the container starts. The original Dockerfile has not been changed; verify extension availability and all required workflows in a test environment before deploying.
 
-Databasen er en relasjonsdatabase med normaliserte tabeller og koblinger via primær- og fremmednøkler.
+**Database setup limitation:** `db_script.txt` is a historical, incomplete schema and is not a complete migration for the current application. Do not run it against an existing production database. Obtain or reconstruct an authorized, sanitized schema for a fresh test environment.
 
-Tabeller:
-- medlemmer, trenere, administratorer
-- treningsgrupper, trener_gruppe
-- friidrettresultater, bootcampresultater
-- arrangement, medlem_arrangement
-- betalinger, nyheter
+## Individual contributions
 
----
+Selected commits associated with Younes El Hankouri's GitHub account document contributions to:
 
-## Rollebasert tilgang
+- Member management, parameterized SQL operations and Supabase integration ([commit 5c705b52](https://github.com/younesahanko1109/ringerike-friidrettsklubb/commit/5c705b5216c9a3b75b33637959a9433d4cecccd8)).
+- Password-reset functionality ([commit f87f03e5](https://github.com/younesahanko1109/ringerike-friidrettsklubb/commit/f87f03e5355db028f381161e5b8caa46efde5a7a)).
+- Coach and event administration ([coach commit](https://github.com/younesahanko1109/ringerike-friidrettsklubb/commit/7bada528b53689665ac04f940a7d17742715d193), [event commit](https://github.com/younesahanko1109/ringerike-friidrettsklubb/commit/56b26463ef787609f75741121a418dfe08932d45)).
 
-- Administratorer: full tilgang til alle rader og tabeller
-- Trenere: tilgang til egne resultater, arrangementer og treningsgrupper
-- Medlemmer: tilgang til egne data
+This is a collaborative project; the list does not imply sole authorship of the application.
 
+## Security and development status
 
+- Database credentials are supplied through server-side environment variables in this version.
+- Password hashing and parameterized queries are used in several existing workflows.
+- The three existing database include paths are retained and use a shared PDO configuration.
+- Real member data must not be used in public demonstrations or test environments.
 
+This is an educational project, not a production-security certification. Full integration testing, authorization review, complete database migrations and automated tests remain necessary. Do not deploy against a live database before validating the configuration and application behavior.
 
+## Verification checklist
+
+Before a deployment, verify the database connection from the public, administrator and coach interfaces using a test database; check login/logout, password reset, and authorized member, event and payment operations. Confirm that configuration errors return a generic error response and that no credentials appear in logs or source control.
+
+## License and data
+
+No open-source license has been granted in this repository. Obtain the necessary permissions from project contributors and other rights holders before reusing or redistributing code, images, or data.
