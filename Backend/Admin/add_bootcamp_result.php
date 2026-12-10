@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
+?>
 <!DOCTYPE html>
 <html lang="no">
 
@@ -314,6 +318,7 @@
     <div class="content">
         <h2 style="margin-bottom: 35px;">Legg til nytt Bootcamp resultat</h2>
         <form action="process_bootcamp_result.php" method="POST">
+    <?= admin_csrf_field() ?>
             <input type="hidden" name="action" value="add" />
 
             <label for="medlem_id">Bruker ID:</label>

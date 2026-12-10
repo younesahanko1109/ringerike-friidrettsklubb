@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
+?>
 <!DOCTYPE html>
 <html lang="no">
 
@@ -314,6 +318,7 @@
         <h2 style="margin-bottom: 35px;">Legg til Medlem i Arrangement</h2>
 
         <form action="process_member_arrangement.php" method="POST">
+    <?= admin_csrf_field() ?>
             <input type="hidden" name="action" value="add">
 
             <label for="medlem_id">Velg Medlem:</label>

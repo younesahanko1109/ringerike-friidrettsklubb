@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../access_control.php';
+require_admin_access();
 require __DIR__ . '/../supabase_connect.php';
 
 // 1) Hent søk og sidetall
@@ -529,6 +530,7 @@ form {
     <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
     <tr>
       <form action="process_nyheter.php" method="POST" enctype="multipart/form-data">
+    <?= admin_csrf_field() ?>
         <td><?= $row['nyhet_id'] ?></td>
 
         <td>

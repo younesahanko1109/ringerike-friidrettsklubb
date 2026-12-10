@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
+?>
 <!DOCTYPE html>
 <html lang="no">
 <head>
@@ -9,6 +13,7 @@
     <h2>Legg til trener i treningsgruppe</h2> 
 
     <form action="process_trener_gruppe.php" method="POST">
+    <?= admin_csrf_field() ?>
         <label for="trener_id">Velg trener:</label>
         <select name="trener_id" required>
             <option value="">Velg trener</option>

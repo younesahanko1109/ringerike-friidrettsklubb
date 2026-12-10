@@ -1,5 +1,6 @@
 <?php
-session_start(); // Start session for å kunne sende feilmeldinger via $_SESSION
+require_once __DIR__ . '/access_control.php';
+require_admin_access(true);
 require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {

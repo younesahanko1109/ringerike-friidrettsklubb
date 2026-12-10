@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
+?>
 <!DOCTYPE html>
 <html lang="no">
 
@@ -278,6 +282,7 @@
     <div class="content">
 	            <h2 style="margin-bottom: 35px;">Legg til ny Trener</h2>
         <form action="process_trener.php" method="POST" enctype="multipart/form-data">
+    <?= admin_csrf_field() ?>
             <label for="navn">Navn:</label>
             <input type="text" name="navn" pattern="^[A-Za-zÆØÅæøå\s\-]+$"
                 title="Navn kan ikke inneholde tall eller spesialtegn" required />

@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
+?>
 <!DOCTYPE html>
 <html lang="no">
 
@@ -311,6 +315,7 @@
     <div class="content">
         <h2 style="margin-bottom: 35px;">Legg til nytt Medlem</h2>
         <form id="medlemForm" action="process_members.php" method="POST">
+    <?= admin_csrf_field() ?>
             <label for="medlemskapstype">Medlemskapstype:</label>
             <select name="medlemskapstype" class="form-control" required>
                 <option value="">Velg medlemskapstype</option>

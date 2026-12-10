@@ -1,9 +1,6 @@
 <?php
-session_start();
-if (!isset($_SESSION['admin_id'])) {
-    header("Location: /Backend/login.php");
-    exit();
-}
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
 
 require_once __DIR__ . '/../supabase_connect.php';
 

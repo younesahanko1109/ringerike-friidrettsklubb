@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
 require __DIR__ . '/../supabase_connect.php';
 
 // 1) Hent søke­parameter og side­nummer
@@ -568,6 +569,7 @@ form {
         <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
         <tr>
           <form action="process_member_arrangement.php" method="POST" class="d-flex">
+    <?= admin_csrf_field() ?>
             <td class="align-middle"><?= $row['id'] ?></td>
             <td>
               <select name="medlem_id" class="form-select form-select-sm">

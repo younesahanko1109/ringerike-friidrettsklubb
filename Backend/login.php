@@ -16,6 +16,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['brukernavn'])) {
     $admin = $stmt_admin->fetch(PDO::FETCH_ASSOC);
 
     if ($admin && password_verify($passord, $admin['passord'])) {
+        if (!session_regenerate_id(true)) {
+            http_response_code(500);
+            exit('Session unavailable.');
+        }
+        unset($_SESSION['admin_id'], $_SESSION['trener_id'], $_SESSION['medlem_id'], $_SESSION['admin_csrf_token']);
         $_SESSION['admin_id'] = $admin['admin_id'];
         $_SESSION['brukernavn'] = $admin['brukernavn'];
         header("Location: Admin/start_side.php");
@@ -29,6 +34,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['brukernavn'])) {
     $trener = $stmt_trener->fetch(PDO::FETCH_ASSOC);
 
     if ($trener && password_verify($passord, $trener['passord'])) {
+        if (!session_regenerate_id(true)) {
+            http_response_code(500);
+            exit('Session unavailable.');
+        }
+        unset($_SESSION['admin_id'], $_SESSION['trener_id'], $_SESSION['medlem_id'], $_SESSION['admin_csrf_token']);
         $_SESSION['trener_id'] = $trener['trener_id'];
         $_SESSION['brukernavn'] = $trener['epost'];
         header("Location: Trener/trener_info.php");
@@ -42,6 +52,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['brukernavn'])) {
     $member = $stmt_member->fetch(PDO::FETCH_ASSOC);
 
     if ($member && password_verify($passord, $member['passord'])) {
+        if (!session_regenerate_id(true)) {
+            http_response_code(500);
+            exit('Session unavailable.');
+        }
+        unset($_SESSION['admin_id'], $_SESSION['trener_id'], $_SESSION['medlem_id'], $_SESSION['admin_csrf_token']);
         $_SESSION['medlem_id'] = $member['medlem_id'];
         $_SESSION['brukernavn'] = $member['epost'];
         header("Location: Medlem/member_info.php");

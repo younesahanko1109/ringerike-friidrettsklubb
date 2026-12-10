@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
 require __DIR__ . '/../supabase_connect.php';
 
 // 1) Les inn søket

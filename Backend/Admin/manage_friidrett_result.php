@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
 require __DIR__ . '/../supabase_connect.php';
 
 // 1) Hent søk og sidetall
@@ -562,6 +563,7 @@ form {
 <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
 <tr>
     <form action="process_friidrett_result.php" method="POST">
+    <?= admin_csrf_field() ?>
         <td><?= $row['resultat_f_id'] ?></td>
         <td><input type="number" name="medlem_id" value="<?= $row['medlem_id'] ?>" readonly></td>
         <td><input type="text" name="medlemskapstype" value="<?= htmlspecialchars($row['medlemskapstype']) ?>" readonly></td>

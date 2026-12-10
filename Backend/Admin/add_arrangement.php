@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
+?>
 <!DOCTYPE html>
 <html lang="no">
 
@@ -282,6 +286,7 @@
 
 
         <form action="process_arrangement.php" method="POST">
+    <?= admin_csrf_field() ?>
             <input type="hidden" name="action" value="add">
             <label for="trener_id">Trener:</label>
             <select name="trener_id" id="trener_id" required>

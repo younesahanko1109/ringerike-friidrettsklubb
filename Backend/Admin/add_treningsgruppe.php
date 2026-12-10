@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
+?>
 <!DOCTYPE html>
 <html lang="no">
 <head>
@@ -345,6 +349,7 @@
     <h2 style="margin-bottom: 35px;">Legg til ny Treningsgruppe</h2>
 
     <form action="process_treningsgruppe.php" method="POST">
+    <?= admin_csrf_field() ?>
         <input type="hidden" name="action" value="add">
 
         <label for="kull">Kull (Gruppenavn):</label>

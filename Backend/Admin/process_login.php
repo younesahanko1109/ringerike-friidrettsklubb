@@ -1,9 +1,6 @@
 <?php
-session_start();
-if (!isset($_SESSION['admin_id'])) {
-    header("Location: login.php");
-    exit();
-}
+require_once __DIR__ . '/access_control.php';
+require_admin_access();
 ?>
 <!DOCTYPE html>
 <html lang="no">
