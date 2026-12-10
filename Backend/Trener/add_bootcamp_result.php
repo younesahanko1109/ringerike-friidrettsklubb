@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/access_control.php';
+$coachId = require_coach_access();
+require __DIR__ . '/../supabase_connect.php';
+?>
 <!DOCTYPE html>
 <html lang="no">
 
@@ -303,11 +308,11 @@
             <select name="medlem_id" id="medlem_id" required class="form-control">
                 <option value="">Velg medlem ID</option>
                 <?php
-        require __DIR__ . '/../supabase_connect.php';
         $sql = "SELECT medlem_id, navn, medlemskapstype 
                     FROM Medlemmer 
-                    WHERE medlemskapstype IN ('Bootcamp', 'Kombinasjon')";
-        $stmt = $pdo->query($sql);
+                    WHERE medlemskapstype IN ('Bootcamp', 'Kombinasjon') AND EXISTS (SELECT 1 FROM trener_gruppe tg WHERE tg.gruppe_id = medlemmer.gruppe_id AND tg.trener_id = :coach_id)";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([':coach_id' => $coachId]);
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
           echo "<option value='{$row['medlem_id']}' 
                         data-navn='{$row['navn']}' 

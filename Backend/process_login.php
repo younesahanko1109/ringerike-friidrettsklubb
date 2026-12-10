@@ -15,7 +15,7 @@ if (isset($_SESSION['medlem_id'])) {
 
 // Sjekk om brukeren er trener
 if (isset($_SESSION['trener_id'])) {
-    header("Location: Admin/trener_info.php");
+    header("Location: Trener/trener_info.php");
     exit();
 }
 

@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/access_control.php';
+$coachId = require_coach_access();
+require __DIR__ . '/../supabase_connect.php';
+?>
 <!DOCTYPE html>
 <html lang="no">
 
@@ -303,9 +308,9 @@
             <select name="trener_id" id="trener_id" required>
                 <option value="">Velg trener</option>
                 <?php
-    require __DIR__ . '/../supabase_connect.php';
-    $sql = "SELECT trener_id, navn FROM Trenere";
-    $stmt = $pdo->query($sql);
+    $sql = "SELECT trener_id, navn FROM Trenere WHERE trener_id = :coach_id";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([':coach_id' => $coachId]);
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         echo "<option value='{$row['trener_id']}' data-navn='{$row['navn']}'>
                 {$row['trener_id']} - {$row['navn']}

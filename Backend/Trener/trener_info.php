@@ -1,12 +1,8 @@
 <?php
-session_start();
-require '../supabase_connect.php';
-
-if (!isset($_SESSION['trener_id'])) {
-    header("Location: ../bruker_login.php");
-    exit();
-}
-$trener_id = $_SESSION['trener_id'];
+require_once __DIR__ . '/access_control.php';
+$coachId = require_coach_access();
+require __DIR__ . '/../supabase_connect.php';
+$trener_id = $coachId;
 
 $page = isset($_GET['page']) ? max((int)$_GET['page'], 1) : 1;
 $limit = 5;

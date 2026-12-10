@@ -99,6 +99,14 @@ This is an educational project, not a production-security certification. Full in
 
 Before a deployment, verify the database connection from the public, administrator and coach interfaces using a test database; check login/logout, password reset, and authorized member, event and payment operations. Confirm that configuration errors return a generic error response and that no credentials appear in logs or source control.
 
+### Access-control regression tests
+
+Run `php tests/access_control.php` using PHP 8.1 or newer with CLI process execution enabled. These tests simulate administrator and coach sessions and check authorization and administrator CSRF validation. They do not use network services or a database.
+
+### Remaining integration work
+
+The coach pages now require a coach session and limit reads to the coach's assigned groups, members and events using the existing database relationships. These relationships and the filtering queries must be verified against a sanitized test database before deployment. The coach area references write handlers that are absent from this source snapshot. Do not route those forms to administrator endpoints; coach-specific, ownership-checked write operations are still required. The password recovery flow also requires a separate review with the Supabase Auth configuration. The existing production environment has not been changed.
+
 ## License and data
 
 No open-source license has been granted in this repository. Obtain the necessary permissions from project contributors and other rights holders before reusing or redistributing code, images, or data.

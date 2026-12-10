@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/access_control.php';
+$coachId = require_coach_access();
+require __DIR__ . '/../supabase_connect.php';
+?>
 <!DOCTYPE html>
 <html lang="no">
 
@@ -305,8 +310,8 @@
             <select name="medlem_id" id="medlem_id" required>
                 <option value="">-- Velg Medlem --</option>
                 <?php
-                require __DIR__ . '/../supabase_connect.php';
-                $stmt = $pdo->query("SELECT medlem_id, navn, gruppe_id FROM medlemmer");
+                $stmt = $pdo->prepare("SELECT medlem_id, navn, gruppe_id FROM medlemmer WHERE EXISTS (SELECT 1 FROM trener_gruppe tg WHERE tg.gruppe_id = medlemmer.gruppe_id AND tg.trener_id = :coach_id)");
+                $stmt->execute([':coach_id' => $coachId]);
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                     echo "<option value='{$row['medlem_id']}' data-navn='{$row['navn']}' data-gruppe='{$row['gruppe_id']}'>
                             {$row['medlem_id']} - {$row['navn']} (Gruppe {$row['gruppe_id']})
@@ -324,7 +329,8 @@
             <select name="arrangement_id" id="arrangement_id" required>
                 <option value="">-- Velg Arrangement --</option>
                 <?php
-                $stmt = $pdo->query("SELECT arrangement_id, type FROM arrangement");
+                $stmt = $pdo->prepare("SELECT arrangement_id, type FROM arrangement WHERE trener_id = :coach_id");
+                $stmt->execute([':coach_id' => $coachId]);
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                     echo "<option value='{$row['arrangement_id']}' data-type='{$row['type']}'>
                             {$row['arrangement_id']} - {$row['type']}

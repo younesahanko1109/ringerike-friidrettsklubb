@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/access_control.php';
+$coachId = require_coach_access();
 require __DIR__ . '/../supabase_connect.php';
 
 // 1) Hent søk og sidetall
@@ -11,8 +12,8 @@ $limit  = 10;
 $offset = ($page - 1) * $limit;
 
 // 3) Bygg WHERE‐bit om søk er utført
-$whereParts = [];
-$params     = [];
+$whereParts = ['EXISTS (SELECT 1 FROM trener_gruppe tg WHERE tg.gruppe_id = treningsgrupper.gruppe_id AND tg.trener_id = :coach_id)'];
+$params = [':coach_id' => $coachId];
 
 if ($search !== '') {
     if (ctype_digit($search)) {

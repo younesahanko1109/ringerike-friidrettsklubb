@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/access_control.php';
+$coachId = require_coach_access();
 require __DIR__ . '/../supabase_connect.php';
 
 // 1) Hent søke­parameter og side­nummer
@@ -11,8 +12,8 @@ $limit  = 10;
 $offset = ($page - 1) * $limit;
 
 // 3) Bygg WHERE‐bit hvis søk er utført
-$whereParts = [];
-$params     = [];
+$whereParts = ['EXISTS (SELECT 1 FROM arrangement a WHERE a.arrangement_id = medlem_arrangement.arrangement_id AND a.trener_id = :coach_id)', 'EXISTS (SELECT 1 FROM medlemmer m JOIN trener_gruppe tg ON tg.gruppe_id = m.gruppe_id WHERE m.medlem_id = medlem_arrangement.medlem_id AND tg.trener_id = :coach_group_id)'];
+$params = [':coach_id' => $coachId, ':coach_group_id' => $coachId];
 
 if ($search !== '') {
     if (ctype_digit($search)) {
@@ -61,13 +62,15 @@ $stmt->execute();
 
 // 6) Lag oppslag for dropdowns
 $medlemmer = [];
-$mstmt      = $pdo->query("SELECT medlem_id, navn FROM medlemmer ORDER BY medlem_id");
+$mstmt = $pdo->prepare("SELECT medlem_id, navn FROM medlemmer WHERE EXISTS (SELECT 1 FROM trener_gruppe tg WHERE tg.gruppe_id = medlemmer.gruppe_id AND tg.trener_id = :coach_id) ORDER BY medlem_id");
+$mstmt->execute([':coach_id' => $coachId]);
 while ($r = $mstmt->fetch(PDO::FETCH_ASSOC)) {
     $medlemmer[$r['medlem_id']] = $r['navn'];
 }
 
 $arrangementer = [];
-$astmt         = $pdo->query("SELECT arrangement_id, type FROM arrangement ORDER BY arrangement_id");
+$astmt = $pdo->prepare("SELECT arrangement_id, type FROM arrangement WHERE trener_id = :coach_id ORDER BY arrangement_id");
+$astmt->execute([':coach_id' => $coachId]);
 while ($r = $astmt->fetch(PDO::FETCH_ASSOC)) {
     $arrangementer[$r['arrangement_id']] = $r['type'];
 }

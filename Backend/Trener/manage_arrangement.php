@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/access_control.php';
+$coachId = require_coach_access();
 require __DIR__ . '/../supabase_connect.php';
 
 // 1) Hent søk og sidetall
@@ -11,16 +12,16 @@ $limit  = 10;
 $offset = ($page - 1) * $limit;
 
 // 3) Bygg WHERE‐bit om søk er utført
-$where  = '';
-$params = [];
+$where = 'WHERE a.trener_id = :coach_id';
+$params = [':coach_id' => $coachId];
 if ($search !== '') {
     if (ctype_digit($search)) {
         // Eksakt match på ID
-        $where        = "WHERE a.arrangement_id = :id";
+        $where .= " AND a.arrangement_id = :id";
         $params[':id'] = (int)$search;
     } else {
         // Delvis match på trenernavn
-        $where        = "WHERE t.navn ILIKE :f";
+        $where .= " AND t.navn ILIKE :f";
         $params[':f'] = "%{$search}%";
     }
 }
@@ -64,9 +65,9 @@ $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 
 // 6) Oppslag for trener-dropdown (uendret)
-$trenere = $pdo
-    ->query("SELECT trener_id, navn FROM trenere ORDER BY trener_id")
-    ->fetchAll(PDO::FETCH_ASSOC);
+$coachStmt = $pdo->prepare("SELECT trener_id, navn FROM trenere WHERE trener_id = :coach_id ORDER BY trener_id");
+$coachStmt->execute([':coach_id' => $coachId]);
+$trenere = $coachStmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="no">

@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/access_control.php';
+$coachId = require_coach_access();
 require __DIR__ . '/../supabase_connect.php';
 
 // 1) Hent søk og sidetall
@@ -11,8 +12,8 @@ $limit  = 10;
 $offset = ($page - 1) * $limit;
 
 // 3) Bygg WHERE‐bit om søk er utført
-$where  = '';
-$params = [];
+$where = 'WHERE EXISTS (SELECT 1 FROM medlemmer m JOIN trener_gruppe tg ON tg.gruppe_id = m.gruppe_id WHERE m.medlem_id = Friidrettresultater.medlem_id AND tg.trener_id = :coach_id)';
+$params = [':coach_id' => $coachId];
 if ($search !== '') {
     $clauses = [];
     // Hvis kun siffer, match eksakt ID
@@ -24,7 +25,7 @@ if ($search !== '') {
     $clauses[] = 'navn ILIKE :f';
     $params[':f'] = "%{$search}%";
 
-    $where = 'WHERE ' . implode(' OR ', $clauses);
+    $where .= ' AND (' . implode(' OR ', $clauses) . ')';
 }
 
 // 4) Tell opp totalen (for å finne antall sider)

@@ -1,0 +1,20 @@
+name: PHP checks
+
+on:
+  push:
+    branches:
+      - improvement/database-config-and-docs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP syntax and access control
+        run: |
+          docker run --rm -v "$PWD:/app:ro" -w /app php:8.4-cli sh -ec 'find Backend Frontend tests -type f -name "*.php" -print0 | xargs -0 -n 1 php -l; php -l index.php; php tests/access_control.php'
