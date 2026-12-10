@@ -557,6 +557,7 @@ form {
         <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
         <tr>
           <form action="process_arrangement.php" method="POST">
+    <?= coach_csrf_field() ?>
             <td><?= $row['arrangement_id'] ?></td>
             <td>
               <select name="trener_id" class="form-select form-select-sm">

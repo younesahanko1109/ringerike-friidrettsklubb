@@ -304,6 +304,7 @@ require __DIR__ . '/../supabase_connect.php';
         <h2 style="margin-bottom: 35px;">Legg til Medlem i Arrangement</h2>
 
         <form action="process_member_arrangement.php" method="POST">
+    <?= coach_csrf_field() ?>
             <input type="hidden" name="action" value="add">
 
             <label for="medlem_id">Velg Medlem:</label>

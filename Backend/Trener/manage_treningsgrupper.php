@@ -506,6 +506,7 @@ form {
         <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
         <tr>
           <form action="process_treningsgruppe.php" method="POST" class="d-flex">
+    <?= coach_csrf_field() ?>
             <td class="align-middle"><?= $row['gruppe_id'] ?></td>
             <td>
               <input
@@ -541,13 +542,7 @@ form {
                 value="update"
                 class="btn btn-warning"
               >Oppdater</button>
-              <button
-                type="submit"
-                name="action"
-                value="delete"
-                class="btn btn-danger"
-                onclick="return confirm('Er du sikker på at du vil slette denne gruppen?')"
-              >Slett</button>
+              <span class="text-muted">Sletting håndteres av administrator</span>
             </td>
           </form>
         </tr>

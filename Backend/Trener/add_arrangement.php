@@ -303,6 +303,7 @@ require __DIR__ . '/../supabase_connect.php';
 
 
         <form action="process_arrangement.php" method="POST">
+    <?= coach_csrf_field() ?>
             <input type="hidden" name="action" value="add">
             <label for="trener_id">Trener:</label>
             <select name="trener_id" id="trener_id" required>

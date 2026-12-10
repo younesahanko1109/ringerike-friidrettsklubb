@@ -9,7 +9,9 @@ function require_admin_access(bool $requirePost = false): void
 
     $adminId = $_SESSION['admin_id'] ?? null;
     if ((!is_int($adminId) && !is_string($adminId)) ||
-        !preg_match('/^[1-9][0-9]*$/D', (string) $adminId)) {
+        !preg_match('/^[1-9][0-9]*$/D', (string) $adminId) ||
+        filter_var($adminId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false ||
+        isset($_SESSION['trener_id']) || isset($_SESSION['medlem_id'])) {
         http_response_code(403);
         exit('Access denied.');
     }

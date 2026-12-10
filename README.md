@@ -101,11 +101,11 @@ Before a deployment, verify the database connection from the public, administrat
 
 ### Access-control regression tests
 
-Run `php tests/access_control.php` using PHP 8.1 or newer with CLI process execution enabled. These tests simulate administrator and coach sessions and check authorization and administrator CSRF validation. They do not use network services or a database.
+Run `php tests/access_control.php` using PHP 8.1 or newer with CLI process execution enabled. These tests simulate administrator and coach sessions and check authorization and administrator CSRF validation. They do not use network services or a database. Run `php tests/coach_validation.php` for additional input-validation cases. GitHub Actions runs both suites and PHP syntax checks.
 
 ### Remaining integration work
 
-The coach pages now require a coach session and limit reads to the coach's assigned groups, members and events using the existing database relationships. These relationships and the filtering queries must be verified against a sanitized test database before deployment. The coach area references write handlers that are absent from this source snapshot. Do not route those forms to administrator endpoints; coach-specific, ownership-checked write operations are still required. The password recovery flow also requires a separate review with the Supabase Auth configuration. The existing production environment has not been changed.
+The coach pages now require a coach session and limit reads to the coach's assigned groups, members and events using the existing database relationships. These relationships and the filtering queries must be verified against a sanitized test database before deployment. The coach area now includes separate POST handlers with session-bound CSRF protection and ownership predicates in each database write. Coaches can manage their own events and assigned members' results and event registrations; group editing is scoped to assigned groups, while deleting groups and changing coach assignments remain administrator-only. These are intended restrictions based on the existing group relationships, not a verified production policy. Run the write workflows against a sanitized test database before deploying. The password recovery flow also requires a separate review with the Supabase Auth configuration. The existing production environment has not been changed.
 
 ## License and data
 

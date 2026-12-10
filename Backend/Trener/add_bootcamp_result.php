@@ -302,6 +302,7 @@ require __DIR__ . '/../supabase_connect.php';
     <div class="content">
         <h2 style="margin-bottom: 35px;">Legg til nytt Bootcamp resultat</h2>
         <form action="process_bootcamp_result.php" method="POST">
+    <?= coach_csrf_field() ?>
             <input type="hidden" name="action" value="add" />
 
             <label for="medlem_id">Bruker ID:</label>
