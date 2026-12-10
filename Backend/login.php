@@ -92,7 +92,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
         curl_close($ch);
 
         if ($httpCode === 200) {
-            $_SESSION['reset_message'] = "✅ En e-post med tilbakestillingslenke har blitt sendt til <b>$email</b>.";
+            $_SESSION['reset_message'] = "✅ En e-post med tilbakestillingslenke har blitt sendt til $email.";
         } else {
             $_SESSION['reset_message'] = "❌ Kunne ikke sende tilbakestillingslenke. Vennligst prøv igjen.";
         }
@@ -222,7 +222,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
             <h2>Logg Inn</h2>
 
             <?php if (!empty($resetMessage)) : ?>
-            <div class="message"><?= $resetMessage ?></div>
+            <div class="message"><?= htmlspecialchars($resetMessage, ENT_QUOTES, 'UTF-8') ?></div>
             <?php endif; ?>
 
             <form action="login.php" method="POST">

@@ -1,3 +1,71 @@
+<?php
+header('Cache-Control: no-store');
+header('Referrer-Policy: no-referrer');
+if (!session_start()) {
+    http_response_code(500);
+    exit('Kunne ikke starte økten.');
+}
+require_once __DIR__ . '/recovery_validation.php';
+
+$success_message = '';
+$error_message = '';
+$isPost = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
+if ($isPost) {
+    $csrf = $_POST['csrf_token'] ?? null;
+    $expected = $_SESSION['recovery_csrf_token'] ?? null;
+    unset($_SESSION['recovery_csrf_token']);
+    $token = $_POST['recovery_token'] ?? null;
+    $password = $_POST['new_password'] ?? null;
+    $confirm = $_POST['confirm_password'] ?? null;
+
+    if (!is_string($csrf) || !is_string($expected) || $expected === '' ||
+        !hash_equals($expected, $csrf) || !recovery_token_valid($token) ||
+        !recovery_password_valid($password, $confirm)) {
+        http_response_code(400);
+        $error_message = 'Ugyldig forespørsel. Åpne tilbakestillingslenken på nytt og kontroller passordkravene.';
+    } else {
+        $supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
+        $supabaseKey = getenv('SUPABASE_ANON_KEY');
+        try {
+            if (!$supabaseKey || !function_exists('curl_init')) throw new RuntimeException('Recovery configuration missing.');
+            $ch = curl_init($supabaseUrl . '/auth/v1/user');
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_CONNECTTIMEOUT => 5,
+                CURLOPT_TIMEOUT => 15,
+                CURLOPT_HTTPHEADER => ['apikey: ' . $supabaseKey, 'Authorization: Bearer ' . $token],
+            ]);
+            $body = curl_exec($ch);
+            $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+            $identity = is_string($body) ? json_decode($body, true) : null;
+            if ($status !== 200 || !recovery_identity_valid($identity)) {
+                throw new RuntimeException('Recovery identity not verified.');
+            }
+            // Only member accounts have a documented Supabase Auth ID mapping.
+            require __DIR__ . '/supabase_connect.php';
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $pdo->beginTransaction();
+            $stmt = $pdo->prepare('UPDATE medlemmer SET passord = :password
+                WHERE auth_user_id = :auth_id AND lower(epost) = lower(:email)');
+            $stmt->execute([':password' => $hash, ':auth_id' => $identity['id'], ':email' => $identity['email']]);
+            if ($stmt->rowCount() !== 1) {
+                $pdo->rollBack();
+                throw new RuntimeException('Recovery account not uniquely mapped.');
+            }
+            $pdo->commit();
+            $success_message = 'Passordet for medlemsinnloggingen er oppdatert.';
+        } catch (Throwable $e) {
+            if (isset($pdo) && $pdo->inTransaction()) $pdo->rollBack();
+            error_log('Password recovery could not be completed.');
+            $error_message = 'Kunne ikke tilbakestille passordet. Åpne lenken på nytt eller kontakt administrator.';
+        }
+    }
+}
+if (!$isPost) {
+    $_SESSION['recovery_csrf_token'] = bin2hex(random_bytes(32));
+}
+?>
 <!DOCTYPE html>
 <html lang="no">
 
@@ -45,107 +113,21 @@
         margin-bottom: 20px;
     }
     </style>
-    <script>
-    if (window.location.hash) {
-        const params = new URLSearchParams(window.location.hash.substring(1));
-        const accessToken = params.get("access_token");
-        if (accessToken) {
-            window.location.href = window.location.pathname + "?access_token=" + accessToken;
-        }
-    }
-    </script>
 </head>
 
 <body>
-    <?php
-require 'supabase_connect.php';
-
-$access_token = $_GET['access_token'] ?? null;
-$success_message = "";
-
-if (!$access_token) {
-    echo "Ingen token funnet i URL.";
-    exit();
-}
-
-$supabaseUrl = "https://uzaeqjubbrgyenxpjsit.supabase.co";
-$supabaseKey = getenv('SUPABASE_ANON_KEY');
-
-$headers = [
-    "Content-Type: application/json",
-    "apikey: $supabaseKey",
-    "Authorization: Bearer $access_token"
-];
-
-$ch = curl_init("$supabaseUrl/auth/v1/user");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
-
-$response = curl_exec($ch);
-$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
-
-$responseData = json_decode($response, true);
-
-if ($httpCode !== 200 || !isset($responseData['email'])) {
-    echo "Ugyldig eller utløpt lenke.";
-    exit();
-}
-
-$email = $responseData['email'];
-
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['new_password'])) {
-    $new_password = $_POST['new_password'];
-    $confirm_password = $_POST['confirm_password'];
-
-    if (empty($new_password) || empty($confirm_password)) {
-        echo "Vennligst fyll inn alle feltene.";
-        exit();
-    }
-
-    if ($new_password !== $confirm_password) {
-        echo "Passordene samsvarer ikke.";
-        exit();
-    }
-
-    $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
-
-    $tables = [
-        'Medlemmer' => 'medlem',
-        'administratorer' => 'administrator',
-        'Trenere' => 'trener'
-    ];
-
-    foreach ($tables as $table => $rolle) {
-        $update_sql = "UPDATE $table SET passord = :new_password WHERE epost = :email";
-        $update_stmt = $pdo->prepare($update_sql);
-        $update_stmt->execute([
-            ':new_password' => $hashed_password,
-            ':email' => $email
-        ]);
-
-        if ($update_stmt->rowCount() > 0) {
-            $success_message = "Passordet ditt er oppdatert for $rolle! <a href='login.php'>Gå til innlogging</a>";
-            break;
-        }
-    }
-
-    if (!$success_message) {
-        echo "Fant ingen bruker med denne e-posten i systemet.";
-        exit();
-    }
-}
-?>
-
     <h2>Tilbakestill Passord</h2>
 
-    <?php if (!empty($success_message)): ?>
-    <div class="success-message"><?php echo $success_message; ?></div>
-    <?php endif; ?>
-
-    <form id="resetForm" action="reset_password.php?access_token=<?php echo htmlspecialchars($access_token); ?>"
-        method="POST">
+    <?php if ($success_message !== ''): ?>
+    <div class="success-message"><?= htmlspecialchars($success_message, ENT_QUOTES, 'UTF-8') ?>
+        <a href="login.php">Gå til innlogging</a></div>
+    <?php elseif ($error_message !== ''): ?>
+    <p role="alert"><?= htmlspecialchars($error_message, ENT_QUOTES, 'UTF-8') ?></p>
+    <?php else: ?>
+    <p id="recoveryError" role="alert" hidden>Ingen gyldig tilbakestillingslenke. Åpne lenken fra e-posten på nytt.</p>
+    <form id="resetForm" action="reset_password.php" method="POST" hidden>
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['recovery_csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+        <input type="hidden" name="recovery_token" id="recoveryToken">
         <label for="new_password">Nytt passord:</label>
         <input type="password" name="new_password" id="passord" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
             title="Passordet må ha minst 8 tegn, en stor bokstav, en liten bokstav, et tall og et spesialtegn."
@@ -167,6 +149,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['new_password'])) {
     </form>
 
     <script>
+    const fragment = new URLSearchParams(window.location.hash.slice(1));
+    const recoveryToken = fragment.get('access_token');
+    history.replaceState(null, '', window.location.pathname);
+    const form = document.getElementById('resetForm');
+    if (recoveryToken && fragment.get('type') === 'recovery') {
+        document.getElementById('recoveryToken').value = recoveryToken;
+        form.hidden = false;
+    } else {
+        document.getElementById('recoveryError').hidden = false;
+    }
     const password = document.getElementById("passord");
     const bekreft = document.getElementById("bekreftPassord");
     const message = document.getElementById("message");
@@ -207,7 +199,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['new_password'])) {
         }
     });
     </script>
-
+    <?php endif; ?>
 </body>
 
 </html>
