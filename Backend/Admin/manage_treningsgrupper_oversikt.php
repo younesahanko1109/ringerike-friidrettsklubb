@@ -1,5 +1,9 @@
 <?php
 session_start();
+if (!isset($_SESSION['admin_id'])) {
+    http_response_code(403);
+    exit('Ingen tilgang.');
+}
 require __DIR__ . '/../supabase_connect.php';
 
 // 1) Les inn søket

@@ -1,3 +1,10 @@
+<?php
+session_start();
+if (!isset($_SESSION['admin_id'])) {
+    http_response_code(403);
+    exit('Ingen tilgang.');
+}
+?>
 <!DOCTYPE html>
 <html lang="no">
 <head>

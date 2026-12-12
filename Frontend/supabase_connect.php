@@ -5,7 +5,11 @@ $host = 'aws-0-eu-north-1.pooler.supabase.com';
 $port = '5432';
 $dbname = 'postgres'; // Bytt til din egen database hvis du har laget en annen
 $user = 'postgres.uzaeqjubbrgyenxpjsit';
-$password = 'Bacheloroppg3USN!'; // Sett inn ditt Supabase-passord
+$password = getenv('DB_PASSWORD');
+if ($password === false || $password === '') {
+    http_response_code(500);
+    exit('Databasetilkobling utilgjengelig.');
+}
 
 try {
     // Opprett PDO-tilkobling
@@ -17,6 +21,7 @@ try {
 
 
 } catch (PDOException $e) {
-    echo "Tilkobling feilet: " . $e->getMessage();
+    http_response_code(500);
+    exit('Databasetilkobling utilgjengelig.');
 }
 ?>
