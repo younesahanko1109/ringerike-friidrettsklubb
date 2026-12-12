@@ -1,5 +1,9 @@
 <?php
 session_start(); // Start session for å kunne sende feilmeldinger via $_SESSION
+if (!isset($_SESSION['admin_id'])) {
+    http_response_code(403);
+    exit('Ingen tilgang.');
+}
 require __DIR__ . '/../supabase_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
